@@ -1,0 +1,30 @@
+# ALL CSS selectors live here. If the site changes its layout, this is the only file to fix.
+# The selector health check names the broken key from this file when a field comes back empty.
+#
+# Value forms:
+#   "css selector"                -> text of the first match
+#   {css: "...", attr: "name"}    -> an attribute of the first match
+#   null                          -> the site doesn't show this field; the value stays None
+
+listing:
+  product_card: "article.product_pod"
+  product_link: { css: "h3 a", attr: "href" }
+  next_page: { css: "li.next a", attr: "href" }
+
+detail:
+  title: "div.product_main h1"
+  price: "div.product_main p.price_color"
+  stock: "div.product_main p.availability"
+  rating: { css: "div.product_main p.star-rating", attr: "class" }
+  category: "ul.breadcrumb li:nth-child(3) a"
+  brand: null            # books have no brand on this site
+  original_price: null   # no "was" price / discounts on this site
+  # Rows of the "Product Information" table: <th>label</th><td>value</td>
+  info_table_row: "table.table-striped tr"
+  info_table_labels:
+    product_id: "UPC"
+    review_count: "Number of reviews"
+
+# Fields that must be present on most rows; if one is empty for more than
+# quality.selector_empty_ratio of rows, the run fails with "layout changed".
+key_fields: [product_id, title, price, stock]
