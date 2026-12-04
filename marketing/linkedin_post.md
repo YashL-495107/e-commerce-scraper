@@ -27,6 +27,7 @@ Teams that watch competitor prices usually start with a quick script. It runs fi
 
 AI helped me write a lot of this quickly. The part that took judgement was deciding what "correct" means, and making failures visible.
 
-Repo: <!-- TODO: link -->
+Repo: https://github.com/YashL-495107/e-commerce-scraper
+More of my work: https://github.com/YashL-495107
 
 #Python #WebScraping #DataEngineering #DataQuality #Automation

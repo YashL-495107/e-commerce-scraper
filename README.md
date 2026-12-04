@@ -298,4 +298,4 @@ config.yaml  selectors.yaml  .env.example  pyproject.toml
 
 I build and maintain Python data pipelines: web scraping, cleaning and structured delivery (CSV, Google Sheets or an API), with tests, quality reports and scheduling like the above.
 
-**→ [Hire me on Upwork](https://www.upwork.com/freelancers/YOUR-PROFILE)** · **[Fiverr](https://www.fiverr.com/YOUR-USERNAME)** · **[LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE)** <!-- TODO: replace the placeholder links -->
+**→ GitHub: [github.com/YashL-495107](https://github.com/YashL-495107)** · Upwork / Fiverr: profiles coming soon <!-- TODO: Upwork/Fiverr link -->

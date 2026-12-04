@@ -8,7 +8,7 @@ I build Python scrapers that keep working. You get clean, structured data (CSV, 
 
 Public data only. I check robots.txt and the site's terms before starting, and I scrape politely.
 
-Example: a daily price and stock tracker with 71 automated tests → <!-- TODO: repo link -->
+Example: a daily price and stock tracker with 71 automated tests → https://github.com/YashL-495107/e-commerce-scraper
 
 ## Packages
 
@@ -32,3 +32,8 @@ All the page selectors live in one config file, and every run includes a health 
 
 **3. How do I receive the data?**
 As CSV or Excel files, a Google Sheet that updates automatically, or a JSON file or simple API for your developers. Every delivery includes a short quality report, so you can see how complete the data is.
+
+## Profiles
+
+- GitHub: https://github.com/YashL-495107
+- Upwork / Fiverr: not created yet <!-- TODO: Upwork/Fiverr link -->
