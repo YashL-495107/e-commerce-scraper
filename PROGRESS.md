@@ -7,6 +7,13 @@
   - No login, no personal data (books: title, price, stock, rating, category).
 - README stub created with the legal/ethics note recording the target choice.
 - **Step 2 – plan approved** by the owner (with the 5 changes listed under Decisions).
+- **Phase 1 – core pipeline: DONE** (40 tests passing, ruff clean).
+  - 1.1 Project skeleton: pyproject, ruff, .gitignore, .env.example, config.yaml, typed config loader.
+  - 1.2 selectors.yaml + models (RawProduct/Product) + parsers, tested on saved real pages and 2 hand-edited fixtures.
+  - 1.3 Cleaning: price -> Decimal + ISO code, stock enum + qty, text normalisation, dedupe, anomaly flags.
+  - 1.4 Validation + quality report (run_<date>.json/.md + latest.json/.md).
+  - 1.5 Polite async HTTP client (retries/backoff, delay+jitter, semaphore, proxy hook), runtime robots.txt check, crawler.
+  - 1.6 Pipeline, atomic CSV writes, CLI with --dry-run. First live run (local, into out/): 300 rows, 0 dropped, 0 errors, 0 anomalies, ~3m40s. Stock qty 14–22 on every product, so all are IN_STOCK (the sandbox never shows low/out of stock).
 
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
@@ -24,7 +31,16 @@
 - **(Owner change 2) Failed gate/selector health:** still commit `reports/` (`if: always()`), upload the report as an artifact, then fail the job. `data/latest.csv` stays on the last good snapshot and the failed run is NOT appended to `history.parquet`.
 - **(Owner change 3) Merge daily.yml to main early in Phase 2** so real daily history accumulates during Phase 3; Claude tells the owner when to merge.
 - **(Owner change 4) Runtime robots.txt check** with `urllib.robotparser`; disallowed paths are skipped and logged.
+- **selectolax Lexbor backend** — selectolax 1.0 removed the old Modest engine; Lexbor is the maintained one.
+- **HTTP client defaults to UTF-8** — the site sends no charset header, so '£' could otherwise decode as 'Â£' (cleaning also strips a stray 'Â' as a safety net).
+- **robots.txt policy:** 404 = no rules (allow), 401/403 = disallow all, 5xx/network failure = disallow all (run then fails loudly rather than guessing).
+- **Identity fields (product_id/url/title) missing -> row dropped with reason; price/currency missing -> row kept and flagged** — unidentifiable rows are useless, but a missing price is information the client should see.
+- **Atomic writes (temp file + rename)** — a crash never leaves a half-written CSV for the dashboard.
+- **CLI: `--out` = data folder, `--reports` = reports folder**, both default to out/… from config.yaml; Actions will pass `--out data --reports reports`.
+- **httpx request logs hidden unless LOG_LEVEL=DEBUG** — keeps run logs readable.
+- **Phase 1 previous-price lookup reads the previous latest.csv**; Phase 2 switches it to history.parquet (last good run).
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
 ## Next
-- Phase 1, step 1: project skeleton (pyproject, ruff, .gitignore, .env.example, config.yaml).
+- Phase 2.1: history.parquet append (successful runs only, idempotent per run_date) + change detection (price changes, stock events) with the two-snapshot fixture tests.
+- Then 2.2 quality gate + selector health, 2.3 daily.yml + ci.yml -> ask owner to merge to main early.
