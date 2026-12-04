@@ -16,6 +16,7 @@ dist/
 credentials*.json
 service_account*.json
 *-sa.json
+secrets/
 
 # Local/dev pipeline output (only GitHub Actions writes data/ and reports/)
 out/

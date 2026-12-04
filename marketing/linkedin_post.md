@@ -18,7 +18,7 @@ Teams that watch competitor prices usually start with a quick script. It runs fi
   – rows drop more than 30% below the recent average, or
   – key fields come back empty, which usually means the site changed. The error names the exact broken selector.
   When a run fails, the last good data is left untouched.
-• It runs daily on GitHub Actions at no cost, with 71 tests that never touch the live site.
+• It runs daily on GitHub Actions at no cost, with 83 tests that never touch the live site.
 
 **Result**
 • 300 rows a day, 300 clean, 0 dropped. A run takes about 4 minutes.
@@ -27,6 +27,7 @@ Teams that watch competitor prices usually start with a quick script. It runs fi
 
 AI helped me write a lot of this quickly. The part that took judgement was deciding what "correct" means, and making failures visible.
 
-Repo: <!-- TODO: link -->
+Repo: https://github.com/YashL-495107/e-commerce-scraper
+More of my work: https://github.com/YashL-495107
 
 #Python #WebScraping #DataEngineering #DataQuality #Automation

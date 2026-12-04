@@ -55,7 +55,7 @@ def products_to_frame(products: list[Product]) -> pd.DataFrame:
     )
 
 
-def _for_csv(df: pd.DataFrame) -> pd.DataFrame:
+def to_text_formats(df: pd.DataFrame) -> pd.DataFrame:
     """Readable, stable text formats: 2026-12-04 and 2026-12-04T06:17:00.123456Z."""
     out = df.copy()
     if "run_date" in out and pd.api.types.is_datetime64_any_dtype(out["run_date"]):
@@ -71,7 +71,7 @@ def _for_csv(df: pd.DataFrame) -> pd.DataFrame:
 def atomic_write_csv(df: pd.DataFrame, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    _for_csv(df).to_csv(tmp, index=False, encoding=TEXT_ENCODING, lineterminator="\n")
+    to_text_formats(df).to_csv(tmp, index=False, encoding=TEXT_ENCODING, lineterminator="\n")
     os.replace(tmp, path)  # atomic on Windows and Linux
 
 

@@ -31,6 +31,11 @@
   - 3.2 Full README (all sections from BRIEF §7) + placeholder docs/actions_summary.png for the owner's screenshot.
   - 3.3 marketing/: upwork_portfolio.md, fiverr_gig.md, linkedin_post.md, demo_script.md.
   - README diagram redone as `flowchart TD` with 3 layers (Trigger / Pipeline / Outputs), 2–4 word boxes, details in text below. GitHub render NOT verified from the session: sandbox proxy blocks github.githubassets.com and viewscreen.githubusercontent.com (HTTP 403 on CONNECT) — owner to confirm.
+- Phase 3 merged to main by owner. Placeholder links replaced: GitHub https://github.com/YashL-495107 (+ repo URL); Upwork/Fiverr kept as `<!-- TODO: Upwork/Fiverr link -->` (profiles not created yet); LinkedIn link dropped from README (none provided).
+- **Phase 4 – Google Sheets export ONLY: DONE (code + tests; live export awaits owner's service account).**
+  - `python -m scraper export-sheets` → tabs latest, changes_latest, run_log. 12 tests with a fake gspread client (83 total).
+  - daily.yml: optional export step (only when GOOGLE_SERVICE_ACCOUNT_JSON and GOOGLE_SHEET_ID secrets exist), otherwise skipped with a ::notice. actionlint clean.
+  - README: Sheets section with 8-step service-account walkthrough; SQLite/Supabase listed as "available on request".
 
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
@@ -73,10 +78,18 @@
 - **sample_output/ real files are copied from the bot's main-branch run** — the sample is real data, not a local run.
 - **Fiverr prices are suggestions only** ($30–60 / $80–150 / $200–400); owner sets final prices. "30 days of fixes" in Premium is also a suggestion.
 - **Mermaid: subgraphs linked to each other (T --> P --> O), not node-to-node** — Mermaid ignores a subgraph's `direction LR` when its nodes link outside it; linking whole subgraphs keeps each layer a short horizontal row.
+- **(Owner) Phase 4 = Google Sheets only;** SQLite/Supabase "available on request"; no extra alerting (GitHub emails on failed scheduled runs).
+- **gspread as an optional extra `[sheets]`** — core scraper stays light; daily.yml installs it only when Sheets is configured.
+- **Two credential env vars:** GOOGLE_SERVICE_ACCOUNT_JSON (content, for the GitHub secret) or GOOGLE_SERVICE_ACCOUNT_FILE (path, easier in PowerShell; secrets/ gitignored).
+- **GOOGLE_SHEET_ID stored as a secret, not a variable** — the repo is public; the sheet ID points at client data.
+- **Sheets-only OAuth scope** (no Drive) — the robot can only touch sheets explicitly shared with it.
+- **RAW value input** — prevents formula injection from scraped text (e.g. titles starting with "=").
+- **Write first, shrink after** — a tab is never empty if the connection drops mid-update.
+- **Export runs on PASS and FAIL** — run_log records failures; latest tab stays on the last good snapshot (data/ unchanged on FAIL).
+- **Exit code 4 = Sheets export failed** (incl. not configured when called explicitly).
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
 ## Next
-- Owner: replace docs/actions_summary.png with the real Actions summary screenshot; fill the TODO links in README "Hire me" and marketing/.
-- Owner: merge this branch to main (origin/main already merged in).
-- Let real daily history accumulate on main (only 1 real run so far: real runs show 0 changes because the sandbox is static).
-- Phase 4 (optional extras: Google Sheets export, SQLite/Supabase, proxy docs) — **waiting for owner's OK.**
+- Owner: create the service account + sheet (README "Google Sheets delivery" steps 1–8), test locally, add the two GitHub secrets, trigger Daily scrape once.
+- Owner: merge this branch to main (origin/main merged in before push).
+- Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.

@@ -3,9 +3,10 @@
     python -m scraper run --pages 5 --out out/data
     python -m scraper run --dry-run
     python -m scraper demo-replay --days 5 --seed 42   # SIMULATED changes, clearly labelled
+    python -m scraper export-sheets --data out/data --reports out/reports   # optional
 
 Exit codes: 0 = success, 1 = unexpected error, 2 = quality gate failed (too few rows),
-3 = selector health failed (site layout probably changed).
+3 = selector health failed (site layout probably changed), 4 = Google Sheets export failed.
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ from scraper.pipeline import run_pipeline
 
 log = logging.getLogger("scraper")
 
-EXIT_OK, EXIT_ERROR, EXIT_QUALITY_FAILED, EXIT_SELECTORS_BROKEN = 0, 1, 2, 3
+EXIT_OK, EXIT_ERROR, EXIT_QUALITY_FAILED, EXIT_SELECTORS_BROKEN, EXIT_SHEETS_FAILED = 0, 1, 2, 3, 4
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -58,6 +59,13 @@ def build_parser() -> argparse.ArgumentParser:
     demo.add_argument("--days", type=int, default=5, help="simulated days after day 0")
     demo.add_argument("--seed", type=int, default=42, help="random seed (same seed = same output)")
     demo.add_argument("--config", type=Path, help="path to config.yaml")
+
+    sheets = sub.add_parser(
+        "export-sheets", help="Push latest/changes/run_log to a Google Sheet (optional)"
+    )
+    sheets.add_argument("--data", type=Path, help="data folder (default: config.yaml)")
+    sheets.add_argument("--reports", type=Path, help="reports folder (default: config.yaml)")
+    sheets.add_argument("--config", type=Path, help="path to config.yaml")
     return p
 
 
@@ -89,6 +97,8 @@ def main(argv: list[str] | None = None) -> int:
         logging.getLogger("httpx").setLevel(logging.WARNING)
     if args.command == "demo-replay":
         return demo_replay(args, settings)
+    if args.command == "export-sheets":
+        return export_sheets(args, settings)
     try:
         result = run_pipeline(
             settings,
@@ -115,6 +125,25 @@ def demo_replay(args, settings) -> int:
         return EXIT_ERROR
     counts = res.all_changes["change_type"].value_counts().to_dict()
     log.info("SIMULATED change events over %d days: %s", res.days, counts)
+    return EXIT_OK
+
+
+def export_sheets(args, settings) -> int:
+    from scraper.sheets import SheetsNotConfigured, export_to_sheets
+
+    try:
+        export_to_sheets(
+            args.data or settings.output.data_dir, args.reports or settings.output.reports_dir
+        )
+    except SheetsNotConfigured as exc:
+        log.error("Google Sheets export not configured: %s", exc)
+        return EXIT_SHEETS_FAILED
+    except ModuleNotFoundError:
+        log.error('Google Sheets support not installed: pip install -e ".[sheets]"')
+        return EXIT_SHEETS_FAILED
+    except Exception:
+        log.exception("Google Sheets export failed")
+        return EXIT_SHEETS_FAILED
     return EXIT_OK
 
 

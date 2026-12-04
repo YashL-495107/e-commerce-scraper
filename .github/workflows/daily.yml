@@ -22,6 +22,10 @@ jobs:
   scrape:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # Optional Google Sheets delivery is on only when BOTH secrets exist. Secrets can't be
+      # used directly in a step's `if:`, so we turn "are they set?" into a plain true/false.
+      SHEETS_CONFIGURED: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON != '' && secrets.GOOGLE_SHEET_ID != '' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -72,6 +76,20 @@ jobs:
           done
           echo "::error::Could not push data commit after 4 attempts"
           exit 1
+
+      - name: Export to Google Sheets (optional)
+        # Runs after PASS and FAIL (run_log records both; latest stays on the last good data).
+        if: always() && env.SHEETS_CONFIGURED == 'true' && hashFiles('data/latest.csv') != ''
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: |
+          pip install ".[sheets]"
+          python -m scraper export-sheets --data data --reports reports
+
+      - name: Google Sheets export not configured
+        if: always() && env.SHEETS_CONFIGURED != 'true'
+        run: echo "::notice title=Google Sheets export skipped::Add the GOOGLE_SERVICE_ACCOUNT_JSON and GOOGLE_SHEET_ID repository secrets to enable it (see README)."
 
       - name: Upload failure report
         if: failure()
