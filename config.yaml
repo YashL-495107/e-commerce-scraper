@@ -1,0 +1,39 @@
+# Non-secret settings. Secrets and per-machine values go in .env (see .env.example).
+
+site:
+  base_url: "https://books.toscrape.com/"
+  # {page} is replaced with 1, 2, 3, ...
+  listing_path: "catalogue/page-{page}.html"
+  # Symbol -> ISO 4217 code. Prices are stored as decimals + this code.
+  currency_map:
+    "£": "GBP"
+    "$": "USD"
+    "€": "EUR"
+    "₹": "INR"
+
+crawl:
+  pages: 15                  # 15 pages x 20 books = ~300 products
+  concurrency: 2             # max requests in flight at once (be polite)
+  delay_seconds: 1.0         # pause after each request, per worker
+  jitter_seconds: 0.5        # random extra pause so requests aren't perfectly regular
+  timeout_seconds: 20
+  max_attempts: 4            # 1 try + 3 retries, with exponential backoff
+  backoff_base_seconds: 1.0  # waits ~1s, 2s, 4s ... between retries
+  respect_robots_txt: true
+  # {contact} is filled from SCRAPER_CONTACT in .env
+  user_agent: "ecommerce-scraper-portfolio/0.1 (+contact: {contact})"
+
+cleaning:
+  low_stock_threshold: 5      # "In stock (5 available)" or fewer -> LOW_STOCK
+  price_change_anomaly_pct: 50
+
+quality:
+  min_rows_first_run: 50      # first ever run: fail if fewer rows than this
+  max_drop_pct: 30            # fail if rows fall >30% below the trailing average
+  trailing_runs: 7            # how many previous runs form the average
+  selector_empty_ratio: 0.5   # a key selector empty for >50% of rows = layout probably changed
+
+output:
+  # Local/dev default. GitHub Actions overrides these with data/ and reports/.
+  data_dir: "out/data"
+  reports_dir: "out/reports"

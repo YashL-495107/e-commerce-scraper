@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets — never commit
+.env
+*.env
+!.env.example
+credentials*.json
+service_account*.json
+*-sa.json
+
+# Local/dev pipeline output (only GitHub Actions writes data/ and reports/)
+out/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

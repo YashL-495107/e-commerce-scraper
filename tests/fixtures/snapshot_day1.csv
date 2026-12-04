@@ -1,0 +1,9 @@
+product_id,url,title,brand,category,price,currency,original_price,discount_pct,stock_status,stock_qty,rating,review_count,scraped_at,run_date,is_simulated,anomaly_flags
+p1,https://x/p1,Normal price rise,,Fiction,10.00,GBP,,,IN_STOCK,20,4,0,2026-12-01T06:17:00Z,2026-12-01,False,
+p2,https://x/p2,Big price jump,,Fiction,20.00,GBP,,,IN_STOCK,18,3,0,2026-12-01T06:17:00Z,2026-12-01,False,
+p3,https://x/p3,Sells out,,Poetry,30.00,GBP,,,IN_STOCK,15,5,0,2026-12-01T06:17:00Z,2026-12-01,False,
+p4,https://x/p4,Restocked and cheaper,,Poetry,15.00,GBP,,,OUT_OF_STOCK,0,2,0,2026-12-01T06:17:00Z,2026-12-01,False,
+p5,https://x/p5,Delisted,,Default,12.00,GBP,,,IN_STOCK,17,1,0,2026-12-01T06:17:00Z,2026-12-01,False,
+p7,https://x/p7,Nothing changes,,Default,25.00,GBP,,,IN_STOCK,22,4,0,2026-12-01T06:17:00Z,2026-12-01,False,
+p8,https://x/p8,Price glitch to zero,,Travel,9.00,GBP,,,IN_STOCK,14,3,0,2026-12-01T06:17:00Z,2026-12-01,False,
+p9,https://x/p9,Low stock runs out,,Travel,40.00,GBP,,,LOW_STOCK,2,5,0,2026-12-01T06:17:00Z,2026-12-01,False,
