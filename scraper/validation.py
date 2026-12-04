@@ -42,6 +42,8 @@ class QualityReport(BaseModel):
     anomalies_found: int = 0
     anomalies_by_flag: dict[str, int] = Field(default_factory=dict)
     anomalies: list[dict[str, str]] = Field(default_factory=list)
+    prev_run_date: date | None = None  # the run this one was compared against
+    changes_by_type: dict[str, int] = Field(default_factory=dict)
     checks: list[CheckResult] = Field(default_factory=list)
 
     def add_check(self, check: CheckResult) -> None:

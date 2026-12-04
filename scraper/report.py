@@ -32,6 +32,16 @@ def to_markdown(r: QualityReport) -> str:
         f"| Duration | {r.duration_seconds or 0:.1f}s |",
         "",
     ]
+    lines += ["## Changes since previous run", ""]
+    if r.prev_run_date is None:
+        lines.append("First run: nothing to compare against yet.")
+    elif r.changes_by_type:
+        lines.append(f"Compared with {r.prev_run_date.isoformat()}:")
+        lines.append("")
+        lines += [f"- `{k}`: {v}" for k, v in r.changes_by_type.items()]
+    else:
+        lines.append(f"No changes since {r.prev_run_date.isoformat()}.")
+    lines.append("")
     if r.checks:
         lines += ["## Checks", "", "| Check | Result | Message |", "|---|---|---|"]
         lines += [f"| {c.name} | {'✅' if c.passed else '❌'} | {c.message} |" for c in r.checks]

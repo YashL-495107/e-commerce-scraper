@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -13,11 +14,20 @@ import httpx
 from scraper.cleaning import clean_records, flag_anomalies
 from scraper.config import Settings
 from scraper.crawler import crawl
+from scraper.history import (
+    append_run,
+    compute_changes,
+    load_history,
+    previous_prices,
+    previous_run,
+    write_changes,
+    write_history,
+)
 from scraper.http import PoliteClient
 from scraper.models import Product
 from scraper.parsers import Selectors
 from scraper.report import write_report
-from scraper.storage import read_previous_prices, write_latest_csv
+from scraper.storage import products_to_frame, write_latest_csv
 from scraper.validation import QualityReport, fill_report
 
 log = logging.getLogger(__name__)
@@ -43,8 +53,11 @@ def run_pipeline(
     reports_dir: Path,
     dry_run: bool = False,
     transport: httpx.AsyncBaseTransport | None = None,
+    now: datetime | None = None,
 ) -> RunResult:
-    started = datetime.now(UTC)
+    # `now` can be injected by tests to simulate runs on different days.
+    started = now or datetime.now(UTC)
+    t0 = time.monotonic()  # for duration; unaffected by clock changes or an injected `now`
     run_date = started.date()  # the UTC date, by design (see README output contract)
     report = QualityReport(run_date=run_date, started_at=started, pages_requested=pages)
 
@@ -56,10 +69,11 @@ def run_pipeline(
     cleaned = clean_records(
         crawled.raws, run_date, settings.site.currency_map, settings.cleaning.low_stock_threshold
     )
+    # Compare with the last *successful* run (history only ever holds successful runs).
+    history = load_history(data_dir)
+    prev = previous_run(history, run_date)
     anomalies = flag_anomalies(
-        cleaned.products,
-        read_previous_prices(data_dir),
-        settings.cleaning.price_change_anomaly_pct,
+        cleaned.products, previous_prices(prev), settings.cleaning.price_change_anomaly_pct
     )
     fill_report(
         report,
@@ -70,16 +84,24 @@ def run_pipeline(
         anomalies=anomalies,
     )
 
-    report.finished_at = datetime.now(UTC)
-    report.duration_seconds = round((report.finished_at - started).total_seconds(), 2)
+    snapshot = products_to_frame(cleaned.products)  # after flag_anomalies filled the flags
+    changes = compute_changes(prev, snapshot)
+    report.prev_run_date = prev["run_date"].iloc[0].date() if not prev.empty else None
+    report.changes_by_type = changes["change_type"].value_counts().to_dict()
+
+    report.duration_seconds = round(time.monotonic() - t0, 2)
+    report.finished_at = started + timedelta(seconds=report.duration_seconds)
 
     if dry_run:
         log.info("Dry run: nothing written.")
         return RunResult(report, cleaned.products)
 
     if report.passed:
-        write_latest_csv(cleaned.products, data_dir)
+        write_latest_csv(snapshot, data_dir)
+        write_history(append_run(history, snapshot), data_dir)
+        write_changes(changes, data_dir)
     else:
-        log.error("Run FAILED quality checks: keeping the previous good snapshot untouched.")
+        # Bad data never replaces good data: latest.csv, history and changes stay untouched.
+        log.error("Run FAILED quality checks: data/ left unchanged, only the report is written.")
     write_report(report, reports_dir)
     return RunResult(report, cleaned.products)

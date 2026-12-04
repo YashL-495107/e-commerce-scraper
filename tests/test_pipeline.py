@@ -43,3 +43,28 @@ def test_full_run_writes_contract_files(tmp_path, selectors):
     assert row["stock_status"] == "IN_STOCK" and row["stock_qty"] == 22
     assert pd.isna(row["brand"]) and bool(row["is_simulated"]) is False
     assert (reports / "latest.json").exists() and (reports / "latest.md").exists()
+
+
+def test_two_days_build_history_and_changes_file(tmp_path, selectors):
+    from datetime import UTC, datetime
+
+    from scraper.history import load_history
+
+    data, reports = tmp_path / "data", tmp_path / "reports"
+    for day in (1, 2):
+        transport, _ = fake_site()
+        res = run_pipeline(
+            fast_settings(tmp_path),
+            selectors,
+            pages=1,
+            data_dir=data,
+            reports_dir=reports,
+            transport=transport,
+            now=datetime(2026, 12, day, 6, 17, tzinfo=UTC),
+        )
+    assert res.report.prev_run_date.isoformat() == "2026-12-01"
+    assert res.report.changes_by_type == {}  # the fake site didn't change
+    assert load_history(data)["run_date"].nunique() == 2
+    changes = pd.read_csv(data / "changes_latest.csv")
+    assert changes.empty and "change_type" in changes.columns  # header written even if empty
+    assert (reports / "run_2026-12-01.json").exists() and (reports / "run_2026-12-02.json").exists()
