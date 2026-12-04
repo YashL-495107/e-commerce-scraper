@@ -31,21 +31,44 @@
 ## Architecture
 
 ```mermaid
-flowchart LR
-    cron["GitHub Actions<br/>daily 06:17 UTC"] --> run["python -m scraper run"]
-    subgraph pipeline["Pipeline (scraper/)"]
-        robots["robots.txt check"] --> crawl["Crawler<br/>httpx async · 2 at a time<br/>retries + backoff"]
-        crawl --> parse["Parsers<br/>selectors.yaml"]
-        parse --> clean["Cleaning<br/>prices · stock enum · dedupe"]
-        clean --> anomalies["Anomaly flags<br/>vs last good run"]
-        anomalies --> checks{"Quality gate +<br/>selector health"}
+flowchart TD
+    subgraph T["1 · Trigger"]
+        direction LR
+        cron["Daily cron"] --> cli["CLI run"]
     end
-    run --> robots
-    checks -- PASS --> data["data/latest.csv<br/>data/history.parquet<br/>data/changes_latest.csv"]
-    checks -- "PASS or FAIL" --> reports["reports/run_DATE.json/.md<br/>reports/latest.json"]
-    checks -- FAIL --> red["Red job + artifact<br/>data/ left untouched"]
-    data --> dash["Dashboard / Google Sheets / API<br/>(sample 3)"]
+
+    subgraph P["2 · Pipeline"]
+        direction LR
+        robots["robots.txt check"] --> crawl["Polite crawl"] --> parse["Parse HTML"]
+        parse --> clean["Clean + dedupe"] --> flags["Anomaly flags"] --> gate{"Quality gate"}
+    end
+
+    subgraph O["3 · Outputs"]
+        direction LR
+        data["PASS: data/ files"] --> dash["Dashboard / Sheets"]
+        reports["Always: reports/"]
+        fail["FAIL: red job"]
+    end
+
+    T --> P --> O
 ```
+
+**1 · Trigger.** GitHub Actions runs `daily.yml` at 06:17 UTC (or on demand via *Run workflow*), which calls `python -m scraper run --out data --reports reports`.
+
+**2 · Pipeline** (`scraper/`):
+
+- **robots.txt check:** loaded once per run with `urllib.robotparser`; disallowed URLs are skipped and logged.
+- **Polite crawl:** async `httpx`, honest User-Agent, 2 requests at a time, 1–1.5 s pauses, retries with exponential backoff, optional proxy.
+- **Parse HTML:** `selectolax` with every selector from `selectors.yaml`.
+- **Clean + dedupe:** decimal price + ISO currency, stock enum, trimmed text, one row per product id; unidentifiable rows dropped *with a reason*.
+- **Anomaly flags:** price ≤ 0, >50% price jump vs the last good run, missing price/currency.
+- **Quality gate:** row count vs the trailing average, plus selector health (key fields empty for most rows = layout changed).
+
+**3 · Outputs:**
+
+- **PASS:** `data/latest.csv`, `data/history.parquet` and `data/changes_latest.csv` are updated and committed, ready for the dashboard (sample 3), Google Sheets or an API.
+- **Always:** `reports/run_<date>.json/.md` and `reports/latest.json` are committed and shown on the Actions job summary page, whether the run passed or failed.
+- **FAIL:** the job goes red, and the report and log are uploaded as an artifact. `data/` is left exactly as it was after the last good run, and the failed run is not added to history.
 
 **Why no Playwright?** The target pages are plain server-rendered HTML; every field is in the first response. A real browser would be ~10× slower and heavier for zero gain. `httpx` + `selectolax` is enough. For a JavaScript-heavy client site, Playwright would replace only the fetch step.
 
