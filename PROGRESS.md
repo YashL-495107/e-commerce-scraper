@@ -17,6 +17,12 @@
 
 - **Owner's Windows test (Python 3.13, PowerShell 5.1):** 40 tests pass, dry run + 2-page run PASS (40/40 clean). Found BOM bug -> fixed (see Decisions). Suite also verified on Python 3.11 here.
 
+- **Phase 2 (in progress):**
+  - BOM fix (owner's Windows report): CSV + Markdown now `utf-8-sig`; tests check BOM on CSV/MD and none on JSON. README gained "Problems I caught" and an output-contract draft.
+  - 2.1 history.parquet + change detection (PRICE_CHANGE, OUT_OF_STOCK, BACK_IN_STOCK, NEW, REMOVED) proven with two hand-made snapshot fixtures.
+  - 2.2 Row-count quality gate (first run / short history / trailing 7) + selector health check naming broken selectors; failed runs leave data/ byte-identical.
+  - 2.3 ci.yml (ruff + pytest on Python 3.11 and 3.13) and daily.yml (cron 06:17 UTC + manual; commits reports with if: always(); uploads failure artifact; job fails). actionlint clean. 62 tests passing.
+
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
 - **Demo replay mode** — the sandbox's prices never change, so a clearly labelled SIMULATED mode applies fake changes to a *copy* of real data; simulated rows are labelled everywhere and never written to `data/`.
@@ -44,8 +50,15 @@
 - **(Owner) CSV + Markdown written as `utf-8-sig` (UTF-8 with BOM); JSON/Parquet unchanged** — Excel and PowerShell 5.1 misread BOM-less UTF-8; test enforces BOM on CSV/MD and none on JSON.
 - **Site category labels kept as-is ("Default", "Add a comment")** — they are the site's own labels; inventing categories would be fabricating data. Documented in README output contract.
 - **(Owner) ci.yml tests Python 3.11 and 3.13** — the oldest supported and the owner's local version.
+- **Change events are one row per event** — a product that got cheaper and came back in stock appears twice, so filtering by change_type is trivial for the dashboard.
+- **LOW_STOCK -> OUT_OF_STOCK counts as OUT_OF_STOCK; IN_STOCK <-> LOW_STOCK is not an event** — matches the brief's two stock events without noise.
+- **run_date stored in Parquet as a midnight timestamp (datetime64)**, written to CSV as `YYYY-MM-DD` — plots directly in Streamlit/pandas.
+- **Exit code 3 (selector health) wins over 2 (row drop)** when both fail — a broken selector is usually the root cause of the drop.
+- **Workflow contact defaults to the public repo URL** (override with repo variable SCRAPER_CONTACT) — honest UA without putting personal data in the repo.
+- **daily.yml uses `concurrency: daily-scrape`** — two runs can never write data/ at once.
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
 ## Next
-- Phase 2.1: history.parquet append (successful runs only, idempotent per run_date) + change detection (price changes, stock events) with the two-snapshot fixture tests.
-- Then 2.2 quality gate + selector health, 2.3 daily.yml + ci.yml -> ask owner to merge to main early.
+- Owner merges this branch to main so daily.yml starts building real history (after that, never commit data/ or reports/ from a branch).
+- Owner triggers daily.yml once by hand (Actions -> Daily scrape -> Run workflow) to confirm it commits to main.
+- Phase 3: demo replay (SIMULATED), sample_output/, full README, marketing/.
