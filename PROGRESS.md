@@ -30,6 +30,7 @@
   - sample_output/: real 20-row sample + real quality report from the first Actions run; simulated/ with its own README.
   - 3.2 Full README (all sections from BRIEF §7) + placeholder docs/actions_summary.png for the owner's screenshot.
   - 3.3 marketing/: upwork_portfolio.md, fiverr_gig.md, linkedin_post.md, demo_script.md.
+  - README diagram redone as `flowchart TD` with 3 layers (Trigger / Pipeline / Outputs), 2–4 word boxes, details in text below. GitHub render NOT verified from the session: sandbox proxy blocks github.githubassets.com and viewscreen.githubusercontent.com (HTTP 403 on CONNECT) — owner to confirm.
 
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
@@ -71,6 +72,7 @@
 - **Simulated latest copies are latest_SIMULATED.*** — a simulated report can never masquerade as the real latest.json.
 - **sample_output/ real files are copied from the bot's main-branch run** — the sample is real data, not a local run.
 - **Fiverr prices are suggestions only** ($30–60 / $80–150 / $200–400); owner sets final prices. "30 days of fixes" in Premium is also a suggestion.
+- **Mermaid: subgraphs linked to each other (T --> P --> O), not node-to-node** — Mermaid ignores a subgraph's `direction LR` when its nodes link outside it; linking whole subgraphs keeps each layer a short horizontal row.
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
 ## Next
