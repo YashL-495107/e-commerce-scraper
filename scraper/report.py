@@ -67,14 +67,13 @@ def to_markdown(r: QualityReport) -> str:
 def write_report(report: QualityReport, reports_dir: Path) -> Path:
     """Write run_<date>.json/.md and refresh latest.json/.md. Returns the JSON path."""
     reports_dir.mkdir(parents=True, exist_ok=True)
-    stem = f"run_{report.run_date.isoformat()}"
-    if report.simulated:
-        stem += "_SIMULATED"
+    suffix = "_SIMULATED" if report.simulated else ""
+    stem = f"run_{report.run_date.isoformat()}{suffix}"
     json_path = reports_dir / f"{stem}.json"
     md_path = reports_dir / f"{stem}.md"
     json_path.write_text(report.model_dump_json(indent=2), encoding="utf-8")
     md_path.write_text(to_markdown(report), encoding=TEXT_ENCODING)  # BOM for Windows
-    shutil.copyfile(json_path, reports_dir / "latest.json")
-    shutil.copyfile(md_path, reports_dir / "latest.md")
+    shutil.copyfile(json_path, reports_dir / f"latest{suffix}.json")
+    shutil.copyfile(md_path, reports_dir / f"latest{suffix}.md")
     log.info("Quality report written: %s (%s)", json_path, report.status)
     return json_path

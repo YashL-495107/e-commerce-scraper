@@ -1,6 +1,118 @@
-# e-commerce-scraper
+# E-commerce price & stock tracker
 
-> Work in progress — portfolio sample 1: a daily e-commerce price & stock tracker with cleaning, validation and quality reports.
+**A daily Python pipeline that scrapes a product catalogue, cleans and validates it, tracks price and stock changes, and fails loudly when data quality drops.**
+
+[![Daily scrape](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/daily.yml/badge.svg)](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/daily.yml)
+[![CI](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/ci.yml/badge.svg)](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/ci.yml)
+
+![GitHub Actions run summary: quality report and PASS](docs/actions_summary.png)
+
+> AI does 80% of the work fast. I make sure the last 20% is right, and I keep it running.
+> This repo is that last 20%: validation, quality reports, change tracking, scheduling and loud failures.
+
+---
+
+## Problem → solution
+
+**Problem.** You want to know every day what competitors charge and what is in stock. A quick scraper works once, then quietly breaks: the site changes its layout, half the rows come back empty, a price parses as `0`, and nobody notices until a wrong decision has been made.
+
+**Solution.** A small, boring, reliable pipeline:
+
+| Need | How this repo handles it |
+|---|---|
+| Fresh data every day | GitHub Actions runs at 06:17 UTC and commits the new data. No server to pay for. |
+| Clean, typed columns | Prices → decimal + ISO currency (`GBP`); stock text → `IN_STOCK` / `LOW_STOCK` / `OUT_OF_STOCK` / `UNKNOWN`; text trimmed; deduplicated on product id. |
+| Never invent data | Anything the site doesn't show stays empty, and the report shows the null rate per field. |
+| See what changed | `changes_latest.csv`: price changes (old → new, %), sold out, back in stock, new, removed. |
+| Catch bad data | Rows with no id are dropped *with a reason*; price ≤ 0, >50% price jumps and missing prices are flagged. |
+| Know when it breaks | Job goes **red** if rows fall >30% below the trailing average, or if key selectors come back empty (names the broken selector). Bad data never overwrites the last good snapshot. |
+| Be a good citizen | robots.txt checked at runtime, honest User-Agent, 2 requests at a time, polite delays, retries with backoff. |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    cron["GitHub Actions<br/>daily 06:17 UTC"] --> run["python -m scraper run"]
+    subgraph pipeline["Pipeline (scraper/)"]
+        robots["robots.txt check"] --> crawl["Crawler<br/>httpx async · 2 at a time<br/>retries + backoff"]
+        crawl --> parse["Parsers<br/>selectors.yaml"]
+        parse --> clean["Cleaning<br/>prices · stock enum · dedupe"]
+        clean --> anomalies["Anomaly flags<br/>vs last good run"]
+        anomalies --> checks{"Quality gate +<br/>selector health"}
+    end
+    run --> robots
+    checks -- PASS --> data["data/latest.csv<br/>data/history.parquet<br/>data/changes_latest.csv"]
+    checks -- "PASS or FAIL" --> reports["reports/run_DATE.json/.md<br/>reports/latest.json"]
+    checks -- FAIL --> red["Red job + artifact<br/>data/ left untouched"]
+    data --> dash["Dashboard / Google Sheets / API<br/>(sample 3)"]
+```
+
+**Why no Playwright?** The target pages are plain server-rendered HTML; every field is in the first response. A real browser would be ~10× slower and heavier for zero gain. `httpx` + `selectolax` is enough. For a JavaScript-heavy client site, Playwright would replace only the fetch step.
+
+## Run it on Windows (PowerShell)
+
+Requires Python 3.11+ ([python.org](https://www.python.org/downloads/), tick "Add python.exe to PATH").
+
+```powershell
+git clone https://github.com/YashL-495107/e-commerce-scraper.git
+cd e-commerce-scraper
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+If activation says scripts are disabled, run this once, then activate again:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+Install, configure, test, run:
+
+```powershell
+pip install -e ".[dev]"
+Copy-Item .env.example .env        # then put your email/website in SCRAPER_CONTACT
+pytest -q                           # 71 tests, no network needed
+python -m scraper run --pages 1 --dry-run   # fetch + parse, write nothing, print summary
+python -m scraper run --pages 5             # writes to out\data and out\reports
+python -m scraper demo-replay --source out\data\latest.csv --out out\simulated   # SIMULATED demo
+```
+
+On macOS/Linux use `python3 -m venv .venv` and `source .venv/bin/activate`; everything else is the same.
+
+| Command | What it does |
+|---|---|
+| `python -m scraper run` | Full run with `config.yaml` defaults (15 pages ≈ 300 products, ~4 min). |
+| `--pages N` | Listing pages to crawl (20 products each). |
+| `--out DIR` / `--reports DIR` | Output folders. Default `out/data` and `out/reports` (gitignored). GitHub Actions passes `--out data --reports reports`. |
+| `--dry-run` | Fetch and parse, write nothing, print the summary. |
+| `demo-replay --days 5 --seed 42` | **SIMULATED** changes on a copy of real data (see below). |
+
+**Exit codes:** `0` OK · `1` crash · `2` quality gate failed (too few rows) · `3` selector health failed (site layout probably changed).
+
+> Only GitHub Actions writes `data/` and `reports/`. Local runs write to `out/`. Note that a local run with fewer pages than usual against the real history will (correctly) fail the row-count gate.
+
+## Configuration
+
+| File | Holds |
+|---|---|
+| `config.yaml` | Pages, concurrency (2), delays, timeouts, retries, low-stock threshold (5), anomaly threshold (50%), quality-gate settings, output folders. |
+| `selectors.yaml` | **Every** CSS selector. A site redesign means editing this one file. |
+| `.env` (from `.env.example`) | `SCRAPER_CONTACT` (shown in the User-Agent), optional `SCRAPER_PROXY_URL` (off by default), `LOG_LEVEL`. Never committed. |
+
+In GitHub Actions, `SCRAPER_CONTACT` comes from a repository variable (falls back to this repo's URL) and `SCRAPER_PROXY_URL` from a repository secret.
+
+## Quality gates
+
+Run on every scrape; results are in the report and the Actions job summary.
+
+- **Row count.**
+  - First ever run: at least `min_rows_first_run` (50).
+  - Fewer than 7 previous runs: compared with the average of however many exist.
+  - Otherwise: compared with the trailing 7-run average.
+  - Fails if rows drop more than 30%.
+- **Selector health.** If a key field (`product_id`, `title`, `price`, `stock`) is empty for more than 50% of rows, the run fails with a message like:
+  `price (detail.price = 'div.product_main p.price_color') empty in 100% of 300 rows`.
+- **On failure:** the report is still committed, the report and log are uploaded as an Actions artifact, the job goes red, and `data/latest.csv`, `history.parquet` and `changes_latest.csv` stay exactly as they were after the last good run. A failed run is never appended to history.
 
 ## Output contract
 
@@ -11,11 +123,11 @@ A separate dashboard reads these files, so their paths and columns are kept stab
 | `data/latest.csv` | the newest clean snapshot (one row per product) |
 | `data/history.parquet` | all successful runs appended, with a `run_date` column |
 | `data/changes_latest.csv` | price changes and stock events from the latest run |
-| `reports/latest.json` | the quality report for the latest run |
+| `reports/latest.json` | the quality report for the latest run (also `latest.md`, and `run_<YYYY-MM-DD>.json/.md` per run) |
 
-**`run_date` is the UTC date of the run** (not your local date), and `scraped_at` is a UTC timestamp. A run at 02:00 in India (UTC+5:30) is still dated the previous day.
+**`run_date` is the UTC date of the run** (not your local date), and `scraped_at` is a UTC timestamp. A run at 02:00 in India (UTC+5:30) is still dated the previous day. In `history.parquet`, `run_date` is stored as a midnight timestamp so it plots directly; in CSV files it is `YYYY-MM-DD`.
 
-### `data/latest.csv` columns
+### `data/latest.csv` and `data/history.parquet` columns
 
 | Column | Type | Notes |
 |---|---|---|
@@ -28,26 +140,139 @@ A separate dashboard reads these files, so their paths and columns are kept stab
 | `currency` | text | ISO 4217 code, e.g. `GBP` |
 | `original_price` | decimal / empty | empty here: the site shows no "was" price |
 | `discount_pct` | decimal / empty | only computed when both prices are shown |
-| `stock_status` | text | `IN_STOCK`, `LOW_STOCK`, `OUT_OF_STOCK` or `UNKNOWN` |
+| `stock_status` | text | `IN_STOCK`, `LOW_STOCK` (≤ 5 left), `OUT_OF_STOCK` or `UNKNOWN` |
 | `stock_qty` | integer / empty | from "In stock (22 available)" |
 | `rating` | integer / empty | 0–5 stars |
 | `review_count` | integer / empty | |
 | `scraped_at` | UTC timestamp | |
 | `run_date` | date | UTC date of the run |
 | `is_simulated` | bool | `False` for real data; `True` only in the clearly labelled demo-replay files |
-| `anomaly_flags` | text | `;`-separated, e.g. `price_non_positive;price_jump`; empty = none |
+| `anomaly_flags` | text | `;`-separated: `price_non_positive`, `price_jump`, `missing_required:price`, `missing_required:currency`; empty = none |
 
 Empty cells mean the site didn't show the value: nothing is guessed.
 
+### `data/changes_latest.csv` columns
+
+| Column | Notes |
+|---|---|
+| `run_date`, `prev_run_date` | this run and the last successful run it was compared with (UTC dates) |
+| `product_id`, `title` | |
+| `change_type` | `PRICE_CHANGE`, `OUT_OF_STOCK`, `BACK_IN_STOCK`, `NEW` or `REMOVED` |
+| `old_price`, `new_price`, `pct_change` | `pct_change` only for `PRICE_CHANGE` (e.g. `-17.82`) |
+| `old_stock`, `new_stock` | stock status before / after |
+| `is_simulated` | `False` for real data |
+
+One row per event: a product that got cheaper *and* came back in stock appears twice. On the first run (nothing to compare with) the file has only the header.
+
+### `reports/latest.json` key fields
+
+`run_date`, `status` (`PASS`/`FAIL`), `simulated`, `rows_scraped`, `rows_clean`, `rows_dropped`, `dropped_by_reason`, `duplicates_removed`, `null_rate` (per field, 0–1), `anomalies_found`, `anomalies_by_flag`, `anomalies` (list), `changes_by_type`, `prev_run_date`, `checks` (name / passed / message / details), `fetch_errors`, `urls_skipped_by_robots`, `duration_seconds`.
+
 **Encoding:** CSV and Markdown files are UTF-8 **with a BOM** so Excel and Windows PowerShell 5.1 display characters like `’ — £` correctly. pandas, Python's `csv` module and Streamlit read them without any extra options. JSON is plain UTF-8.
+
+## Sample output
+
+**Real data** (`data/latest.csv`, first scheduled run on 2026-12-04, selected columns):
+
+| product_id | title | category | price | currency | stock_status | stock_qty | rating |
+|:--|:--|:--|--:|:--|:--|--:|--:|
+| a897fe39b1053632 | A Light in the Attic | Poetry | 51.77 | GBP | IN_STOCK | 22 | 3 |
+| 90fa61229261140a | Tipping the Velvet | Historical Fiction | 53.74 | GBP | IN_STOCK | 20 | 1 |
+| 6957f44c3847a760 | Soumission | Fiction | 50.10 | GBP | IN_STOCK | 20 | 1 |
+| e00eb4fd7b871a48 | Sharp Objects | Mystery | 47.82 | GBP | IN_STOCK | 20 | 4 |
+| 4165285e1663650f | Sapiens: A Brief History of Humankind | History | 54.23 | GBP | IN_STOCK | 20 | 5 |
+
+Real quality report: 300 rows scraped, 300 clean, 0 dropped, 0 duplicates, 0 anomalies, both checks PASS, 220 s scrape. See [`sample_output/quality_report_sample.md`](sample_output/quality_report_sample.md).
+
+**⚠️ SIMULATED changes** (demo replay, `sample_output/simulated/changes_latest_SIMULATED.csv`):
+
+| run_date | title | change_type | old_price | new_price | pct_change | old_stock | new_stock | is_simulated |
+|:--|:--|:--|--:|--:|--:|:--|:--|:--|
+| 2026-12-04 | So Cute It Hurts!!, Vol. 6 | PRICE_CHANGE | 35.43 | 56.85 | 60.46 ⚠️ `price_jump` | IN_STOCK | IN_STOCK | True |
+| 2026-12-04 | Luckiest Girl Alive | PRICE_CHANGE | 49.83 | 40.95 | -17.82 | IN_STOCK | IN_STOCK | True |
+| 2026-12-04 | orange: The Complete Collection 1 | PRICE_CHANGE | 57.13 | 67.06 | 17.38 | IN_STOCK | IN_STOCK | True |
+| 2026-12-04 | Poems That Make Grown Women Cry | OUT_OF_STOCK | 14.19 | 14.19 | | IN_STOCK | OUT_OF_STOCK | True |
+| 2026-12-04 | The Songs of the Gods | BACK_IN_STOCK | 44.48 | 44.48 | | OUT_OF_STOCK | IN_STOCK | True |
+
+### Why simulated data, and how it's kept separate
+
+books.toscrape.com is a practice sandbox: its prices and stock **never change**, so real runs always report 0 changes. To show what change tracking looks like on a live catalogue, `python -m scraper demo-replay` copies a real snapshot and applies **seeded random** price and stock changes over 5 simulated days (109 events: 72 price changes, 20 sell-outs, 15 restocks, 1 removal, 1 relisting). Each simulated day goes through the **same** anomaly, change-detection and report code as real runs.
+
+Simulated data is labelled everywhere: `is_simulated = True` on every row, `SIMULATED` in every file name, a banner and `"simulated": true` in every report. The command refuses to write into `data/` or `reports/`. Change detection itself is also proven without simulation, by tests over two hand-made snapshots (`tests/fixtures/snapshot_day1.csv` / `snapshot_day2.csv`) that cover every change type.
+
+## Tests
+
+```powershell
+pytest -q        # 71 tests
+ruff check .     # lint
+```
+
+- Parsers run against real saved pages in `tests/fixtures/`, plus hand-edited "out of stock" and "site redesigned" copies.
+- Cleaning and validation: prices, currencies, stock text, dedupe, dropped-row reasons, null rates and anomaly flags.
+- Change detection: two-snapshot fixtures, history idempotency and Parquet round trips.
+- The quality gate: first run, short history, the trailing 7-run window, and zero rows.
+- Selector health: names the broken selectors.
+- Crawler: pagination, retries, no retry on 404, robots.txt skipping and the concurrency limit, all through `httpx.MockTransport`. **No test touches the live site.**
+- Failure path: a failed run leaves `data/` byte-for-byte unchanged and still writes the report.
+- Encoding: a BOM on CSV and Markdown, none on JSON.
+- Demo replay: labelling, dates, determinism and the refusal to write into real folders.
+
+CI runs the suite on Python 3.11 and 3.13 on every push.
 
 ## Problems I caught
 
 - **`£` turning into `Â£`.** The site doesn't declare a character set in its HTTP headers, so a client can guess wrong and decode `£` as `Â£`. The HTTP client is pinned to UTF-8, and the cleaning step strips a stray `Â` as a safety net (covered by a test).
 - **Garbled text in Excel and PowerShell on Windows.** Excel and Windows PowerShell 5.1 read UTF-8 files without a BOM as ANSI, so a report title showed `â€”` and `âœ…`, and Excel would show "Shakespeare’s" as "Shakespeareâ€™s". Found while testing on Windows; fixed by writing CSV and Markdown as `utf-8-sig` (UTF-8 with BOM), with a test that checks the BOM is there and that JSON has none.
+- **Odd category labels.** 47 of the 300 books (about 1 in 6) sit in the site's catch-all `Default` category, and 12 in `Add a comment`. They are real labels from the site, so they are kept and documented instead of being silently "fixed".
+- **Mixed-type columns.** An early version produced a `pct_change` column mixing numbers and `None`, which breaks sorting in pandas and dashboards. It is now always numeric, and a test enforces that.
+
+## What this costs a client / how I'd adapt it to your site
+
+**Running cost: about $0/month.**
+- A public repository gets unlimited GitHub Actions minutes.
+- A private repository uses about 4 minutes a day (≈ 125 min/month), well inside the 2,000 free minutes on GitHub Free.
+- There is no server, database or proxy to pay for unless your site needs one.
+
+**Adapting it to your site:**
+
+1. **Check the site** (robots.txt, terms, public pages only) and agree on the fields you need.
+2. **Write new selectors** in `selectors.yaml`, and adjust the parser if the page structure is very different. Save a few of your pages as test fixtures.
+3. **Tune the config:** pages or URLs, currency, the low-stock threshold, the anomaly thresholds and the schedule.
+4. **Choose a delivery format:** CSV in the repo (as here), Google Sheets, a database (SQLite or Postgres/Supabase) or a small API.
+5. **Maintenance:** when the site changes, the selector health check turns the job red and names the selector, so a fix is usually a one-line change in `selectors.yaml`.
+
+A static site like this one takes 1–3 days, including tests and docs. JavaScript-heavy sites (Playwright), logins or anti-bot protection take longer and are quoted separately.
 
 ## Legal & ethics note
 
-- **Target:** [books.toscrape.com](https://books.toscrape.com), a public sandbox catalogue built specifically for people to practise web scraping. It does not publish a `robots.txt` (the URL returns 404), so no paths are disallowed; the scraper still checks robots.txt on every run and stays rate-limited and polite.
-- **Data used:** only public product information (title, price, stock, rating, category, URL). No login, no accounts, no personal data.
-- **Simulated data:** because the sandbox's prices never change, this repo includes a *demo replay* mode that applies **simulated** price and stock changes to a copy of the data so the change-tracking output can be shown. Anything simulated is labelled `SIMULATED` / `is_simulated = true` wherever it appears and is never mixed into the real `data/` folder.
+- **Target:** [books.toscrape.com](https://books.toscrape.com) is a public sandbox catalogue built specifically for people to practise web scraping. It publishes no `robots.txt` (the URL returns 404), so no paths are disallowed. The scraper still checks robots.txt on every run and skips any disallowed URL.
+- **Data used:** only public product information (title, price, stock, rating, category and URL). No login, no accounts and no personal data.
+- **Politeness:**
+  - an honest User-Agent naming the project and a contact;
+  - at most 2 requests at a time, with a 1–1.5 s pause after each;
+  - retries with exponential backoff, which also respect `Retry-After`;
+  - about 300 products a day.
+- **Simulated data:** the demo-replay output is fake by design. It is labelled `SIMULATED` / `is_simulated = true` wherever it appears and is never mixed into the real `data/` folder.
+- **For client work:** I only scrape public pages, I respect robots.txt and rate limits, and I don't collect personal data. Whether a site's terms allow scraping is checked before any work starts.
+
+## Project structure
+
+```
+scraper/            pipeline code (config, http, robots, crawler, parsers, cleaning,
+                    validation, quality_gate, selector_health, history, report, storage,
+                    pipeline, demo_replay, __main__ = CLI)
+tests/              71 pytest tests + fixtures/ (saved HTML, hand-made snapshots)
+data/  reports/     real output, written only by GitHub Actions
+sample_output/      real sample + simulated/ demo replay
+marketing/          portfolio and gig copy
+.github/workflows/  ci.yml (tests) and daily.yml (scheduled scrape)
+config.yaml  selectors.yaml  .env.example  pyproject.toml
+```
+
+**Repo growth:** `history.parquet` is rewritten daily (~45 KB now), so the repo grows by roughly 10–20 MB a year. That's fine for a demo. For a long-running client job I'd move history to a database or object storage.
+
+## Hire me for this
+
+I build and maintain Python data pipelines: web scraping, cleaning and structured delivery (CSV, Google Sheets or an API), with tests, quality reports and scheduling like the above.
+
+**→ [Hire me on Upwork](https://www.upwork.com/freelancers/YOUR-PROFILE)** · **[Fiverr](https://www.fiverr.com/YOUR-USERNAME)** · **[LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE)** <!-- TODO: replace the placeholder links -->

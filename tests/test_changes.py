@@ -96,3 +96,9 @@ def test_history_append_is_idempotent_per_run_date(tmp_path):
     # Parquet round trip keeps dtypes the dashboard relies on
     assert str(back["run_date"].dtype).startswith("datetime64")
     assert back["price"].dtype == "float64"
+
+
+def test_change_columns_are_numeric():
+    c = compute_changes(DAY1, DAY2)
+    for col in ("old_price", "new_price", "pct_change"):
+        assert c[col].dtype == "float64"

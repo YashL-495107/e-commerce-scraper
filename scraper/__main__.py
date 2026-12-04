@@ -2,6 +2,7 @@
 
     python -m scraper run --pages 5 --out out/data
     python -m scraper run --dry-run
+    python -m scraper demo-replay --days 5 --seed 42   # SIMULATED changes, clearly labelled
 
 Exit codes: 0 = success, 1 = unexpected error, 2 = quality gate failed (too few rows),
 3 = selector health failed (site layout probably changed).
@@ -37,6 +38,26 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument(
         "--dry-run", action="store_true", help="fetch and parse, write nothing, print summary"
     )
+
+    demo = sub.add_parser(
+        "demo-replay",
+        help="SIMULATED: apply fake price/stock changes to a copy of real data (labelled)",
+    )
+    demo.add_argument(
+        "--source",
+        type=Path,
+        default=Path("data/latest.csv"),
+        help="real snapshot to copy (default: data/latest.csv)",
+    )
+    demo.add_argument(
+        "--out",
+        type=Path,
+        default=Path("sample_output/simulated"),
+        help="where to write (never data/ or reports/)",
+    )
+    demo.add_argument("--days", type=int, default=5, help="simulated days after day 0")
+    demo.add_argument("--seed", type=int, default=42, help="random seed (same seed = same output)")
+    demo.add_argument("--config", type=Path, help="path to config.yaml")
     return p
 
 
@@ -66,6 +87,8 @@ def main(argv: list[str] | None = None) -> int:
     # httpx logs every request at INFO; only show that when debugging.
     if settings.log_level != "DEBUG":
         logging.getLogger("httpx").setLevel(logging.WARNING)
+    if args.command == "demo-replay":
+        return demo_replay(args, settings)
     try:
         result = run_pipeline(
             settings,
@@ -80,6 +103,19 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_ERROR
     log.info("Run summary:%s", summary(result.report))
     return exit_code(result.report)
+
+
+def demo_replay(args, settings) -> int:
+    from scraper.demo_replay import run_replay
+
+    try:
+        res = run_replay(settings, args.source, args.out, days=args.days, seed=args.seed)
+    except Exception:
+        log.exception("Demo replay failed")
+        return EXIT_ERROR
+    counts = res.all_changes["change_type"].value_counts().to_dict()
+    log.info("SIMULATED change events over %d days: %s", res.days, counts)
+    return EXIT_OK
 
 
 def exit_code(report) -> int:
