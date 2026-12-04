@@ -8,7 +8,7 @@ I build Python scrapers that keep working. You get clean, structured data (CSV, 
 
 Public data only. I check robots.txt and the site's terms before starting, and I scrape politely.
 
-Example: a daily price and stock tracker with 71 automated tests → https://github.com/YashL-495107/e-commerce-scraper
+Example: a daily price and stock tracker with 83 automated tests → https://github.com/YashL-495107/e-commerce-scraper
 
 ## Packages
 

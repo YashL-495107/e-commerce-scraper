@@ -94,7 +94,7 @@ Install, configure, test, run:
 ```powershell
 pip install -e ".[dev]"
 Copy-Item .env.example .env        # then put your email/website in SCRAPER_CONTACT
-pytest -q                           # 71 tests, no network needed
+pytest -q                           # 83 tests, no network needed
 python -m scraper run --pages 1 --dry-run   # fetch + parse, write nothing, print summary
 python -m scraper run --pages 5             # writes to out\data and out\reports
 python -m scraper demo-replay --source out\data\latest.csv --out out\simulated   # SIMULATED demo
@@ -109,8 +109,9 @@ On macOS/Linux use `python3 -m venv .venv` and `source .venv/bin/activate`; ever
 | `--out DIR` / `--reports DIR` | Output folders. Default `out/data` and `out/reports` (gitignored). GitHub Actions passes `--out data --reports reports`. |
 | `--dry-run` | Fetch and parse, write nothing, print the summary. |
 | `demo-replay --days 5 --seed 42` | **SIMULATED** changes on a copy of real data (see below). |
+| `export-sheets --data DIR --reports DIR` | Push the outputs to a Google Sheet (optional, see below). |
 
-**Exit codes:** `0` OK · `1` crash · `2` quality gate failed (too few rows) · `3` selector health failed (site layout probably changed).
+**Exit codes:** `0` OK · `1` crash · `2` quality gate failed (too few rows) · `3` selector health failed (site layout probably changed) · `4` Google Sheets export failed.
 
 > Only GitHub Actions writes `data/` and `reports/`. Local runs write to `out/`. Note that a local run with fewer pages than usual against the real history will (correctly) fail the row-count gate.
 
@@ -120,9 +121,87 @@ On macOS/Linux use `python3 -m venv .venv` and `source .venv/bin/activate`; ever
 |---|---|
 | `config.yaml` | Pages, concurrency (2), delays, timeouts, retries, low-stock threshold (5), anomaly threshold (50%), quality-gate settings, output folders. |
 | `selectors.yaml` | **Every** CSS selector. A site redesign means editing this one file. |
-| `.env` (from `.env.example`) | `SCRAPER_CONTACT` (shown in the User-Agent), optional `SCRAPER_PROXY_URL` (off by default), `LOG_LEVEL`. Never committed. |
+| `.env` (from `.env.example`) | `SCRAPER_CONTACT` (shown in the User-Agent), optional `SCRAPER_PROXY_URL` (off by default), `LOG_LEVEL`, and the optional Google Sheets settings (below). Never committed. |
 
-In GitHub Actions, `SCRAPER_CONTACT` comes from a repository variable (falls back to this repo's URL) and `SCRAPER_PROXY_URL` from a repository secret.
+In GitHub Actions, `SCRAPER_CONTACT` comes from a repository variable (falls back to this repo's URL); `SCRAPER_PROXY_URL`, `GOOGLE_SERVICE_ACCOUNT_JSON` and `GOOGLE_SHEET_ID` come from repository secrets.
+
+## Google Sheets delivery (optional)
+
+`python -m scraper export-sheets` pushes the outputs to a Google Sheet. In GitHub Actions it runs after every daily run, but only if the two secrets below exist; otherwise the step is skipped with a notice.
+
+| Tab | Contents |
+|---|---|
+| `latest` | `data/latest.csv` (same columns) |
+| `changes_latest` | `data/changes_latest.csv` |
+| `run_log` | one row per run, PASS **and** FAIL: rows, drops, anomalies, change counts, failed checks |
+
+On a failed run, `run_log` records the FAIL while `latest` keeps showing the last good data.
+
+**Design choices:**
+- Credentials come only from environment variables or GitHub secrets, never from the repo.
+- The service account gets the Sheets-only scope (no Drive access), so it can only touch sheets you explicitly share with it.
+- Values are written RAW, so a scraped title like `=HYPERLINK(…)` stays text and never runs as a formula.
+- Each tab is written first and shrunk afterwards, so it is never left empty mid-update.
+
+### Setup (about 10 minutes, free)
+
+**1. Create a Google Cloud project.**
+- Open [console.cloud.google.com](https://console.cloud.google.com) and sign in with your Google account.
+- In the project picker at the top, choose **New project**, name it (e.g. `scraper-sheets`) and create it.
+- Make sure the new project is selected.
+
+**2. Enable the Google Sheets API.**
+- Go to **APIs & Services → Library**, search for **Google Sheets API**, and click **Enable**.
+
+**3. Create the service account** (a robot Google account for the scraper).
+- Go to **IAM & Admin → Service Accounts → Create service account**.
+- Name it, e.g. `sheets-writer`, and click **Create and continue**.
+- Skip the optional "grant access" steps (it needs no project roles) and click **Done**.
+
+**4. Create a JSON key.**
+- Click the new service account, open the **Keys** tab, then **Add key → Create new key → JSON → Create**.
+- A `.json` file downloads. **Treat it like a password.**
+- If key creation is blocked ("Service account key creation is disabled"), your Google organisation forbids keys. A personal Gmail account normally doesn't.
+
+**5. Create the sheet and share it with the robot.**
+- Create a blank sheet at [sheets.new](https://sheets.new).
+- Copy its ID: the long part of the URL between `/d/` and `/edit`.
+- Click **Share** and paste the service account's email. It's the `client_email` in the key file, something like `sheets-writer@scraper-sheets.iam.gserviceaccount.com`.
+- Give it **Editor**, untick "Notify people", and click **Share**.
+
+**6. Test locally (PowerShell, from the repo folder).** This uses the real data the bot already committed, so no scrape is needed:
+
+```powershell
+git pull
+pip install -e ".[sheets]"
+New-Item -ItemType Directory -Force secrets | Out-Null
+Move-Item "$HOME\Downloads\scraper-sheets-*.json" secrets\service_account.json
+notepad .env     # set GOOGLE_SHEET_ID=<your sheet ID>
+                 # and GOOGLE_SERVICE_ACCOUNT_FILE=secrets/service_account.json
+python -m scraper export-sheets --data data --reports reports
+```
+
+The sheet should now have `latest`, `changes_latest` and `run_log` tabs. `secrets/` is gitignored, so the key can't be committed by accident.
+
+**7. Add the GitHub secrets.**
+- In the repo, go to **Settings → Secrets and variables → Actions → New repository secret**.
+- `GOOGLE_SERVICE_ACCOUNT_JSON`: paste the **whole** key file. To copy it in PowerShell:
+  `Get-Content secrets\service_account.json -Raw | Set-Clipboard`
+- `GOOGLE_SHEET_ID`: the sheet ID from step 5.
+
+**8. Check it.**
+- Go to **Actions → Daily scrape → Run workflow**.
+- The **Export to Google Sheets (optional)** step should be green, and the `run_log` tab gets a new row.
+
+**If the key ever leaks:** go to Google Cloud → the service account → **Keys**, delete it, and create a new one (step 4). The old key stops working immediately.
+
+## More delivery options (available on request)
+
+- **SQLite:** a single-file database for local analysis.
+- **Supabase / PostgreSQL:** a hosted database with an instant REST API.
+- **A small JSON API** in front of either.
+
+The pipeline already produces typed, validated tables, so each of these is a thin export step like the Sheets one.
 
 ## Quality gates
 
@@ -226,7 +305,7 @@ Simulated data is labelled everywhere: `is_simulated = True` on every row, `SIMU
 ## Tests
 
 ```powershell
-pytest -q        # 71 tests
+pytest -q        # 83 tests
 ruff check .     # lint
 ```
 
@@ -239,6 +318,7 @@ ruff check .     # lint
 - Failure path: a failed run leaves `data/` byte-for-byte unchanged and still writes the report.
 - Encoding: a BOM on CSV and Markdown, none on JSON.
 - Demo replay: labelling, dates, determinism and the refusal to write into real folders.
+- Google Sheets export, through a fake client so no network or keys are needed: tabs, number and empty-cell handling, formula-like text kept as text, write-then-shrink, `run_log` upsert, and clear errors for missing or bad credentials.
 
 CI runs the suite on Python 3.11 and 3.13 on every push.
 
@@ -261,7 +341,7 @@ CI runs the suite on Python 3.11 and 3.13 on every push.
 1. **Check the site** (robots.txt, terms, public pages only) and agree on the fields you need.
 2. **Write new selectors** in `selectors.yaml`, and adjust the parser if the page structure is very different. Save a few of your pages as test fixtures.
 3. **Tune the config:** pages or URLs, currency, the low-stock threshold, the anomaly thresholds and the schedule.
-4. **Choose a delivery format:** CSV in the repo (as here), Google Sheets, a database (SQLite or Postgres/Supabase) or a small API.
+4. **Choose a delivery format:** CSV in the repo (as here), Google Sheets (built in, see above), or on request a database (SQLite or Postgres/Supabase) or a small API.
 5. **Maintenance:** when the site changes, the selector health check turns the job red and names the selector, so a fix is usually a one-line change in `selectors.yaml`.
 
 A static site like this one takes 1–3 days, including tests and docs. JavaScript-heavy sites (Playwright), logins or anti-bot protection take longer and are quoted separately.
@@ -283,8 +363,8 @@ A static site like this one takes 1–3 days, including tests and docs. JavaScri
 ```
 scraper/            pipeline code (config, http, robots, crawler, parsers, cleaning,
                     validation, quality_gate, selector_health, history, report, storage,
-                    pipeline, demo_replay, __main__ = CLI)
-tests/              71 pytest tests + fixtures/ (saved HTML, hand-made snapshots)
+                    pipeline, demo_replay, sheets, __main__ = CLI)
+tests/              83 pytest tests + fixtures/ (saved HTML, hand-made snapshots)
 data/  reports/     real output, written only by GitHub Actions
 sample_output/      real sample + simulated/ demo replay
 marketing/          portfolio and gig copy

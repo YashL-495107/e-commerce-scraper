@@ -4,7 +4,7 @@
 Daily Competitor Price & Stock Tracker — Python Scraper with Data Quality Checks
 
 ## Description (2–3 lines)
-A Python pipeline that scrapes ~300 products every day, cleans them into typed columns (decimal price + ISO currency, stock status enum) and tracks price changes and stock events between runs. Every run produces a quality report, and the job fails loudly (with the broken selector named) if rows drop >30% or the site's layout changes — so bad data never reaches your sheet. Runs free on GitHub Actions; 71 automated tests.
+A Python pipeline that scrapes ~300 products every day, cleans them into typed columns (decimal price + ISO currency, stock status enum) and tracks price changes and stock events between runs. Every run produces a quality report, and the job fails loudly (with the broken selector named) if rows drop >30% or the site's layout changes — so bad data never reaches your sheet. Runs free on GitHub Actions; 83 automated tests.
 
 ## Skill tags
 Python · Web Scraping · Data Extraction · Data Cleaning · Data Validation · ETL Pipeline · pandas · httpx · Pydantic · GitHub Actions · Automation · CSV · Parquet · Price Monitoring · Competitor Analysis
