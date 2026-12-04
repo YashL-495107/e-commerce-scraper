@@ -147,6 +147,9 @@ def compute_changes(prev: pd.DataFrame, curr: pd.DataFrame) -> pd.DataFrame:
             add(row, BACK_IN_STOCK)
 
     changes = pd.DataFrame(events, columns=CHANGE_COLUMNS)
+    # Numeric columns must be numeric (None -> NaN) so the dashboard can sort/filter them.
+    for col in ("old_price", "new_price", "pct_change"):
+        changes[col] = pd.to_numeric(changes[col], errors="coerce").astype("float64")
     order = {t: i for i, t in enumerate([PRICE_CHANGE, OUT_OF_STOCK, BACK_IN_STOCK, NEW, REMOVED])}
     return changes.sort_values(
         ["change_type", "product_id"],

@@ -1,0 +1,110 @@
+﻿run_date,prev_run_date,product_id,title,change_type,old_price,new_price,pct_change,old_stock,new_stock,is_simulated
+2026-11-30,2026-11-29,081305e6df719dff,The Testament of Mary,PRICE_CHANGE,52.67,57.47,9.11,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,3d76bc83c6b644c9,The Dovekeepers,PRICE_CHANGE,48.78,43.37,-11.09,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,57e5a4d515c8ce44,Lumberjanes Vol. 3: A Terrible Plan (Lumberjanes #9-12),PRICE_CHANGE,19.92,22.6,13.45,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,657fe5ead67a7767,Untitled Collection: Sabbath Poems 2014,PRICE_CHANGE,14.27,16.86,18.15,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,6d5300b2d8f37e07,"Avatar: The Last Airbender: Smoke and Shadow, Part 3 (Smoke and Shadow #3)",PRICE_CHANGE,28.09,52.16,85.69,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,7add3f8e49ec0826,Fifty Shades Darker (Fifty Shades #2),PRICE_CHANGE,21.96,18.0,-18.03,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,8754c83ab2a7ae71,"Codename Baboushka, Volume 1: The Conclave of Death",PRICE_CHANGE,36.72,34.52,-5.99,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,9287e238d7c3b06e,The House by the Lake,PRICE_CHANGE,36.95,32.19,-12.88,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,c8f7f0cb1abb9cac,Reasons to Stay Alive,PRICE_CHANGE,26.41,30.58,15.79,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,caa2e5b3fb1b2d4c,Mr. Mercedes (Bill Hodges Trilogy #1),PRICE_CHANGE,28.9,33.81,16.99,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,cfeb1e1e0e695b58,Night Sky with Exit Wounds,PRICE_CHANGE,41.05,37.48,-8.7,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,d6670dfe3e7b42bd,The Emerald Mystery,PRICE_CHANGE,23.15,26.98,16.54,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,edb3097e71330040,Finders Keepers (Bill Hodges Trilogy #2),PRICE_CHANGE,53.53,44.81,-16.29,IN_STOCK,IN_STOCK,True
+2026-11-30,2026-11-29,02b74068fa98d8a4,Old School (Diary of a Wimpy Kid #10),OUT_OF_STOCK,11.83,11.83,,IN_STOCK,OUT_OF_STOCK,True
+2026-11-30,2026-11-29,31001a1210623bd4,Poems That Make Grown Women Cry,OUT_OF_STOCK,14.19,14.19,,IN_STOCK,OUT_OF_STOCK,True
+2026-11-30,2026-11-29,cedf82b5086e4691,The Natural History of Us (The Fine Art of Pretending #2),OUT_OF_STOCK,45.22,45.22,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-01,2026-11-30,11809b1d323b3057,orange: The Complete Collection 1 (orange: The Complete Collection #1),PRICE_CHANGE,48.41,57.13,18.01,IN_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,1528279aec1f3dce,The Star-Touched Queen,PRICE_CHANGE,46.02,50.3,9.3,IN_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,37c0cb19713d8dda,The White Cat and the Monk: A Retelling of the Poem “Pangur Bán”,PRICE_CHANGE,58.08,54.49,-6.18,IN_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,4c8b7540409da4ac,Swell: A Year of Waves,PRICE_CHANGE,45.58,40.0,-12.24,IN_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,590a9cccf7db9f7d,Throne of Glass (Throne of Glass #1),PRICE_CHANGE,35.07,37.75,7.64,IN_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,6be3beb0793a53e7,Sophie's World,PRICE_CHANGE,15.94,18.6,16.69,IN_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,74baabfc8fd84b38,Bossypants,PRICE_CHANGE,49.46,56.13,13.49,IN_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,76c84daa539426e2,"Unbroken: A World War II Story of Survival, Resilience, and Redemption",PRICE_CHANGE,45.95,50.62,10.16,IN_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,7d385d34d12e60ff,The Nameless City (The Nameless City #1),PRICE_CHANGE,38.16,36.23,-5.06,IN_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,9270575728a13a61,"William Shakespeare's Star Wars: Verily, A New Hope (William Shakespeare's Star Wars #4)",PRICE_CHANGE,43.3,38.53,-11.02,IN_STOCK,OUT_OF_STOCK,True
+2026-12-01,2026-11-30,bb8245f52c7cce8f,Amid the Chaos,PRICE_CHANGE,36.58,30.08,-17.77,IN_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,d69dd8dac66f9f84,Louisa: The Extraordinary Life of Mrs. Adams,PRICE_CHANGE,16.85,15.88,-5.76,IN_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,d7310206583a54b6,Reskilling America: Learning to Labor in the Twenty-First Century,PRICE_CHANGE,19.83,21.25,7.16,IN_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,047097293bb4d1c0,"Wonder Woman: Earth One, Volume One (Wonder Woman: Earth One #1)",OUT_OF_STOCK,37.34,37.34,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-01,2026-11-30,0e691eda369f4e09,Princess Between Worlds (Wide-Awake Princess #5),OUT_OF_STOCK,13.34,13.34,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-01,2026-11-30,2b5054a4192e9b06,Why the Right Went Wrong: Conservatism--From Goldwater to the Tea Party and Beyond,OUT_OF_STOCK,52.65,52.65,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-01,2026-11-30,9270575728a13a61,"William Shakespeare's Star Wars: Verily, A New Hope (William Shakespeare's Star Wars #4)",OUT_OF_STOCK,43.3,38.53,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-01,2026-11-30,02b74068fa98d8a4,Old School (Diary of a Wimpy Kid #10),BACK_IN_STOCK,11.83,11.83,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,cedf82b5086e4691,The Natural History of Us (The Fine Art of Pretending #2),BACK_IN_STOCK,45.22,45.22,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-01,2026-11-30,efc3768127714ec3,The Bridge to Consciousness: I'm Writing the Bridge Between Science and Our Old and New Beliefs.,REMOVED,32.0,,,IN_STOCK,,True
+2026-12-02,2026-12-01,0fa6dceead7ce47a,"Princess Jellyfish 2-in-1 Omnibus, Vol. 01 (Princess Jellyfish 2-in-1 Omnibus #1)",PRICE_CHANGE,13.61,11.49,-15.58,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,46c1530d7546ea6d,"Deliciously Ella Every Day: Quick and Easy Recipes for Gluten-Free Snacks, Packed Lunches, and Simple Meals",PRICE_CHANGE,42.16,34.64,-17.84,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,6fd646a334e6e133,What's It Like in Space?: Stories from Astronauts Who've Been There,PRICE_CHANGE,19.6,17.97,-8.32,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,796c87ddbbaaf8c5,You Are What You Love: The Spiritual Power of Habit,PRICE_CHANGE,21.87,19.27,-11.89,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,842790dfaa937484,A Fierce and Subtle Poison,PRICE_CHANGE,28.13,32.13,14.22,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,8754c83ab2a7ae71,"Codename Baboushka, Volume 1: The Conclave of Death",PRICE_CHANGE,34.52,31.6,-8.46,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,8c9e6bf2467d740d,"The Inefficiency Assassin: Time Management Tactics for Working Smarter, Not Longer",PRICE_CHANGE,20.59,24.49,18.94,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,8ecf0356a3878811,"Overload: How to Unplug, Unwind, and Unleash Yourself from the Pressure of Stress",PRICE_CHANGE,52.15,43.9,-15.82,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,af58a74e4b2a23a0,Pet Sematary,PRICE_CHANGE,10.56,11.4,7.95,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,c2e46a2ee3b4a322,Chase Me (Paris Nights #2),PRICE_CHANGE,25.27,22.92,-9.3,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,d69dd8dac66f9f84,Louisa: The Extraordinary Life of Mrs. Adams,PRICE_CHANGE,15.88,18.28,15.11,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,e4ac92d89b946781,(Un)Qualified: How God Uses Broken People to Do Big Things,PRICE_CHANGE,54.0,62.4,15.56,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,fe44cc816576c652,Still Life with Bread Crumbs,PRICE_CHANGE,26.41,43.15,63.39,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,feb7cc7701ecf901,Olio,PRICE_CHANGE,23.88,21.12,-11.56,IN_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,311c0dd0e354a33e,Everydata: The Misinformation Hidden in the Little Data You Consume Every Day,OUT_OF_STOCK,54.35,54.35,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-02,2026-12-01,87b0615b6e1f4d7b,Spark Joy: An Illustrated Master Class on the Art of Organizing and Tidying Up,OUT_OF_STOCK,41.83,41.83,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-02,2026-12-01,889139b8e9c4cb36,"Outcast, Vol. 1: A Darkness Surrounds Him (Outcast #1)",OUT_OF_STOCK,15.44,15.44,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-02,2026-12-01,a40723994f715420,Mrs. Houdini,OUT_OF_STOCK,30.25,30.25,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-02,2026-12-01,dd5bfa6cc2c0ecc3,Zealot: The Life and Times of Jesus of Nazareth,OUT_OF_STOCK,24.7,24.7,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-02,2026-12-01,047097293bb4d1c0,"Wonder Woman: Earth One, Volume One (Wonder Woman: Earth One #1)",BACK_IN_STOCK,37.34,37.34,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,2b5054a4192e9b06,Why the Right Went Wrong: Conservatism--From Goldwater to the Tea Party and Beyond,BACK_IN_STOCK,52.65,52.65,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-02,2026-12-01,31001a1210623bd4,Poems That Make Grown Women Cry,BACK_IN_STOCK,14.19,14.19,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,0e691eda369f4e09,Princess Between Worlds (Wide-Awake Princess #5),PRICE_CHANGE,13.34,10.69,-19.87,OUT_OF_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,209adad1015af86f,The Omnivore's Dilemma: A Natural History of Four Meals,PRICE_CHANGE,38.21,41.53,8.69,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,31e2e2d9cca3778f,"Red Hood/Arsenal, Vol. 1: Open for Business (Red Hood/Arsenal #1)",PRICE_CHANGE,25.48,29.69,16.52,IN_STOCK,OUT_OF_STOCK,True
+2026-12-03,2026-12-02,4c8b7540409da4ac,Swell: A Year of Waves,PRICE_CHANGE,40.0,37.0,-7.5,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,5ee94540d0749ea0,The Past Never Ends,PRICE_CHANGE,56.5,66.75,18.14,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,6e44bcbeac7f4360,Through the Woods,PRICE_CHANGE,25.38,28.62,12.77,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,9528d0948525bf5f,Birdsong: A Story in Pictures,PRICE_CHANGE,54.64,63.38,16.0,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,9f6568e9c95f60b0,The Bear and the Piano,PRICE_CHANGE,36.89,39.61,7.37,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,ac8e3949d284e9a9,Superman Vol. 1: Before Truth (Superman by Gene Luen Yang #1),PRICE_CHANGE,11.89,10.15,-14.63,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,ad04ad9fc179fc5d,Secrets and Lace (Fatal Hearts #1),PRICE_CHANGE,20.27,17.22,-15.05,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,b8736690cf263a3c,Tuesday Nights in 1980,PRICE_CHANGE,21.04,23.13,9.93,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,de3f25248ba0789f,Thomas Jefferson and the Tripoli Pirates: The Forgotten War That Changed American History,PRICE_CHANGE,59.64,51.76,-13.21,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,f5a92cff83897d48,The Stranger,PRICE_CHANGE,17.44,16.31,-6.48,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,f9705c362f070608,See America: A Celebration of Our National Parks & Treasured Sites,PRICE_CHANGE,48.87,45.35,-7.2,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,fd8585283fc7d2d7,I Had a Nice Time And Other Lies...: How to find love & sh*t like that,PRICE_CHANGE,57.36,68.15,18.81,IN_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,00c4543ec6bd25b4,The Songs of the Gods,OUT_OF_STOCK,44.48,44.48,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-03,2026-12-02,31e2e2d9cca3778f,"Red Hood/Arsenal, Vol. 1: Open for Business (Red Hood/Arsenal #1)",OUT_OF_STOCK,25.48,29.69,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-03,2026-12-02,7ae099f3898e0209,Unicorn Tracks,OUT_OF_STOCK,18.78,18.78,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-03,2026-12-02,a30b270e25489e5c,The Electric Pencil: Drawings from Inside State Hospital No. 3,OUT_OF_STOCK,56.06,56.06,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-03,2026-12-02,fce19f9b4a943f22,"Don't Be a Jerk: And Other Practical Advice from Dogen, Japan's Greatest Zen Master",OUT_OF_STOCK,37.97,37.97,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-03,2026-12-02,0e691eda369f4e09,Princess Between Worlds (Wide-Awake Princess #5),BACK_IN_STOCK,13.34,10.69,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,311c0dd0e354a33e,Everydata: The Misinformation Hidden in the Little Data You Consume Every Day,BACK_IN_STOCK,54.35,54.35,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,87b0615b6e1f4d7b,Spark Joy: An Illustrated Master Class on the Art of Organizing and Tidying Up,BACK_IN_STOCK,41.83,41.83,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,889139b8e9c4cb36,"Outcast, Vol. 1: A Darkness Surrounds Him (Outcast #1)",BACK_IN_STOCK,15.44,15.44,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,dd5bfa6cc2c0ecc3,Zealot: The Life and Times of Jesus of Nazareth,BACK_IN_STOCK,24.7,24.7,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-03,2026-12-02,efc3768127714ec3,The Bridge to Consciousness: I'm Writing the Bridge Between Science and Our Old and New Beliefs.,NEW,,32.0,,,IN_STOCK,True
+2026-12-04,2026-12-03,116a2fdc9a45bab0,Frostbite (Vampire Academy #2),PRICE_CHANGE,29.99,33.26,10.9,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,11809b1d323b3057,orange: The Complete Collection 1 (orange: The Complete Collection #1),PRICE_CHANGE,57.13,67.06,17.38,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,34c0d7c4ee5650af,The Year of Magical Thinking,PRICE_CHANGE,43.04,45.86,6.55,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,394f6d30cafc3edb,"So Cute It Hurts!!, Vol. 6 (So Cute It Hurts!! #6)",PRICE_CHANGE,35.43,56.85,60.46,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,42d0d7c92b75fc1c,The Genius of Birds,PRICE_CHANGE,17.24,19.25,11.66,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,4881cc53f6c8892f,The Literature Book (Big Ideas Simply Explained),PRICE_CHANGE,17.43,15.44,-11.42,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,4eed62cf5f8d8edf,The Torch Is Passed: A Harding Family Story,PRICE_CHANGE,19.09,17.13,-10.27,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,8d4eefad7a2b3915,"I Hate Fairyland, Vol. 1: Madly Ever After (I Hate Fairyland (Compilations) #1-5)",PRICE_CHANGE,29.17,33.57,15.08,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,904208d6aa64b655,Aladdin and His Wonderful Lamp,PRICE_CHANGE,53.13,50.35,-5.23,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,9f6568e9c95f60b0,The Bear and the Piano,PRICE_CHANGE,39.61,34.33,-13.33,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,ac8e3949d284e9a9,Superman Vol. 1: Before Truth (Superman by Gene Luen Yang #1),PRICE_CHANGE,10.15,11.42,12.51,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,ce6396b0f23f6ecc,Set Me Free,PRICE_CHANGE,17.46,15.96,-8.59,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,d512871626a5e588,Luckiest Girl Alive,PRICE_CHANGE,49.83,40.95,-17.82,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,dd5bfa6cc2c0ecc3,Zealot: The Life and Times of Jesus of Nazareth,PRICE_CHANGE,24.7,27.44,11.09,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,e4c7f3487d17fd42,The Nerdy Nummies Cookbook: Sweet Treats for the Geek in All of Us,PRICE_CHANGE,37.34,42.55,13.95,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,e7469e22b5bfb3e7,The Art of War,PRICE_CHANGE,33.34,38.86,16.56,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,feb7cc7701ecf901,Olio,PRICE_CHANGE,21.12,24.49,15.96,IN_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,31001a1210623bd4,Poems That Make Grown Women Cry,OUT_OF_STOCK,14.19,14.19,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-04,2026-12-03,3ecb690d1542c568,When We Collided,OUT_OF_STOCK,31.77,31.77,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-04,2026-12-03,668fe56b17cfcd4f,Penny Maybe,OUT_OF_STOCK,33.29,33.29,,IN_STOCK,OUT_OF_STOCK,True
+2026-12-04,2026-12-03,00c4543ec6bd25b4,The Songs of the Gods,BACK_IN_STOCK,44.48,44.48,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,31e2e2d9cca3778f,"Red Hood/Arsenal, Vol. 1: Open for Business (Red Hood/Arsenal #1)",BACK_IN_STOCK,29.69,29.69,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,7ae099f3898e0209,Unicorn Tracks,BACK_IN_STOCK,18.78,18.78,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,9270575728a13a61,"William Shakespeare's Star Wars: Verily, A New Hope (William Shakespeare's Star Wars #4)",BACK_IN_STOCK,38.53,38.53,,OUT_OF_STOCK,IN_STOCK,True
+2026-12-04,2026-12-03,a30b270e25489e5c,The Electric Pencil: Drawings from Inside State Hospital No. 3,BACK_IN_STOCK,56.06,56.06,,OUT_OF_STOCK,IN_STOCK,True

@@ -69,4 +69,5 @@ def test_simulated_report_is_labelled(tmp_path):
     r.simulated = True
     path = write_report(r, tmp_path)
     assert "SIMULATED" in path.name
-    assert "SIMULATED DATA" in (tmp_path / "latest.md").read_text(encoding="utf-8")
+    assert "SIMULATED DATA" in (tmp_path / "latest_SIMULATED.md").read_text(encoding="utf-8-sig")
+    assert not (tmp_path / "latest.md").exists()  # never masquerades as the real latest
