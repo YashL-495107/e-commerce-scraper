@@ -1,0 +1,63 @@
+{
+  "run_date": "2026-12-04",
+  "started_at": "2026-12-04T11:44:11.404355Z",
+  "finished_at": "2026-12-04T11:47:51.524355Z",
+  "duration_seconds": 220.12,
+  "simulated": false,
+  "status": "PASS",
+  "pages_requested": 15,
+  "urls_found": 300,
+  "urls_skipped_by_robots": [],
+  "fetch_errors": [],
+  "rows_scraped": 300,
+  "rows_clean": 300,
+  "rows_dropped": 0,
+  "dropped_by_reason": {},
+  "dropped": [],
+  "duplicates_removed": 0,
+  "null_rate": {
+    "product_id": 0.0,
+    "url": 0.0,
+    "title": 0.0,
+    "brand": 1.0,
+    "category": 0.0,
+    "price": 0.0,
+    "currency": 0.0,
+    "original_price": 1.0,
+    "discount_pct": 1.0,
+    "stock_status": 0.0,
+    "stock_qty": 0.0,
+    "rating": 0.0,
+    "review_count": 0.0
+  },
+  "anomalies_found": 0,
+  "anomalies_by_flag": {},
+  "anomalies": [],
+  "prev_run_date": null,
+  "changes_by_type": {},
+  "checks": [
+    {
+      "name": "selector_health",
+      "passed": true,
+      "message": "all key fields filled (checked product_id, title, price, stock on 300 rows)",
+      "details": {
+        "empty_ratio": {
+          "product_id": 0.0,
+          "title": 0.0,
+          "price": 0.0,
+          "stock": 0.0
+        }
+      }
+    },
+    {
+      "name": "row_count",
+      "passed": true,
+      "message": "first run: 300 rows vs minimum 50",
+      "details": {
+        "mode": "first_run",
+        "rows": 300,
+        "minimum": 50
+      }
+    }
+  ]
+}
