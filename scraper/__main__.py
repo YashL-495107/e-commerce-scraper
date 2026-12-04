@@ -3,7 +3,8 @@
     python -m scraper run --pages 5 --out out/data
     python -m scraper run --dry-run
 
-Exit codes: 0 = success, 1 = unexpected error, 2 = quality checks failed.
+Exit codes: 0 = success, 1 = unexpected error, 2 = quality gate failed (too few rows),
+3 = selector health failed (site layout probably changed).
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from scraper.pipeline import run_pipeline
 
 log = logging.getLogger("scraper")
 
-EXIT_OK, EXIT_ERROR, EXIT_QUALITY_FAILED = 0, 1, 2
+EXIT_OK, EXIT_ERROR, EXIT_QUALITY_FAILED, EXIT_SELECTORS_BROKEN = 0, 1, 2, 3
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -78,12 +79,19 @@ def main(argv: list[str] | None = None) -> int:
         log.exception("Run crashed")
         return EXIT_ERROR
     log.info("Run summary:%s", summary(result.report))
-    if not result.report.passed:
-        for check in result.report.checks:
-            if not check.passed:
-                log.error("FAILED CHECK %s: %s", check.name, check.message)
-        return EXIT_QUALITY_FAILED
-    return EXIT_OK
+    return exit_code(result.report)
+
+
+def exit_code(report) -> int:
+    failed = [c for c in report.checks if not c.passed]
+    for check in failed:
+        log.error("FAILED CHECK %s: %s", check.name, check.message)
+    if not failed:
+        return EXIT_OK
+    # A broken selector usually also causes a row drop; report the root cause.
+    if any(c.name == "selector_health" for c in failed):
+        return EXIT_SELECTORS_BROKEN
+    return EXIT_QUALITY_FAILED
 
 
 if __name__ == "__main__":

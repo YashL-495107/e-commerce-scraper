@@ -1,6 +1,7 @@
 """Crawler tests against a fake site built from fixtures (httpx.MockTransport): no network."""
 
 import asyncio
+import hashlib
 from collections import Counter
 
 import httpx
@@ -17,6 +18,7 @@ FLAKY_URL = CAT + "soumission_998/index.html"
 
 def fast_settings(tmp_path, **crawl_overrides):
     s = load_settings(DEFAULT_CONFIG, env_path=tmp_path / "none.env")
+    s.quality = s.quality.model_copy(update={"min_rows_first_run": 10})
     s.crawl = s.crawl.model_copy(
         update={
             "delay_seconds": 0,
@@ -28,7 +30,13 @@ def fast_settings(tmp_path, **crawl_overrides):
     return s
 
 
-def fake_site(robots: str | None = None):
+def unique_detail(url: str, fixture: str = "product_detail.html") -> str:
+    """The saved detail page, with a UPC derived from the URL so every product is distinct."""
+    upc = hashlib.sha1(url.encode()).hexdigest()[:16]
+    return read_fixture(fixture).replace("a897fe39b1053632", upc)
+
+
+def fake_site(robots: str | None = None, detail_fixture: str = "product_detail.html"):
     calls: Counter[str] = Counter()
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -46,7 +54,7 @@ def fake_site(robots: str | None = None):
         if url == FLAKY_URL and calls[url] == 1:
             return httpx.Response(503)
         if url.endswith("/index.html"):
-            return httpx.Response(200, text=read_fixture("product_detail.html"))
+            return httpx.Response(200, text=unique_detail(url, detail_fixture))
         return httpx.Response(404)
 
     return httpx.MockTransport(handler), calls

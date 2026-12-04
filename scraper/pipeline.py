@@ -20,13 +20,16 @@ from scraper.history import (
     load_history,
     previous_prices,
     previous_run,
+    run_counts,
     write_changes,
     write_history,
 )
 from scraper.http import PoliteClient
 from scraper.models import Product
 from scraper.parsers import Selectors
+from scraper.quality_gate import check_row_count
 from scraper.report import write_report
+from scraper.selector_health import check_selectors
 from scraper.storage import products_to_frame, write_latest_csv
 from scraper.validation import QualityReport, fill_report
 
@@ -88,6 +91,27 @@ def run_pipeline(
     changes = compute_changes(prev, snapshot)
     report.prev_run_date = prev["run_date"].iloc[0].date() if not prev.empty else None
     report.changes_by_type = changes["change_type"].value_counts().to_dict()
+
+    # Quality checks: any failure flips report.status to FAIL.
+    report.add_check(
+        check_selectors(
+            crawled.raws,
+            selectors,
+            pages_fetched=crawled.pages_fetched,
+            urls_found=crawled.urls_found,
+            max_empty_ratio=settings.quality.selector_empty_ratio,
+        )
+    )
+    q = settings.quality
+    report.add_check(
+        check_row_count(
+            report.rows_clean,
+            run_counts(history, run_date),
+            min_rows_first_run=q.min_rows_first_run,
+            max_drop_pct=q.max_drop_pct,
+            trailing_runs=q.trailing_runs,
+        )
+    )
 
     report.duration_seconds = round(time.monotonic() - t0, 2)
     report.finished_at = started + timedelta(seconds=report.duration_seconds)
