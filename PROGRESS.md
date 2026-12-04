@@ -25,6 +25,11 @@
 
 - **Merged to main; first Daily scrape on main: SUCCESS** (owner-confirmed): 300 rows, 300 clean, 0 dropped, both checks pass, 220s scrape / 4m7s job, bot commit worked.
 - Actions bumped to v7 (checkout, setup-python, upload-artifact): all run on node24; persist-credentials still default true, so the bot push is unaffected.
+- **Phase 3 – proof and docs: DONE** (71 tests, ruff clean, actionlint clean).
+  - 3.1 Demo replay (`python -m scraper demo-replay`): seeded SIMULATED changes on a copy of the real 300-row snapshot; 5 days, 109 events (72 price changes, 20 sell-outs, 15 restocks, 1 removed, 1 relisted, >50% jumps flagged). Labelled on every row, file name and report; refuses data/ and reports/.
+  - sample_output/: real 20-row sample + real quality report from the first Actions run; simulated/ with its own README.
+  - 3.2 Full README (all sections from BRIEF §7) + placeholder docs/actions_summary.png for the owner's screenshot.
+  - 3.3 marketing/: upwork_portfolio.md, fiverr_gig.md, linkedin_post.md, demo_script.md.
 
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
@@ -61,7 +66,15 @@
 - **daily.yml uses `concurrency: daily-scrape`** — two runs can never write data/ at once.
 - **(Owner) Before every PR, merge origin/main into the branch first** — the bot commits data/ and reports/ daily, so the branch must carry them to avoid conflicts.
 - **Workflow actions pinned to major tags v7** — latest majors (verified via git tags + their action.yml: node24), fixing the Node 20 retirement warning.
+- **Demo replay dates end today** (day 0 = real snapshot re-dated N days back) — no simulated date ever lies in the future.
+- **The big simulated price jump always lands on the last day** — so the latest simulated report visibly shows the price_jump anomaly.
+- **Simulated latest copies are latest_SIMULATED.*** — a simulated report can never masquerade as the real latest.json.
+- **sample_output/ real files are copied from the bot's main-branch run** — the sample is real data, not a local run.
+- **Fiverr prices are suggestions only** ($30–60 / $80–150 / $200–400); owner sets final prices. "30 days of fixes" in Premium is also a suggestion.
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
 ## Next
-- Phase 3: demo replay (SIMULATED), sample_output/, full README, marketing/.
+- Owner: replace docs/actions_summary.png with the real Actions summary screenshot; fill the TODO links in README "Hire me" and marketing/.
+- Owner: merge this branch to main (origin/main already merged in).
+- Let real daily history accumulate on main (only 1 real run so far: real runs show 0 changes because the sandbox is static).
+- Phase 4 (optional extras: Google Sheets export, SQLite/Supabase, proxy docs) — **waiting for owner's OK.**
