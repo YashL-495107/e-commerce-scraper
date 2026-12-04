@@ -6,6 +6,7 @@ import logging
 import shutil
 from pathlib import Path
 
+from scraper.storage import TEXT_ENCODING
 from scraper.validation import QualityReport
 
 log = logging.getLogger(__name__)
@@ -62,7 +63,7 @@ def write_report(report: QualityReport, reports_dir: Path) -> Path:
     json_path = reports_dir / f"{stem}.json"
     md_path = reports_dir / f"{stem}.md"
     json_path.write_text(report.model_dump_json(indent=2), encoding="utf-8")
-    md_path.write_text(to_markdown(report), encoding="utf-8")
+    md_path.write_text(to_markdown(report), encoding=TEXT_ENCODING)  # BOM for Windows
     shutil.copyfile(json_path, reports_dir / "latest.json")
     shutil.copyfile(md_path, reports_dir / "latest.md")
     log.info("Quality report written: %s (%s)", json_path, report.status)

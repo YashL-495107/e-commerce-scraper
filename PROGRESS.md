@@ -15,6 +15,8 @@
   - 1.5 Polite async HTTP client (retries/backoff, delay+jitter, semaphore, proxy hook), runtime robots.txt check, crawler.
   - 1.6 Pipeline, atomic CSV writes, CLI with --dry-run. First live run (local, into out/): 300 rows, 0 dropped, 0 errors, 0 anomalies, ~3m40s. Stock qty 14–22 on every product, so all are IN_STOCK (the sandbox never shows low/out of stock).
 
+- **Owner's Windows test (Python 3.13, PowerShell 5.1):** 40 tests pass, dry run + 2-page run PASS (40/40 clean). Found BOM bug -> fixed (see Decisions). Suite also verified on Python 3.11 here.
+
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
 - **Demo replay mode** — the sandbox's prices never change, so a clearly labelled SIMULATED mode applies fake changes to a *copy* of real data; simulated rows are labelled everywhere and never written to `data/`.
@@ -39,6 +41,9 @@
 - **CLI: `--out` = data folder, `--reports` = reports folder**, both default to out/… from config.yaml; Actions will pass `--out data --reports reports`.
 - **httpx request logs hidden unless LOG_LEVEL=DEBUG** — keeps run logs readable.
 - **Phase 1 previous-price lookup reads the previous latest.csv**; Phase 2 switches it to history.parquet (last good run).
+- **(Owner) CSV + Markdown written as `utf-8-sig` (UTF-8 with BOM); JSON/Parquet unchanged** — Excel and PowerShell 5.1 misread BOM-less UTF-8; test enforces BOM on CSV/MD and none on JSON.
+- **Site category labels kept as-is ("Default", "Add a comment")** — they are the site's own labels; inventing categories would be fabricating data. Documented in README output contract.
+- **(Owner) ci.yml tests Python 3.11 and 3.13** — the oldest supported and the owner's local version.
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
 ## Next

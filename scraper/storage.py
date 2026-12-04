@@ -19,6 +19,12 @@ log = logging.getLogger(__name__)
 
 LATEST_CSV = "latest.csv"
 
+# CSV and Markdown are written as UTF-8 *with* a BOM ("utf-8-sig"). Excel and Windows
+# PowerShell 5.1 read BOM-less UTF-8 as ANSI, turning "Shakespeare’s" into "Shakespeareâ€™s".
+# pandas, Python's csv module and Streamlit all read the BOM transparently. JSON and Parquet
+# stay plain UTF-8 / binary (the JSON spec forbids a BOM).
+TEXT_ENCODING = "utf-8-sig"
+
 
 def products_to_frame(products: list[Product]) -> pd.DataFrame:
     rows = [p.model_dump(mode="json") for p in products]
@@ -34,7 +40,7 @@ def products_to_frame(products: list[Product]) -> pd.DataFrame:
 def atomic_write_csv(df: pd.DataFrame, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    df.to_csv(tmp, index=False, encoding="utf-8", lineterminator="\n")
+    df.to_csv(tmp, index=False, encoding=TEXT_ENCODING, lineterminator="\n")
     os.replace(tmp, path)  # atomic on Windows and Linux
 
 
@@ -50,7 +56,9 @@ def read_previous_prices(data_dir: Path) -> dict[str, Decimal]:
     path = data_dir / LATEST_CSV
     if not path.exists():
         return {}
-    df = pd.read_csv(path, dtype={"product_id": str}, usecols=["product_id", "price"])
+    df = pd.read_csv(
+        path, dtype={"product_id": str}, usecols=["product_id", "price"], encoding=TEXT_ENCODING
+    )
     df = df.dropna(subset=["price"])
     return {
         pid: Decimal(str(price)) for pid, price in zip(df["product_id"], df["price"], strict=True)
