@@ -23,6 +23,9 @@
   - 2.2 Row-count quality gate (first run / short history / trailing 7) + selector health check naming broken selectors; failed runs leave data/ byte-identical.
   - 2.3 ci.yml (ruff + pytest on Python 3.11 and 3.13) and daily.yml (cron 06:17 UTC + manual; commits reports with if: always(); uploads failure artifact; job fails). actionlint clean. 62 tests passing.
 
+- **Merged to main; first Daily scrape on main: SUCCESS** (owner-confirmed): 300 rows, 300 clean, 0 dropped, both checks pass, 220s scrape / 4m7s job, bot commit worked.
+- Actions bumped to v7 (checkout, setup-python, upload-artifact): all run on node24; persist-credentials still default true, so the bot push is unaffected.
+
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
 - **Demo replay mode** — the sandbox's prices never change, so a clearly labelled SIMULATED mode applies fake changes to a *copy* of real data; simulated rows are labelled everywhere and never written to `data/`.
@@ -56,9 +59,9 @@
 - **Exit code 3 (selector health) wins over 2 (row drop)** when both fail — a broken selector is usually the root cause of the drop.
 - **Workflow contact defaults to the public repo URL** (override with repo variable SCRAPER_CONTACT) — honest UA without putting personal data in the repo.
 - **daily.yml uses `concurrency: daily-scrape`** — two runs can never write data/ at once.
+- **(Owner) Before every PR, merge origin/main into the branch first** — the bot commits data/ and reports/ daily, so the branch must carry them to avoid conflicts.
+- **Workflow actions pinned to major tags v7** — latest majors (verified via git tags + their action.yml: node24), fixing the Node 20 retirement warning.
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
 ## Next
-- Owner merges this branch to main so daily.yml starts building real history (after that, never commit data/ or reports/ from a branch).
-- Owner triggers daily.yml once by hand (Actions -> Daily scrape -> Run workflow) to confirm it commits to main.
 - Phase 3: demo replay (SIMULATED), sample_output/, full README, marketing/.
