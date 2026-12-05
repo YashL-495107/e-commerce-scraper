@@ -156,14 +156,21 @@ def _worksheet(spreadsheet: Any, title: str, rows: int, cols: int) -> Any:
 
 
 def write_tab(spreadsheet: Any, title: str, values: list[list[Any]]) -> Any:
-    rows, cols = len(values), max((len(r) for r in values), default=1)
+    data_rows = len(values) - 1
+    cols = max((len(r) for r in values), default=1)
+    if len(values) < 2:
+        # Header-only tab (e.g. no changes today). Google refuses to freeze row 1 when it is
+        # the only row ("can't freeze all visible rows"), so keep one BLANK row under it.
+        # Writing "" (not just keeping the row) also wipes any stale row left from yesterday.
+        values = values + [[""] * cols]
+    rows = len(values)
     ws = _worksheet(spreadsheet, title, rows, cols)
     # Grow first if needed, write, THEN shrink: the tab is never empty mid-update.
     if ws.row_count < rows or ws.col_count < cols:
         ws.resize(rows=max(ws.row_count, rows), cols=max(ws.col_count, cols))
     ws.update(values, range_name="A1", value_input_option="RAW")
     ws.resize(rows=rows, cols=cols)
-    log.info("Sheet tab %r: %d rows", title, rows - 1)
+    log.info("Sheet tab %r: %d rows", title, data_rows)
     return ws
 
 
@@ -200,7 +207,12 @@ def format_requests(worksheets: list[Any]) -> list[dict[str, Any]]:
 
 
 def format_tabs(spreadsheet: Any, worksheets: list[Any]) -> None:
-    spreadsheet.batch_update({"requests": format_requests(worksheets)})  # one API call
+    """Cosmetic only: by now the data is delivered, so a formatting error is a warning,
+    not a failed export (the job stays green and the numbers in the sheet are correct)."""
+    try:
+        spreadsheet.batch_update({"requests": format_requests(worksheets)})  # one API call
+    except Exception as exc:
+        log.warning("Sheet formatting skipped (data was written fine): %s", exc)
 
 
 def run_log_row(report: dict[str, Any], now: datetime | None = None) -> list[Any]:

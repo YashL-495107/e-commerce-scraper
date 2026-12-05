@@ -211,3 +211,33 @@ def test_formatting_is_one_batch_call_for_all_tabs(outputs):
     fit_latest = next(f for f in fit if f["dimensions"]["sheetId"] == latest.id)
     assert fit_latest["dimensions"]["dimension"] == "COLUMNS"
     assert fit_latest["dimensions"]["endIndex"] == latest.col_count == 17
+
+
+def test_header_only_tab_keeps_a_blank_row_and_wipes_stale_data(outputs):
+    import pandas as pd
+
+    from scraper.history import CHANGE_COLUMNS
+
+    data, reports, _ = outputs
+    client = FakeClient()
+    export_to_sheets(data, reports, client=client, env=ENV)  # yesterday: 9 change events
+    atomic_write_csv(pd.DataFrame(columns=CHANGE_COLUMNS), data / "changes_latest.csv")
+    export_to_sheets(data, reports, client=client, env=ENV)  # today: no changes
+    tab = client.sheet.tabs["changes_latest"]
+    assert tab.row_count == 2  # header + 1 row, so "freeze row 1" is allowed
+    assert tab.values[0] == CHANGE_COLUMNS
+    assert tab.values[1] == [""] * len(CHANGE_COLUMNS)  # yesterday's row 2 overwritten
+
+
+def test_formatting_error_does_not_fail_the_export(outputs, caplog):
+    data, reports, _ = outputs
+    client = FakeClient()
+
+    def boom(body):
+        raise RuntimeError("API said no")
+
+    client.sheet.batch_update = boom
+    url = export_to_sheets(data, reports, client=client, env=ENV)  # no exception
+    assert url.endswith("/abc123")
+    assert len(client.sheet.tabs["latest"].values) == 9  # data still delivered
+    assert "Sheet formatting skipped" in caplog.text

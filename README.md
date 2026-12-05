@@ -5,6 +5,8 @@
 [![Daily scrape](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/daily.yml/badge.svg)](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/daily.yml)
 [![CI](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/ci.yml/badge.svg)](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/ci.yml)
 
+**Live demo: [Google Sheet updated daily](https://docs.google.com/spreadsheets/d/1GIk-iekEgdy5frjOGp4Mttmn1HGuIxXYijGKl3SCqFw/edit?gid=1372341159#gid=1372341159)** (view-only: `latest`, `changes_latest` and `run_log` tabs, refreshed by every scheduled run)
+
 ![GitHub Actions run summary: quality report and PASS](docs/actions_summary.png)
 
 > AI does 80% of the work fast. I make sure the last 20% is right, and I keep it running.
@@ -94,7 +96,7 @@ Install, configure, test, run:
 ```powershell
 pip install -e ".[dev]"
 Copy-Item .env.example .env        # then put your email/website in SCRAPER_CONTACT
-pytest -q                           # 84 tests, no network needed
+pytest -q                           # 86 tests, no network needed
 python -m scraper run --pages 1 --dry-run   # fetch + parse, write nothing, print summary
 python -m scraper run --pages 5             # writes to out\data and out\reports
 python -m scraper demo-replay --source out\data\latest.csv --out out\simulated   # SIMULATED demo
@@ -142,7 +144,7 @@ On a failed run, `run_log` records the FAIL while `latest` keeps showing the las
 - The service account gets the Sheets-only scope (no Drive access), so it can only touch sheets you explicitly share with it.
 - Values are written RAW, so a scraped title like `=HYPERLINK(…)` stays text and never runs as a formula.
 - Each tab is written first and shrunk afterwards, so it is never left empty mid-update.
-- Every tab gets a bold, frozen header row and auto-fitted column widths, sent as **one** API call per export.
+- Every tab gets a bold, frozen header row and auto-fitted column widths, sent as **one** API call per export. Formatting is cosmetic: if it fails, the export logs a warning and still succeeds. A header-only tab (e.g. no changes today) keeps one blank row under the header, because Google won't freeze a sheet's only row.
 
 ### Setup (about 10 minutes, free)
 
@@ -306,7 +308,7 @@ Simulated data is labelled everywhere: `is_simulated = True` on every row, `SIMU
 ## Tests
 
 ```powershell
-pytest -q        # 84 tests
+pytest -q        # 86 tests
 ruff check .     # lint
 ```
 
@@ -365,7 +367,7 @@ A static site like this one takes 1–3 days, including tests and docs. JavaScri
 scraper/            pipeline code (config, http, robots, crawler, parsers, cleaning,
                     validation, quality_gate, selector_health, history, report, storage,
                     pipeline, demo_replay, sheets, __main__ = CLI)
-tests/              84 pytest tests + fixtures/ (saved HTML, hand-made snapshots)
+tests/              86 pytest tests + fixtures/ (saved HTML, hand-made snapshots)
 data/  reports/     real output, written only by GitHub Actions
 sample_output/      real sample + simulated/ demo replay
 marketing/          portfolio and gig copy
