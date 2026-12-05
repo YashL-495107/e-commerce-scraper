@@ -36,6 +36,8 @@
   - `python -m scraper export-sheets` → tabs latest, changes_latest, run_log. 12 tests with a fake gspread client (83 total).
   - daily.yml: optional export step (only when GOOGLE_SERVICE_ACCOUNT_JSON and GOOGLE_SHEET_ID secrets exist), otherwise skipped with a ::notice. actionlint clean.
   - README: Sheets section with 8-step service-account walkthrough; SQLite/Supabase listed as "available on request".
+- **Sheets export verified end to end by owner** (local export OK; manual Actions run added a 2026-12-05 row to run_log in the live sheet).
+- Sheet formatting on export: bold + frozen header row, auto-fit columns on all 3 tabs (84 tests).
 
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
@@ -87,9 +89,10 @@
 - **Write first, shrink after** — a tab is never empty if the connection drops mid-update.
 - **Export runs on PASS and FAIL** — run_log records failures; latest tab stays on the last good snapshot (data/ unchanged on FAIL).
 - **Exit code 4 = Sheets export failed** (incl. not configured when called explicitly).
+- **Sheet formatting = one batch_update for all tabs** (repeatCell bold, frozenRowCount 1, autoResizeDimensions) — 1 extra API call per export, re-applied each run so it survives tab re-creation.
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
 ## Next
-- Owner: create the service account + sheet (README "Google Sheets delivery" steps 1–8), test locally, add the two GitHub secrets, trigger Daily scrape once.
-- Owner: merge this branch to main (origin/main merged in before push).
+- Owner: send the view-only live sheet link -> add "Live demo: Google Sheet updated daily" to README top + marketing files; final report LIVE DEMO = that link.
+- Owner: merge this branch to main.
 - Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.

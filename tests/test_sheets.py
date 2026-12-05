@@ -21,8 +21,12 @@ FAKE_KEY = {"type": "service_account", "client_email": "bot@proj.iam.gserviceacc
 
 
 class FakeWorksheet:
+    _next_id = 100
+
     def __init__(self, title, rows, cols):
         self.title, self.row_count, self.col_count = title, rows, cols
+        FakeWorksheet._next_id += 1
+        self.id = FakeWorksheet._next_id
         self.values: list[list] = []
         self.calls: list[str] = []
 
@@ -43,6 +47,10 @@ class FakeWorksheet:
 class FakeSpreadsheet:
     def __init__(self):
         self.tabs: dict[str, FakeWorksheet] = {}
+        self.batch_calls: list[dict] = []
+
+    def batch_update(self, body):
+        self.batch_calls.append(body)
 
     def worksheets(self):
         return list(self.tabs.values())
@@ -182,3 +190,24 @@ def test_cli_without_config_exits_4(monkeypatch, tmp_path):
     for var in ("GOOGLE_SHEET_ID", "GOOGLE_SERVICE_ACCOUNT_JSON", "GOOGLE_SERVICE_ACCOUNT_FILE"):
         monkeypatch.setenv(var, "")
     assert main(["export-sheets", "--data", str(tmp_path), "--reports", str(tmp_path)]) == 4
+
+
+def test_formatting_is_one_batch_call_for_all_tabs(outputs):
+    data, reports, _ = outputs
+    client = FakeClient()
+    export_to_sheets(data, reports, client=client, env=ENV)
+    assert len(client.sheet.batch_calls) == 1  # cheap: one API call per export
+    reqs = client.sheet.batch_calls[0]["requests"]
+    ids = {t.id for t in client.sheet.tabs.values()}
+    bold = [r["repeatCell"] for r in reqs if "repeatCell" in r]
+    frozen = [r["updateSheetProperties"] for r in reqs if "updateSheetProperties" in r]
+    fit = [r["autoResizeDimensions"] for r in reqs if "autoResizeDimensions" in r]
+    assert {b["range"]["sheetId"] for b in bold} == ids
+    assert all(b["range"]["endRowIndex"] == 1 for b in bold)  # header row only
+    assert all(b["cell"]["userEnteredFormat"]["textFormat"]["bold"] for b in bold)
+    assert {f["properties"]["sheetId"] for f in frozen} == ids
+    assert all(f["properties"]["gridProperties"]["frozenRowCount"] == 1 for f in frozen)
+    latest = client.sheet.tabs["latest"]
+    fit_latest = next(f for f in fit if f["dimensions"]["sheetId"] == latest.id)
+    assert fit_latest["dimensions"]["dimension"] == "COLUMNS"
+    assert fit_latest["dimensions"]["endIndex"] == latest.col_count == 17
