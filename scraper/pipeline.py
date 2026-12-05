@@ -29,6 +29,7 @@ from scraper.models import Product
 from scraper.parsers import Selectors
 from scraper.quality_gate import check_row_count
 from scraper.report import write_report
+from scraper.runlog import append_run_log, row_from_report
 from scraper.selector_health import check_selectors
 from scraper.storage import products_to_frame, write_latest_csv
 from scraper.validation import QualityReport, fill_report
@@ -58,12 +59,69 @@ def run_pipeline(
     transport: httpx.AsyncBaseTransport | None = None,
     now: datetime | None = None,
 ) -> RunResult:
+    """Run once. Whatever happens (PASS, FAIL or a crash halfway), one row is appended to
+    reports/run_log.csv at the end (`finally`), so failures are always on record."""
     # `now` can be injected by tests to simulate runs on different days.
     started = now or datetime.now(UTC)
     t0 = time.monotonic()  # for duration; unaffected by clock changes or an injected `now`
-    run_date = started.date()  # the UTC date, by design (see README output contract)
-    report = QualityReport(run_date=run_date, started_at=started, pages_requested=pages)
+    report = QualityReport(run_date=started.date(), started_at=started, pages_requested=pages)
+    crash: BaseException | None = None
+    try:
+        return _run_steps(
+            settings,
+            selectors,
+            report,
+            t0,
+            started,
+            pages=pages,
+            data_dir=data_dir,
+            reports_dir=reports_dir,
+            dry_run=dry_run,
+            transport=transport,
+        )
+    except BaseException as exc:  # also Ctrl+C / cancelled job: still logged
+        crash = exc
+        report.status = "FAIL"
+        raise
+    finally:
+        if not dry_run:
+            _log_run(report, reports_dir, t0, started, crash)
 
+
+def _log_run(
+    report: QualityReport,
+    reports_dir: Path,
+    t0: float,
+    started: datetime,
+    crash: BaseException | None,
+) -> None:
+    if report.finished_at is None:  # crashed before the end
+        report.duration_seconds = round(time.monotonic() - t0, 2)
+        report.finished_at = started + timedelta(seconds=report.duration_seconds)
+    error = f"crash: {type(crash).__name__}: {crash}" if crash is not None else None
+    try:
+        append_run_log(
+            reports_dir, row_from_report(report.model_dump(mode="json"), error_message=error)
+        )
+    except Exception:
+        # Never let logging the run hide the run's real outcome.
+        log.exception("Could not append to the run log")
+
+
+def _run_steps(
+    settings: Settings,
+    selectors: Selectors,
+    report: QualityReport,
+    t0: float,
+    started: datetime,
+    *,
+    pages: int,
+    data_dir: Path,
+    reports_dir: Path,
+    dry_run: bool,
+    transport: httpx.AsyncBaseTransport | None,
+) -> RunResult:
+    run_date = report.run_date  # the UTC date, by design (see README output contract)
     crawled = asyncio.run(_crawl(settings, selectors, pages, transport))
     report.urls_found = crawled.urls_found
     report.urls_skipped_by_robots = crawled.skipped_by_robots

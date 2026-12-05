@@ -11,7 +11,8 @@ environment variables, never from a committed file:
 Tabs written (created if missing):
     latest          = data/latest.csv
     changes_latest  = data/changes_latest.csv
-    run_log         = one row per run (PASS and FAIL), upserted by run_date
+    run_log         = one row per run date (PASS and FAIL), same columns as
+                      reports/run_log.csv; a same-day rerun replaces that date's row
 
 Safety choices:
 - Scope is Sheets only (not Drive): the robot can only touch sheets shared with it.
@@ -38,6 +39,7 @@ import pandas as pd
 
 from scraper.config import PROJECT_ROOT
 from scraper.history import CHANGES_CSV
+from scraper.runlog import RUN_LOG_COLUMNS, RUN_LOG_FILE, read_run_log, row_from_report
 from scraper.storage import LATEST_CSV, TEXT_ENCODING, read_snapshot_csv, to_text_formats
 
 log = logging.getLogger(__name__)
@@ -46,24 +48,6 @@ SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 TAB_LATEST = "latest"
 TAB_CHANGES = "changes_latest"
 TAB_RUN_LOG = "run_log"
-
-RUN_LOG_COLUMNS = [
-    "run_date",
-    "status",
-    "rows_scraped",
-    "rows_clean",
-    "rows_dropped",
-    "duplicates_removed",
-    "anomalies_found",
-    "PRICE_CHANGE",
-    "OUT_OF_STOCK",
-    "BACK_IN_STOCK",
-    "NEW",
-    "REMOVED",
-    "failed_checks",
-    "duration_seconds",
-    "exported_at_utc",
-]
 
 
 class SheetsNotConfigured(RuntimeError):
@@ -215,23 +199,17 @@ def format_tabs(spreadsheet: Any, worksheets: list[Any]) -> None:
         log.warning("Sheet formatting skipped (data was written fine): %s", exc)
 
 
-def run_log_row(report: dict[str, Any], now: datetime | None = None) -> list[Any]:
-    changes = report.get("changes_by_type") or {}
-    failed = [c["name"] for c in report.get("checks", []) if not c.get("passed")]
-    row = {
-        "run_date": report["run_date"],
-        "status": report["status"],
-        "rows_scraped": report.get("rows_scraped", 0),
-        "rows_clean": report.get("rows_clean", 0),
-        "rows_dropped": report.get("rows_dropped", 0),
-        "duplicates_removed": report.get("duplicates_removed", 0),
-        "anomalies_found": report.get("anomalies_found", 0),
-        **{t: changes.get(t, 0) for t in RUN_LOG_COLUMNS[7:12]},
-        "failed_checks": ", ".join(failed),
-        "duration_seconds": report.get("duration_seconds") or 0,
-        "exported_at_utc": (now or datetime.now(UTC)).strftime("%Y-%m-%dT%H:%M:%SZ"),
-    }
-    return [row[c] for c in RUN_LOG_COLUMNS]
+def run_log_row(
+    report: dict[str, Any], now: datetime | None = None, run_log_path: Path | None = None
+) -> list[Any]:
+    """This run's row for the sheet, in the shared run-log schema.
+
+    Prefers the LAST row of reports/run_log.csv: it is always the newest run, including
+    a crash that never wrote latest.json. Falls back to building it from latest.json."""
+    rows = read_run_log(run_log_path) if run_log_path else []
+    row = dict(rows[-1]) if rows else row_from_report(report)
+    row["exported_at_utc"] = (now or datetime.now(UTC)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return [row.get(c, "") for c in RUN_LOG_COLUMNS]
 
 
 def upsert_run_log(spreadsheet: Any, row: list[Any]) -> Any:
@@ -266,7 +244,7 @@ def export_to_sheets(
     tabs = [
         write_tab(spreadsheet, TAB_LATEST, frame_to_values(latest)),
         write_tab(spreadsheet, TAB_CHANGES, frame_to_values(changes)),
-        upsert_run_log(spreadsheet, run_log_row(report)),
+        upsert_run_log(spreadsheet, run_log_row(report, run_log_path=reports_dir / RUN_LOG_FILE)),
     ]
     format_tabs(spreadsheet, tabs)
     url = f"https://docs.google.com/spreadsheets/d/{sheet_id}"

@@ -56,7 +56,7 @@ jobs:
           if [ -f reports/latest.md ]; then cat reports/latest.md >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Commit data and reports
-        if: always()  # failed runs still commit their report (data/ was left untouched)
+        if: always()  # failed/crashed runs still commit their report + run_log.csv row
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
@@ -99,6 +99,7 @@ jobs:
           path: |
             reports/latest.json
             reports/latest.md
+            reports/run_log.csv
             run.log
           if-no-files-found: warn
           retention-days: 30

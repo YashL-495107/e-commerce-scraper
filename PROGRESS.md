@@ -40,6 +40,7 @@
 - Sheet formatting on export: bold + frozen header row, auto-fit columns on all 3 tabs, one batch_update per export.
 - Review fix (before merge): header-only tabs (changes_latest on a no-change day — the normal case here) now keep one written-blank row, because Sheets rejects freezing a sheet's only row; formatting errors are warnings, not export failures (86 tests).
 - Live demo link (view-only sheet) added to README top + all 4 marketing files.
+- **reports/run_log.csv** (owner request): one row appended at the end of every run (PASS / FAIL / crash, via `finally`), 18-column schema shared with the Sheet run_log tab (15 sheet columns + started_at, finished_at, error_message), UTF-8 BOM, append-only; auto-seeded from the real run_*.json reports when the file is missing. Verified live (1-page local run -> FAIL row, exit 2). 94 tests.
 
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
@@ -94,8 +95,16 @@
 - **Sheet formatting = one batch_update for all tabs** (repeatCell bold, frozenRowCount 1, autoResizeDimensions) — 1 extra API call per export, re-applied each run so it survives tab re-creation.
 - **Header-only tab keeps a blank row, written as ""** — Sheets refuses "freeze all visible rows"; writing "" (not just keeping the row) also wipes a stale row from the previous day.
 - **Formatting failure = warning, not exit 4** — the data is already delivered when formatting runs; a cosmetic error shouldn't turn the daily job red.
+- **run_log.csv is seeded by the code, not committed from the branch** — owner rule: only Actions writes reports/. When the file is missing, the pipeline seeds it from the bot's real run_<date>.json reports (2026-12-04, 2026-12-05) before appending; the bot's next run on main creates it.
+- **Shared schema lives in scraper/runlog.py (RUN_LOG_COLUMNS)**; new columns appended at the END so existing Sheet rows stay aligned.
+- **exported_at_utc kept in the CSV but always empty** — the owner asked for exactly the Sheet's columns; the CSV row is written before the export runs and is append-only, so it can't be filled later.
+- **Crash = status FAIL + error_message "crash: <Type>: <msg>"** — keeps status to PASS/FAIL like the Sheet; crash vs gate failure is told apart by error_message/failed_checks.
+- **Sheet run_log takes the LAST run_log.csv row** (fallback: latest.json) — a crash writes no latest.json, so this is the only way the Sheet sees crashes.
+- **Sheet tab = latest row per run_date; CSV = every run** — same schema, different granularity (documented).
+- **Change counts on FAIL rows describe the rejected data** (e.g. REMOVED=280 on a 20-row run) — kept as a diagnostic, documented in README.
+- **Limits:** a crash before the pipeline starts (bad config) or a hard kill (SIGKILL) can't append a row; the red job still shows it.
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
 ## Next
-- Owner: merge this branch to main; next scheduled run applies formatting to the live sheet (check the changes_latest tab: header + one blank row).
+- Owner: merge this branch to main. The next scheduled run creates reports/run_log.csv seeded with 2026-12-04 and 2026-12-05 + its own row, and the Sheet run_log tab gains the 3 new columns.
 - Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.
