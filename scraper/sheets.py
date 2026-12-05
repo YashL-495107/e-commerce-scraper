@@ -19,6 +19,8 @@ Safety choices:
   run as a formula in your client's sheet ("formula injection").
 - New values are written BEFORE the tab is shrunk to fit, so a tab is never left empty
   if the connection drops halfway.
+- Formatting (bold header, frozen row 1, auto-fit columns) for ALL tabs is sent as ONE
+  batch_update request, so it costs a single extra API call per export.
 """
 
 from __future__ import annotations
@@ -153,15 +155,64 @@ def _worksheet(spreadsheet: Any, title: str, rows: int, cols: int) -> Any:
     return spreadsheet.add_worksheet(title=title, rows=max(rows, 1), cols=max(cols, 1))
 
 
-def write_tab(spreadsheet: Any, title: str, values: list[list[Any]]) -> None:
-    rows, cols = len(values), max((len(r) for r in values), default=1)
+def write_tab(spreadsheet: Any, title: str, values: list[list[Any]]) -> Any:
+    data_rows = len(values) - 1
+    cols = max((len(r) for r in values), default=1)
+    if len(values) < 2:
+        # Header-only tab (e.g. no changes today). Google refuses to freeze row 1 when it is
+        # the only row ("can't freeze all visible rows"), so keep one BLANK row under it.
+        # Writing "" (not just keeping the row) also wipes any stale row left from yesterday.
+        values = values + [[""] * cols]
+    rows = len(values)
     ws = _worksheet(spreadsheet, title, rows, cols)
     # Grow first if needed, write, THEN shrink: the tab is never empty mid-update.
     if ws.row_count < rows or ws.col_count < cols:
         ws.resize(rows=max(ws.row_count, rows), cols=max(ws.col_count, cols))
     ws.update(values, range_name="A1", value_input_option="RAW")
     ws.resize(rows=rows, cols=cols)
-    log.info("Sheet tab %r: %d rows", title, rows - 1)
+    log.info("Sheet tab %r: %d rows", title, data_rows)
+    return ws
+
+
+def format_requests(worksheets: list[Any]) -> list[dict[str, Any]]:
+    """Sheets API requests: bold header, freeze row 1, auto-fit column widths."""
+    requests: list[dict[str, Any]] = []
+    for ws in worksheets:
+        requests += [
+            {
+                "repeatCell": {
+                    "range": {"sheetId": ws.id, "startRowIndex": 0, "endRowIndex": 1},
+                    "cell": {"userEnteredFormat": {"textFormat": {"bold": True}}},
+                    "fields": "userEnteredFormat.textFormat.bold",
+                }
+            },
+            {
+                "updateSheetProperties": {
+                    "properties": {"sheetId": ws.id, "gridProperties": {"frozenRowCount": 1}},
+                    "fields": "gridProperties.frozenRowCount",
+                }
+            },
+            {
+                "autoResizeDimensions": {
+                    "dimensions": {
+                        "sheetId": ws.id,
+                        "dimension": "COLUMNS",
+                        "startIndex": 0,
+                        "endIndex": ws.col_count,
+                    }
+                }
+            },
+        ]
+    return requests
+
+
+def format_tabs(spreadsheet: Any, worksheets: list[Any]) -> None:
+    """Cosmetic only: by now the data is delivered, so a formatting error is a warning,
+    not a failed export (the job stays green and the numbers in the sheet are correct)."""
+    try:
+        spreadsheet.batch_update({"requests": format_requests(worksheets)})  # one API call
+    except Exception as exc:
+        log.warning("Sheet formatting skipped (data was written fine): %s", exc)
 
 
 def run_log_row(report: dict[str, Any], now: datetime | None = None) -> list[Any]:
@@ -183,14 +234,14 @@ def run_log_row(report: dict[str, Any], now: datetime | None = None) -> list[Any
     return [row[c] for c in RUN_LOG_COLUMNS]
 
 
-def upsert_run_log(spreadsheet: Any, row: list[Any]) -> None:
+def upsert_run_log(spreadsheet: Any, row: list[Any]) -> Any:
     """Add this run's row, replacing an earlier row for the same run_date (reruns)."""
     ws = _worksheet(spreadsheet, TAB_RUN_LOG, 1, len(RUN_LOG_COLUMNS))
     existing = ws.get_all_values()
     body = [r for r in existing[1:] if r and r[0] != row[0]]
     body.append(row)
     body.sort(key=lambda r: str(r[0]))
-    write_tab(spreadsheet, TAB_RUN_LOG, [RUN_LOG_COLUMNS] + body)
+    return write_tab(spreadsheet, TAB_RUN_LOG, [RUN_LOG_COLUMNS] + body)
 
 
 def export_to_sheets(
@@ -212,9 +263,12 @@ def export_to_sheets(
     changes = pd.read_csv(data_dir / CHANGES_CSV, encoding=TEXT_ENCODING, dtype={"product_id": str})
 
     spreadsheet = client.open_by_key(sheet_id)
-    write_tab(spreadsheet, TAB_LATEST, frame_to_values(latest))
-    write_tab(spreadsheet, TAB_CHANGES, frame_to_values(changes))
-    upsert_run_log(spreadsheet, run_log_row(report))
+    tabs = [
+        write_tab(spreadsheet, TAB_LATEST, frame_to_values(latest)),
+        write_tab(spreadsheet, TAB_CHANGES, frame_to_values(changes)),
+        upsert_run_log(spreadsheet, run_log_row(report)),
+    ]
+    format_tabs(spreadsheet, tabs)
     url = f"https://docs.google.com/spreadsheets/d/{sheet_id}"
     log.info("Google Sheet updated: %s", url)
     return url

@@ -36,6 +36,10 @@
   - `python -m scraper export-sheets` → tabs latest, changes_latest, run_log. 12 tests with a fake gspread client (83 total).
   - daily.yml: optional export step (only when GOOGLE_SERVICE_ACCOUNT_JSON and GOOGLE_SHEET_ID secrets exist), otherwise skipped with a ::notice. actionlint clean.
   - README: Sheets section with 8-step service-account walkthrough; SQLite/Supabase listed as "available on request".
+- **Sheets export verified end to end by owner** (local export OK; manual Actions run added a 2026-12-05 row to run_log in the live sheet).
+- Sheet formatting on export: bold + frozen header row, auto-fit columns on all 3 tabs, one batch_update per export.
+- Review fix (before merge): header-only tabs (changes_latest on a no-change day — the normal case here) now keep one written-blank row, because Sheets rejects freezing a sheet's only row; formatting errors are warnings, not export failures (86 tests).
+- Live demo link (view-only sheet) added to README top + all 4 marketing files.
 
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
@@ -87,9 +91,11 @@
 - **Write first, shrink after** — a tab is never empty if the connection drops mid-update.
 - **Export runs on PASS and FAIL** — run_log records failures; latest tab stays on the last good snapshot (data/ unchanged on FAIL).
 - **Exit code 4 = Sheets export failed** (incl. not configured when called explicitly).
+- **Sheet formatting = one batch_update for all tabs** (repeatCell bold, frozenRowCount 1, autoResizeDimensions) — 1 extra API call per export, re-applied each run so it survives tab re-creation.
+- **Header-only tab keeps a blank row, written as ""** — Sheets refuses "freeze all visible rows"; writing "" (not just keeping the row) also wipes a stale row from the previous day.
+- **Formatting failure = warning, not exit 4** — the data is already delivered when formatting runs; a cosmetic error shouldn't turn the daily job red.
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
 ## Next
-- Owner: create the service account + sheet (README "Google Sheets delivery" steps 1–8), test locally, add the two GitHub secrets, trigger Daily scrape once.
-- Owner: merge this branch to main (origin/main merged in before push).
+- Owner: merge this branch to main; next scheduled run applies formatting to the live sheet (check the changes_latest tab: header + one blank row).
 - Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.

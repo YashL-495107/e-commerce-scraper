@@ -18,15 +18,17 @@ Teams that watch competitor prices usually start with a quick script. It runs fi
   – rows drop more than 30% below the recent average, or
   – key fields come back empty, which usually means the site changed. The error names the exact broken selector.
   When a run fails, the last good data is left untouched.
-• It runs daily on GitHub Actions at no cost, with 83 tests that never touch the live site.
+• It runs daily on GitHub Actions at no cost, with 86 tests that never touch the live site.
 
 **Result**
 • 300 rows a day, 300 clean, 0 dropped. A run takes about 4 minutes.
+• The clean data lands in a Google Sheet every day automatically (link below), with a run log of every PASS or FAIL.
 • Testing on Windows caught two real-world encoding bugs: "£" showing up as "Â£", and Excel misreading UTF-8 files that have no BOM. Both are fixed and covered by tests.
 • The practice site never changes its prices, so I added a clearly labelled *simulated* replay mode to show what the change report looks like. Change detection is also proven by tests on hand-made snapshots.
 
 AI helped me write a lot of this quickly. The part that took judgement was deciding what "correct" means, and making failures visible.
 
+Live demo: Google Sheet updated daily → https://docs.google.com/spreadsheets/d/1GIk-iekEgdy5frjOGp4Mttmn1HGuIxXYijGKl3SCqFw/edit?gid=1372341159#gid=1372341159
 Repo: https://github.com/YashL-495107/e-commerce-scraper
 More of my work: https://github.com/YashL-495107
 
