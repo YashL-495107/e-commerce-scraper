@@ -5,6 +5,8 @@
 [![Daily scrape](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/daily.yml/badge.svg)](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/daily.yml)
 [![CI](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/ci.yml/badge.svg)](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/ci.yml)
 
+**See this data as a live dashboard: https://ecommerce-price-dashboard.streamlit.app/**
+
 **Live demo: [Google Sheet updated daily](https://docs.google.com/spreadsheets/d/1GIk-iekEgdy5frjOGp4Mttmn1HGuIxXYijGKl3SCqFw/edit?gid=1372341159#gid=1372341159)** (view-only: `latest`, `changes_latest` and `run_log` tabs, refreshed by every scheduled run)
 
 ![GitHub Actions run summary: quality report and PASS](docs/actions_summary.png)
@@ -82,7 +84,8 @@ A failed or skipped day writes its report and its `run_log.csv` row, but **never
 |---|---|
 | `data/fuel/latest.csv` | newest clean snapshot, committed departments, one row per station + fuel |
 | `data/fuel/changes_latest.csv` | events between the newest run and the one before: `PRICE_CHANGE`, `OUT_OF_STOCK`, `BACK_IN_STOCK`, `NEW`, `REMOVED` |
-| `data/fuel/history/<YYYY-MM-DD>.parquet` | one immutable compact file per run date (read all with `pd.read_parquet("data/fuel/history/")`) |
+| `data/fuel/history/<YYYY-MM-DD>.parquet` | one immutable compact file per run date |
+| `data/fuel/history/index.json` | **manifest** of those files (date, file name, row count, size), rewritten on every run, because raw.githubusercontent.com can't list a folder |
 | `data/fuel/summary_latest.csv` + `summary/<YYYY-MM-DD>.parquet` | **all of France**: one row per department + fuel |
 | `reports/fuel/latest.json` / `.md`, `run_<date>.*`, `run_log.csv` | quality report per run, with source attribution; one run-log row per run |
 
@@ -112,6 +115,44 @@ A failed or skipped day writes its report and its `run_log.csv` row, but **never
 - plus `category`, `department_code`, `department`;
 - `pct_change` in %;
 - `is_simulated` is always false here: this is real data.
+
+**`data/fuel/history/index.json`** (plain UTF-8 JSON, no BOM). It is rebuilt from the files actually in the folder at the end of **every** fuel run: PASS, FAIL, a skipped (unpublished) day, a back-fill, or an "already up to date" morning. It never lists a day that has no file. Row counts come from each Parquet file's footer, so building it loads no data.
+
+```json
+{
+  "version": 1,
+  "generated_at": "2026-12-07T06:21:04Z",
+  "description": "Fuel price history: one Parquet file per run date ...",
+  "count": 30,
+  "first_date": "2026-11-06",
+  "last_date": "2026-12-05",
+  "total_rows": 131465,
+  "files": [
+    {"date": "2026-11-06", "file": "2026-11-06.parquet", "rows": 4361, "bytes": 63908},
+    {"date": "2026-12-05", "file": "2026-12-05.parquet", "rows": 4397, "bytes": 62356}
+  ]
+}
+```
+
+| Field | Notes |
+|---|---|
+| `version` | manifest format version (currently `1`); bumped only if a field changes meaning |
+| `generated_at` | UTC time the manifest was written |
+| `count`, `first_date`, `last_date`, `total_rows` | totals over the listed files (`first_date`/`last_date` are `null` when there are none) |
+| `files[].date` | the day the file covers (same as its `run_date`), `YYYY-MM-DD`, oldest first |
+| `files[].file` | file name, **relative to the `history/` folder** |
+| `files[].rows`, `files[].bytes` | rows in that file and its size on disk |
+
+Reading all history from GitHub (e.g. in the dashboard):
+
+```python
+import pandas as pd, requests
+base = "https://raw.githubusercontent.com/YashL-495107/e-commerce-scraper/main/data/fuel/history/"
+index = requests.get(base + "index.json", timeout=30).json()
+history = pd.concat(pd.read_parquet(base + f["file"]) for f in index["files"])
+```
+
+Locally, read only the Parquet files: `pd.concat(pd.read_parquet(p) for p in sorted(Path("data/fuel/history").glob("*.parquet")))`. A plain `pd.read_parquet("data/fuel/history/")` no longer works, because pyarrow would also try to read `index.json` as Parquet.
 
 History files keep only `run_date, product_id, station_id, category, department_code, postcode, city, price, stock_status, shortage_since, price_updated_at, anomaly_flags`. Join on `station_id` with `latest.csv` for address and coordinates.
 
@@ -204,7 +245,7 @@ Install, configure, test, run:
 ```powershell
 pip install -e ".[dev]"
 Copy-Item .env.example .env        # then put your email/website in SCRAPER_CONTACT
-pytest -q                           # 99 tests, no network needed
+pytest -q                           # 137 tests, no network needed
 python -m scraper run --pages 1 --dry-run   # fetch + parse, write nothing, print summary
 python -m scraper run --pages 5             # writes to out\data and out\reports
 python -m scraper demo-replay --source out\data\latest.csv --out out\simulated   # SIMULATED demo
@@ -448,7 +489,7 @@ Simulated data is labelled everywhere: `is_simulated = True` on every row, `SIMU
 ## Tests
 
 ```powershell
-pytest -q        # 99 tests
+pytest -q        # 137 tests
 ruff check .     # lint
 ```
 

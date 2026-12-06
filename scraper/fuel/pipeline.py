@@ -28,6 +28,7 @@ from scraper.fuel.storage import (
     previous_prices,
     previous_snapshot,
     products_to_frame,
+    write_history_index,
     write_outputs,
 )
 from scraper.runlog import append_run_log, row_from_report
@@ -111,6 +112,10 @@ def run_fuel(
                 append_run_log(reports_dir, row)
             except Exception:
                 log.exception("Could not append to the fuel run log")
+            try:
+                write_history_index(data_dir)  # rewritten every run, whatever the outcome
+            except Exception:
+                log.exception("Could not rewrite the fuel history index")
 
 
 def _finish(report: FuelQualityReport, t0: float) -> None:
@@ -225,6 +230,9 @@ def run_daily(
         result.runs.append(
             run_fuel(settings, day, data_dir=data_dir, reports_dir=reports_dir, transport=transport)
         )
+    if not todo:
+        # Nothing to fetch today: still rewrite the manifest so every run leaves it fresh.
+        write_history_index(data_dir)
     return result
 
 

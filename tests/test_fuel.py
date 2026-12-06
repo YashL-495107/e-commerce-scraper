@@ -6,7 +6,7 @@ from __future__ import annotations
 import io
 import json
 import zipfile
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
@@ -302,7 +302,8 @@ def test_two_days_real_changes(tmp_path):
         "1.979",
         "1.28",
     )
-    hist = pd.read_parquet(data / "history")
+    # Read every day's file (glob *.parquet: the folder also holds index.json).
+    hist = pd.concat(pd.read_parquet(f) for f in sorted((data / "history").glob("*.parquet")))
     assert list(pd.read_parquet(data / "history" / "2026-12-05.parquet").columns) == (
         HISTORY_COLUMNS
     )
@@ -394,6 +395,22 @@ def test_daily_backfills_then_catches_up(tmp_path):
     assert [r.report.status for r in res.runs] == ["PASS", "PASS", "SKIPPED"]
     todo, skipped = dates_to_run(s, data, today)
     assert todo == [date(2026, 12, 6)] and skipped == [DAY2]
+
+    # The manifest lists only the days actually in history (the SKIPPED day has no file).
+    index = json.loads((data / "history" / "index.json").read_text(encoding="utf-8"))
+    assert [f["date"] for f in index["files"]] == ["2026-12-04", "2026-12-05"]
+
+    # An "already up to date" morning runs no date at all, but still rewrites the manifest.
+    (data / "history" / "index.json").unlink()
+    up_to_date = run_daily(
+        s,
+        data_dir=data,
+        reports_dir=tmp_path / "reports",
+        today=DAY2 + timedelta(days=1),
+        transport=transport,
+    )
+    assert up_to_date.runs == []
+    assert json.loads((data / "history" / "index.json").read_text(encoding="utf-8"))["count"] == 2
 
 
 # ---------- Google Sheets (fake client, no network) ----------
@@ -522,3 +539,51 @@ def test_stale_republication_is_skipped_not_failed(tmp_path):
     run(s, DAY1, tmp_path, transport)
     r = run(s, date(2026, 12, 20), tmp_path, transport).report
     assert r.status == "SKIPPED" and [c.name for c in r.checks if not c.passed] == ["source_fresh"]
+
+
+# ---------- history manifest (data/fuel/history/index.json) ----------
+
+
+def test_history_index_lists_files_dates_and_rows(tmp_path):
+    s = settings(tmp_path)
+    transport, _ = fake_feed({DAY1: xml(DAY1), DAY2: xml(DAY2)})
+    run(s, DAY1, tmp_path, transport)
+    run(s, DAY2, tmp_path, transport)
+    folder = tmp_path / "data" / "history"
+    raw = (folder / "index.json").read_bytes()
+    assert not raw.startswith(b"\xef\xbb\xbf")  # JSON: never a BOM
+    index = json.loads(raw)
+    assert index["version"] == 1 and index["count"] == 2
+    assert (index["first_date"], index["last_date"]) == ("2026-12-04", "2026-12-05")
+    assert [(f["date"], f["file"], f["rows"]) for f in index["files"]] == [
+        ("2026-12-04", "2026-12-04.parquet", 7),
+        ("2026-12-05", "2026-12-05.parquet", 10),
+    ]
+    assert index["total_rows"] == 17
+    assert index["generated_at"].endswith("Z")
+    for f in index["files"]:  # every listed file exists, with the stated size and row count
+        path = folder / f["file"]
+        assert path.stat().st_size == f["bytes"] and len(pd.read_parquet(path)) == f["rows"]
+    # The manifest is enough to read all history without listing the folder (the dashboard's
+    # situation on raw.githubusercontent.com).
+    hist = pd.concat(pd.read_parquet(folder / f["file"]) for f in index["files"])
+    assert len(hist) == index["total_rows"]
+
+
+def test_history_index_is_rewritten_after_a_failed_run(tmp_path):
+    s = settings(tmp_path)
+    transport, _ = fake_feed({DAY1: xml(DAY1)})  # DAY2 not published -> SKIPPED
+    run(s, DAY1, tmp_path, transport)
+    index_path = tmp_path / "data" / "history" / "index.json"
+    index_path.write_text("stale", encoding="utf-8")
+    res = run(s, DAY2, tmp_path, transport)
+    assert res.report.status == "SKIPPED"
+    index = json.loads(index_path.read_text(encoding="utf-8"))  # rewritten, valid again
+    assert [f["date"] for f in index["files"]] == ["2026-12-04"]
+
+
+def test_history_index_on_empty_history(tmp_path):
+    from scraper.fuel.storage import write_history_index
+
+    index = json.loads(write_history_index(tmp_path).read_text(encoding="utf-8"))
+    assert index["count"] == 0 and index["files"] == [] and index["first_date"] is None

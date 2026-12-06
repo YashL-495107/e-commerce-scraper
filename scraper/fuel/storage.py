@@ -5,6 +5,9 @@ data/fuel/
   changes_latest.csv          events between the newest run and the one before it
   summary_latest.csv          all of France: one row per department + fuel (newest run)
   history/<YYYY-MM-DD>.parquet   one immutable file per run date (committed departments)
+  history/index.json             manifest of the history files (date, file, rows, bytes),
+                                 rewritten every run: raw.githubusercontent.com can't list
+                                 a folder, so the dashboard reads this to find the files
   summary/<YYYY-MM-DD>.parquet   one immutable file per run date (all of France, aggregated)
 
 Why one file per day instead of one growing history.parquet: git stores every version of a
@@ -12,18 +15,23 @@ file in full. Rewriting one growing file every day makes the repo grow quadratic
 small new file per day grows it linearly. History files also keep only HISTORY_COLUMNS (what
 changes day to day, plus what's needed to rebuild the label): ~62 KB/day with zstd, versus
 ~194 KB with every column. Station details (address, coordinates...) are in latest.csv.
-Read all days with pd.read_parquet("data/fuel/history/").
+Read all days with:
+    files = sorted(Path("data/fuel/history").glob("*.parquet"))
+    pd.concat(pd.read_parquet(p) for p in files)
+(Not pd.read_parquet("data/fuel/history/"): pyarrow would also try to read index.json.)
 """
 
 from __future__ import annotations
 
+import json
 import logging
 import os
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
+import pyarrow.parquet as pq
 
 from scraper.fuel.cleaning import departments, display_label
 from scraper.fuel.models import FUEL_COLUMNS, FuelPrice
@@ -176,6 +184,48 @@ def _dates(folder: Path) -> list[date]:
 
 def history_dates(data_dir: Path) -> list[date]:
     return _dates(data_dir / HISTORY_DIR)
+
+
+HISTORY_INDEX = "index.json"
+HISTORY_INDEX_VERSION = 1
+
+
+def write_history_index(data_dir: Path, now: datetime | None = None) -> Path:
+    """Rewrite history/index.json from the files actually on disk.
+
+    Built from the folder itself (not from this run's result), so it is always exactly what
+    is there, after a PASS, a FAIL, a skipped day or a back-fill. Row counts come from each
+    Parquet file's footer metadata, so no data is loaded."""
+    folder = data_dir / HISTORY_DIR
+    folder.mkdir(parents=True, exist_ok=True)
+    files = []
+    for day in history_dates(data_dir):
+        path = history_path(data_dir, day)
+        files.append(
+            {
+                "date": day.isoformat(),
+                "file": path.name,
+                "rows": pq.ParquetFile(path).metadata.num_rows,
+                "bytes": path.stat().st_size,
+            }
+        )
+    manifest = {
+        "version": HISTORY_INDEX_VERSION,
+        "generated_at": (now or datetime.now(UTC)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "description": "Fuel price history: one Parquet file per run date (Europe/Paris day "
+        "covered by the official file). Paths are relative to this folder.",
+        "count": len(files),
+        "first_date": files[0]["date"] if files else None,
+        "last_date": files[-1]["date"] if files else None,
+        "total_rows": sum(f["rows"] for f in files),
+        "files": files,
+    }
+    path = folder / HISTORY_INDEX
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")  # JSON: no BOM
+    os.replace(tmp, path)
+    log.info("History index: %d files, %d rows -> %s", len(files), manifest["total_rows"], path)
+    return path
 
 
 def previous_snapshot(data_dir: Path, run_date: date) -> pd.DataFrame:
