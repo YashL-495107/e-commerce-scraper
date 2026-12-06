@@ -49,6 +49,12 @@
   - `agmarknet.gov.in`: reachable, but the site itself answers HTTP 403 to every path, robots.txt included (served via Google's front end).
   - Denied by this session's network policy: `www.data.gov.in`, `www.agmarknet.gov.in`, `api.agmarknet.gov.in`.
   - So robots.txt, terms, rate limits and freshness were NOT verified; nothing guessed.
+  - **Retried 2026-12-06 08:31 UTC (new session), still BLOCKED, no code written:**
+    - `data.gov.in`, `api.data.gov.in`: connection reset during TLS (curl error 35), same as before.
+    - `www.data.gov.in`: the session proxy now lets it through, but the site's CDN (Akamai, `errors.edgesuite.net`) answers HTTP 503 on `/`, `/robots.txt` and `/terms-use`.
+    - `agmarknet.gov.in`, `www.agmarknet.gov.in`, `api.agmarknet.gov.in`: HTTP 403 from the site (Google front end) on every path, robots.txt included.
+    - `enam.gov.in` (possible alternative source): denied by this session's network policy (CONNECT 403).
+    - Pattern (all three government hosts refuse a non-Indian cloud IP in different ways) points to geo/IP blocking at the sites, not the sandbox; unconfirmed.
 
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
