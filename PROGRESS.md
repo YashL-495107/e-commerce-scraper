@@ -56,6 +56,17 @@
     - `enam.gov.in` (possible alternative source): denied by this session's network policy (CONNECT 403).
     - Pattern (all three government hosts refuse a non-Indian cloud IP in different ways) points to geo/IP blocking at the sites, not the sandbox; unconfirmed.
 
+- **v2 Source A switched to French fuel prices (owner decision, 2026-12-06).** Mandi dropped; BRIEF_V2.md Source A rewritten.
+- **v2 Step A0 (fuel) – research DONE, awaiting owner OK (no pipeline code written).** Checked 2026-12-06 ~08:35 UTC from this session:
+  - `donnees.roulez-eco.fr` (official ZIP/XML feeds): reachable. robots.txt = 404 (no rules). `jour` = PrixCarburants_quotidien_20261205.xml, Last-Modified 05 Dec 23:26 UTC, 1.14 MB zip / 14.4 MB XML; `jour/20261204` works (30-day back-fill is documented); `instantane_ruptures` Last-Modified 06:50 UTC; `instantane` 08:20 UTC. Cache-Control max-age=300; no rate limit published.
+  - Official page https://www.prix-carburants.gouv.fr/rubrique/opendata/ (allowed by its robots.txt): data "libre et gratuite (Open data)" under the "Licence ouverte / Open licence"; lists the feed URLs; daily file available "chaque jour à partir de 5h"; FAQ Q5: station names and brands are NOT published.
+  - `www.prix-carburants.gouv.fr/robots.txt`: `User-agent: * / Disallow: /opendata/`. That applies to that host's /opendata/ path, not to donnees.roulez-eco.fr. We never fetch that path.
+  - `data.economie.gouv.fr` (Opendatasoft): dataset metadata = "Licence Ouverte v2.0 (Etalab)", publisher DGCCRF, accrualperiodicity "continuous", 9,835 records (one per station, wide format), includes departement/region. Headers X-RateLimit-Limit 50000/day. robots.txt has `User-agent: * / Disallow: /api/` (and /explore/dataset/*/download). Connection resets on about half of its /api/ requests from this session.
+  - Real numbers (daily files): 2026-12-05 = 9,953 stations, 33,279 prices; 2026-12-04 = 9,955 / 33,439. Between them: 6,193 PRICE_CHANGE (median 0.51%, 13 above 10%), 326 went OUT_OF_STOCK, 123 BACK_IN_STOCK, 164 NEW, 324 REMOVED. Prices 0.60–2.999 EUR/L, none <= 0. A fuel in temporary shortage has NO price row (2,995 such pairs). 6,640 prices (20%) not updated for >7 days. 54 stations temporarily closed.
+  - Size test: full-France latest.csv ~6.8 MB/day (~0.7 MB gzipped, too big for daily commits); 5 departments (13, 31, 33, 59, 69) = ~4,000 rows ~0.8 MB csv; slim daily parquet ~35 KB (5 depts) vs ~211 KB (all France).
+  - **Blocked by this session's network policy:** `www.etalab.gouv.fr` (the licence PDF), so the licence text itself isn't quoted, only the publishers' statements naming it.
+  - Added `.github/workflows/reachability.yml` (workflow_dispatch + push of that file only; read-only, commits nothing) to prove GitHub Actions can reach the feeds.
+
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
 - **Demo replay mode** — the sandbox's prices never change, so a clearly labelled SIMULATED mode applies fake changes to a *copy* of real data; simulated rows are labelled everywhere and never written to `data/`.
@@ -124,8 +135,12 @@
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
 - **(v2) A0 stopped at the network block instead of using another fetch route** — BRIEF_V2 + CLAUDE.md: name the blocked domain, don't work around it or guess robots/terms.
+- **(Owner, v2) Mandi source dropped** — Indian gov sites (data.gov.in, agmarknet.gov.in) refuse non-Indian cloud IPs, so a daily GitHub Actions run couldn't reach them.
+- **(Owner, v2) New Source A = French fuel prices** (Licence Ouverte/Etalab, official DGCCRF data); official data only, never scrape prix-carburants.gouv.fr pages.
+- **(Proposed, v2) Route = roulez-eco daily ZIP `jour/<yesterday>`** — no robots.txt rules on that host, no key, 1 request/day, stable "yesterday" file, 30-day back-fill for real history on day one; the ODS API's robots.txt disallows /api/ for generic bots and was flaky here.
+- **(Proposed, v2) Reachability workflow also triggers on a push of its own file** — so it runs once on the feature branch now; workflow_dispatch alone only appears once the file is on main.
 
 ## Next
-- **v2 A0:** owner checks from an Indian connection whether data.gov.in / agmarknet.gov.in respond (geo-block test); if they do, GitHub Actions (non-Indian IPs) may still be blocked, so the run location must be decided before Source A is built. Then redo A0.
-- Owner: merge this branch to main (origin/main merged in first). The dashboard (sample 3) can show the red day from sample_output/simulated/reports/run_log_SIMULATED.csv.
+- **v2 A0 (fuel): owner OK needed** on route, mapping and scope. Check the "Reachability check (fuel)" run on branch claude/bold-mccarthy-lbr2sa; after merge, it can also be run by hand from the Actions tab.
+- Then build Source A phase by phase (data/fuel/, reports/fuel/).
 - Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.

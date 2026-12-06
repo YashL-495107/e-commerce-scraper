@@ -12,40 +12,50 @@ v2 fixes both by adding two new sources to the same pipeline.
 
 ## Source A: real daily price changes, at scale (priority 1)
 
-**Data:** Indian wholesale market ("mandi") daily commodity prices from AGMARKNET, published as open government data (Open Government License, India). Each record has a commodity, variety, market, district and state, plus min, max and modal price per quintal (INR) and an arrival date.
+**Data:** French fuel prices, official open data from the Ministère de l'Économie (DGCCRF, "Prix des carburants" system), under the **Licence Ouverte / Open Licence v2.0 (Etalab)**. About 9,800–9,950 stations and 6 fuels (Gazole, SP95, SP98, E10, E85, GPLc): roughly **33,300 station + fuel prices**, plus fuel shortages (ruptures) and station closures. The official open data has **no station names or brands**: the publisher excludes them on purpose (official FAQ, question 5).
+
+> **Replaced (2026-12-06):** the first Source A was Indian mandi prices (AGMARKNET / data.gov.in). It was dropped because those sites refuse non-Indian cloud IPs, so GitHub Actions couldn't run it daily. See PROGRESS.md.
 
 ### Step A0: research only, then stop for my OK
-- Find a **permitted, working** access route, and tell me which you recommend and why. Options:
-  - a data.gov.in API (it probably needs a free API key);
-  - official CSV downloads;
-  - the agmarknet.gov.in pages.
-- For each option, report:
-  - its robots.txt and terms of use, quoting the relevant parts;
-  - its rate limits;
-  - whether it needs a key;
-  - how fresh the data is (does it really update daily?);
-  - how many rows a day you'd realistically get.
-- If any domain is blocked from this session, name it and stop. Don't guess what a robots.txt or terms page says.
-- Propose a **scope:** for example 10–20 commodities across all markets, enough for thousands of rows a day while staying polite.
+- Compare the official access routes and recommend one: the **Opendatasoft API/export** on data.economie.gouv.fr (dataset `prix-des-carburants-en-france-flux-instantane-v2`) vs the **official ZIP/XML feeds** on donnees.roulez-eco.fr (`instantane`, `instantane_ruptures`, `jour`, `jour/AAAAMMJJ`, `annee`).
+- **Official data only:** never scrape station names or anything else from prix-carburants.gouv.fr pages.
+- For each route, report and quote:
+  - the licence, terms and robots.txt rules;
+  - the rate limits;
+  - freshness and the real row count per day.
+- Propose the contract mapping and a daily scope that keeps the repo small.
+- Add a tiny `workflow_dispatch` **reachability check** (`.github/workflows/reachability.yml`) that fetches the chosen endpoint from GitHub Actions and prints status + byte count. This proves Actions can reach it before anything is built.
+- If any domain is blocked from this session, name it. Don't guess.
+
+### Proposed in A0 (awaiting OK; see PROGRESS.md for the evidence)
+- **Route:** `https://donnees.roulez-eco.fr/opendata/jour/<yesterday AAAAMMJJ>`, the official daily file, one ZIP of about 1.1 MB per day.
+- **Contract mapping:**
+  - `product_id` = `<station_id>-<fuel>`;
+  - `price` = price per litre, `currency` = EUR, `unit` = litre;
+  - `category` = fuel;
+  - `brand` and `title` = None (not published);
+  - department code from the postcode, plus department and region names from a small committed lookup table;
+  - a temporary shortage → `OUT_OF_STOCK` (price None), which gives OUT_OF_STOCK / BACK_IN_STOCK events;
+  - a definitive shortage = fuel no longer sold → REMOVED.
+- **Scope:** validate all of France every day (~33k rows: gates, nulls, anomalies). Commit detailed rows only for a configurable list of departments (proposed 13, 31, 33, 59, 69 = ~4,000 rows/day), plus a small national summary per department + fuel.
 
 ### After my OK
-- Add it as a new source in its **own outputs**: `data/mandi/` and `reports/mandi/`, never mixed with the books files.
+- Add it as a new source in its **own outputs**: `data/fuel/` and `reports/fuel/`, never mixed with the books files.
 - **Keep the same pipeline stages:** fetch → parse → clean → validate → quality gate → history → changes → report → run log.
-- **Map it into a documented contract.** For example:
-  - product_id = a hash of market + commodity + variety;
-  - price = modal price, currency = INR, with the unit (per quintal) recorded in a column;
-  - stock fields are N/A; never invent them.
-- **Change tracking:** PRICE_CHANGE events, plus NEW and REMOVED market-commodity pairs.
+- **Map it into the documented contract above.** Stock fields come only from the published shortages; never invent them.
+- **Change tracking:**
+  - PRICE_CHANGE events;
+  - OUT_OF_STOCK / BACK_IN_STOCK events from shortages;
+  - NEW and REMOVED station + fuel pairs.
 - **Quality checks that fit this data:**
   - row-count gate;
   - required fields filled;
-  - min ≤ modal ≤ max;
-  - prices above 0;
-  - day-over-day jumps flagged above a configurable % (commodities move more than books, so the threshold must be configurable);
-  - a stale-data check (the source didn't publish today).
-- **Run it daily from `daily.yml`, each source independent.** If the mandi source fails, the books job still runs and commits, and the reverse. Each source has its own exit code and report.
-- **Secrets:** any API key goes in a GitHub secret and `.env`, never committed. The step skips cleanly if the secret is missing.
-- **Google Sheet:** add a `mandi_latest` tab and a `mandi_changes` tab (optional, behind the same secrets).
+  - prices above 0 and within a plausible range per litre;
+  - day-over-day jumps flagged above a configurable %;
+  - a stale-data check (the feed's file date isn't yesterday, or almost no prices were updated).
+- **Run it daily from `daily.yml`, each source independent.** If the fuel source fails, the books job still runs and commits, and the reverse. Each source has its own exit code and report.
+- **No API key is needed** for the recommended route. If a later route needs one, it goes in a GitHub secret and `.env`, never committed, and the step skips cleanly without it.
+- **Google Sheet:** add a `fuel_latest` tab and a `fuel_changes` tab (optional, behind the same secrets).
 
 ## Source B: hard-site techniques on web-scraping.dev (priority 2)
 
@@ -74,4 +84,4 @@ web-scraping.dev is Scrapfly's test site, built for practising advanced scraping
 4. **Source B build.**
 5. **README and marketing**, then the final report in the same format as before.
 
-**Don't touch the dashboard repo.** If the dashboard needs a change to show mandi data, write me the exact request to paste into its own session.
+**Don't touch the dashboard repo.** If the dashboard needs a change to show fuel data, write me the exact request to paste into its own session.
