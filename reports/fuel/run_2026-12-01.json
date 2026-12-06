@@ -1,0 +1,133 @@
+{
+  "run_date": "2026-12-01",
+  "started_at": "2026-12-06T16:06:39.507657Z",
+  "finished_at": "2026-12-06T16:06:45.657657Z",
+  "duration_seconds": 6.15,
+  "simulated": false,
+  "status": "PASS",
+  "pages_requested": 1,
+  "urls_found": 1,
+  "urls_skipped_by_robots": [],
+  "fetch_errors": [],
+  "rows_scraped": 36107,
+  "rows_clean": 36107,
+  "rows_dropped": 0,
+  "dropped_by_reason": {},
+  "dropped": [],
+  "duplicates_removed": 0,
+  "null_rate": {
+    "product_id": 0.0,
+    "station_id": 0.0,
+    "title": 0.0,
+    "brand": 1.0,
+    "category": 0.0,
+    "price": 0.0834,
+    "currency": 0.0,
+    "unit": 0.0,
+    "stock_status": 0.0,
+    "shortage_since": 0.9166,
+    "price_updated_at": 0.0834,
+    "address": 0.0,
+    "postcode": 0.0,
+    "city": 0.0,
+    "department_code": 0.0001,
+    "department": 0.0001,
+    "region_code": 0.0001,
+    "region": 0.0001,
+    "latitude": 0.0,
+    "longitude": 0.0,
+    "road_type": 0.0
+  },
+  "anomalies_found": 2,
+  "anomalies_by_flag": {
+    "price_jump": 2
+  },
+  "anomalies": [
+    {
+      "product_id": "13460001-E85",
+      "flag": "price_jump",
+      "detail": "1.170 -> 0.890 (-23.9%)"
+    },
+    {
+      "product_id": "33780001-E10",
+      "flag": "price_jump",
+      "detail": "2.921 -> 1.921 (-34.2%)"
+    }
+  ],
+  "prev_run_date": "2026-11-30",
+  "changes_by_type": {
+    "PRICE_CHANGE": 1217,
+    "NEW": 46,
+    "BACK_IN_STOCK": 44,
+    "REMOVED": 27,
+    "OUT_OF_STOCK": 25
+  },
+  "checks": [
+    {
+      "name": "source_published",
+      "passed": true,
+      "message": "PrixCarburants_quotidien_20261201.xml downloaded",
+      "details": {}
+    },
+    {
+      "name": "source_fresh",
+      "passed": true,
+      "message": "32.0% of prices updated on 2026-12-01 (minimum 5%)",
+      "details": {
+        "updated_on_run_date": 10582,
+        "priced_rows": 33095
+      }
+    },
+    {
+      "name": "price_validity",
+      "passed": true,
+      "message": "0 of 33095 prices outside 0.3-5.0 EUR/L (0.00%, max 1%)",
+      "details": {
+        "out_of_range": 0,
+        "priced_rows": 33095
+      }
+    },
+    {
+      "name": "required_fields",
+      "passed": true,
+      "message": "0 of 36107 rows miss postcode/city/price (0.00%, max 5%)",
+      "details": {
+        "rows_missing_required": 0
+      }
+    },
+    {
+      "name": "row_count",
+      "passed": true,
+      "message": "36107 rows vs trailing average 36180.6 over 7 run(s) (minimum allowed 25326.4, max drop 30%)",
+      "details": {
+        "mode": "trailing_average",
+        "rows": 36107,
+        "runs_compared": 7,
+        "trailing_average": 36180.57,
+        "minimum_allowed": 25326.4
+      }
+    }
+  ],
+  "source": {
+    "name": "Ministère de l'Économie (DGCCRF) – Prix des carburants en France, flux quotidien",
+    "page": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
+    "licence": "Licence Ouverte / Open Licence v2.0 (Etalab)",
+    "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+    "file_url": "https://donnees.roulez-eco.fr/opendata/jour/20261201",
+    "file_name": "PrixCarburants_quotidien_20261201.xml",
+    "last_modified": "Tue, 01 Dec 2026 23:25:55 GMT",
+    "zip_bytes": 1150101
+  },
+  "departments": [
+    "13",
+    "31",
+    "33",
+    "59",
+    "69"
+  ],
+  "rows_in_scope": 4390,
+  "out_of_stock_rows": 3012,
+  "stale_price_share": 0.1554,
+  "stale_price_days": 7,
+  "lists_truncated": false
+}

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<pdv_liste>
+  <pdv id="13005005" latitude="4329171" longitude="540858" cp="13005" pop="R">
+    <adresse>252 RUE ST PIERRE</adresse>
+    <ville>Marseille</ville>
+    <services>
+      <service>Toilettes publiques</service>
+      <service>Boutique alimentaire</service>
+      <service>Boutique non alimentaire</service>
+      <service>Vente de gaz domestique (Butane, Propane)</service>
+      <service>Lavage automatique</service>
+      <service>Lavage manuel</service>
+      <service>Station de gonflage</service>
+      <service>Services réparation / entretien</service>
+    </services>
+    <fermeture type="T" debut="2009-02-01T00:00:00" fin=""/>
+  </pdv>
+  <pdv id="13090017" latitude="4350900" longitude="543900" cp="13090" pop="R">
+    <adresse>RN8 PONT DE L ARC</adresse>
+    <ville>Aix-en-Provence</ville>
+    <horaires automate-24-24="1">
+      <jour id="1" nom="Lundi" ferme="">
+        <horaire ouverture="07.00" fermeture="21.00"/>
+      </jour>
+      <jour id="2" nom="Mardi" ferme="">
+        <horaire ouverture="07.00" fermeture="21.00"/>
+      </jour>
+      <jour id="3" nom="Mercredi" ferme="">
+        <horaire ouverture="07.00" fermeture="21.00"/>
+      </jour>
+      <jour id="4" nom="Jeudi" ferme="">
+        <horaire ouverture="07.00" fermeture="21.00"/>
+      </jour>
+      <jour id="5" nom="Vendredi" ferme="">
+        <horaire ouverture="07.00" fermeture="21.00"/>
+      </jour>
+      <jour id="6" nom="Samedi" ferme="">
+        <horaire ouverture="07.00" fermeture="21.00"/>
+      </jour>
+      <jour id="7" nom="Dimanche" ferme="">
+        <horaire ouverture="07.00" fermeture="21.00"/>
+      </jour>
+    </horaires>
+    <services>
+      <service>Automate CB 24/24</service>
+      <service>Boutique non alimentaire</service>
+      <service>Boutique alimentaire</service>
+      <service>Carburant additivé</service>
+      <service>Lavage automatique</service>
+      <service>Restauration à emporter</service>
+      <service>Station de gonflage</service>
+      <service>Vente de gaz domestique (Butane, Propane)</service>
+    </services>
+    <prix nom="Gazole" id="1" maj="2026-12-05T00:01:00" valeur="1.979"/>
+    <prix nom="E85" id="3" maj="2026-12-05T00:01:00" valeur="0.91"/>
+    <prix nom="E10" id="5" maj="2026-12-05T00:01:00" valeur="1.841"/>
+    <prix nom="SP98" id="6" maj="2026-12-05T00:01:00" valeur="1.961"/>
+    <rupture id="2" nom="SP95" debut="2023-01-05T13:48:58" fin="" type="definitive"/>
+    <rupture id="4" nom="GPLc" debut="2023-01-05T13:48:58" fin="" type="definitive"/>
+  </pdv>
+  <pdv id="13090018" latitude="4355700" longitude="541800" cp="13090" pop="R">
+    <adresse>1140 RTE AVIGNON QU.CELONY RN7</adresse>
+    <ville>Aix-en-Provence</ville>
+    <horaires automate-24-24="1">
+      <jour id="1" nom="Lundi" ferme="">
+        <horaire ouverture="06.00" fermeture="21.00"/>
+      </jour>
+      <jour id="2" nom="Mardi" ferme="">
+        <horaire ouverture="06.00" fermeture="21.00"/>
+      </jour>
+      <jour id="3" nom="Mercredi" ferme="">
+        <horaire ouverture="06.00" fermeture="21.00"/>
+      </jour>
+      <jour id="4" nom="Jeudi" ferme="">
+        <horaire ouverture="06.00" fermeture="21.00"/>
+      </jour>
+      <jour id="5" nom="Vendredi" ferme="">
+        <horaire ouverture="06.00" fermeture="21.00"/>
+      </jour>
+      <jour id="6" nom="Samedi" ferme="">
+        <horaire ouverture="07.00" fermeture="21.00"/>
+      </jour>
+      <jour id="7" nom="Dimanche" ferme="">
+        <horaire ouverture="07.00" fermeture="21.00"/>
+      </jour>
+    </horaires>
+    <services>
+      <service>Boutique alimentaire</service>
+      <service>Boutique non alimentaire</service>
+      <service>Lavage automatique</service>
+      <service>Restauration à emporter</service>
+      <service>Station de gonflage</service>
+      <service>Vente de gaz domestique (Butane, Propane)</service>
+      <service>Automate CB 24/24</service>
+    </services>
+    <prix nom="Gazole" id="1" maj="2026-12-05T00:01:00" valeur="1.939"/>
+    <prix nom="E10" id="5" maj="2026-12-05T00:01:00" valeur="1.825"/>
+    <prix nom="SP98" id="6" maj="2026-12-05T00:01:00" valeur="1.945"/>
+    <rupture id="3" nom="E85" debut="2017-10-22T18:31:50" fin="" type="definitive"/>
+    <rupture id="4" nom="GPLc" debut="2017-10-22T18:31:50" fin="" type="definitive"/>
+    <rupture id="2" nom="SP95" debut="2022-02-09T10:20:46" fin="" type="definitive"/>
+  </pdv>
+  <pdv id="13122001" latitude="4354117" longitude="527115" cp="13122" pop="R">
+    <adresse>RES.VAL LOURDES </adresse>
+    <ville>Ventabren</ville>
+    <services>
+      <service>DAB (Distributeur automatique de billets)</service>
+      <service>Boutique alimentaire</service>
+      <service>Boutique non alimentaire</service>
+      <service>Vente de fioul domestique</service>
+      <service>Carburant additivé</service>
+      <service>Lavage automatique</service>
+      <service>Lavage manuel</service>
+      <service>Station de gonflage</service>
+      <service>Services réparation / entretien</service>
+      <service>Piste poids lourds</service>
+    </services>
+    <prix nom="Gazole" id="1" maj="2026-12-05T18:31:56" valeur="2.039"/>
+    <rupture id="3" nom="E85" debut="2017-09-23T08:48:05" fin="" type="definitive"/>
+    <rupture id="4" nom="GPLc" debut="2017-09-23T08:48:05" fin="" type="definitive"/>
+    <rupture id="2" nom="SP95" debut="2022-09-28T11:43:33" fin="" type="definitive"/>
+    <rupture id="6" nom="SP98" debut="2026-10-28T07:10:46" fin="" type="temporaire"/>
+    <rupture id="5" nom="E10" debut="2026-12-05T17:30:30" fin="" type="temporaire"/>
+  </pdv>
+  <pdv id="34150003" latitude="4365100" longitude="354700" cp="34150" pop="R">
+    <adresse>Route de Pézenas</adresse>
+    <ville>GIGNAC</ville>
+    <horaires automate-24-24="1">
+      <jour id="1" nom="Lundi" ferme="1">
+        <horaire ouverture="01.00" fermeture="01.00"/>
+      </jour>
+      <jour id="2" nom="Mardi" ferme=""/>
+      <jour id="3" nom="Mercredi" ferme=""/>
+      <jour id="4" nom="Jeudi" ferme=""/>
+      <jour id="5" nom="Vendredi" ferme=""/>
+      <jour id="6" nom="Samedi" ferme=""/>
+      <jour id="7" nom="Dimanche" ferme=""/>
+    </horaires>
+    <services>
+      <service>Bar</service>
+      <service>Boutique alimentaire</service>
+      <service>Lavage automatique</service>
+      <service>Location de véhicule</service>
+      <service>Piste poids lourds</service>
+      <service>Station de gonflage</service>
+      <service>Automate CB 24/24</service>
+      <service>DAB (Distributeur automatique de billets)</service>
+      <service>Vente de gaz domestique (Butane, Propane)</service>
+      <service>Lavage manuel</service>
+    </services>
+    <prix nom="Gazole" id="1" maj="2026-12-05T08:30:00" valeur="1.975"/>
+    <prix nom="E85" id="3" maj="2026-11-13T08:30:00" valeur="0.858"/>
+    <prix nom="E10" id="5" maj="2026-12-05T08:30:00" valeur="1.857"/>
+    <prix nom="SP98" id="6" maj="2026-12-04T08:30:00" valeur="1.957"/>
+    <rupture id="4" nom="GPLc" debut="2017-09-01T05:18:24" fin="" type="definitive"/>
+    <rupture id="2" nom="SP95" debut="2018-06-08T11:20:23" fin="" type="definitive"/>
+  </pdv>
+  <pdv id="20000002" latitude="4193336" longitude="874403" cp="20090" pop="R">
+    <adresse>Route du Bord de Mer</adresse>
+    <ville>Ajaccio</ville>
+    <services>
+      <service>Toilettes publiques</service>
+      <service>Boutique alimentaire</service>
+      <service>Boutique non alimentaire</service>
+      <service>Lavage automatique</service>
+      <service>Lavage manuel</service>
+      <service>Restauration à emporter</service>
+      <service>Vente de gaz domestique (Butane, Propane)</service>
+      <service>Vente de pétrole lampant</service>
+      <service>Carburant additivé</service>
+      <service>Station de gonflage</service>
+    </services>
+    <prix nom="Gazole" id="1" maj="2026-12-03T11:39:01" valeur="2.125"/>
+    <prix nom="SP95" id="2" maj="2026-12-01T09:04:28" valeur="1.988"/>
+    <prix nom="GPLc" id="4" maj="2026-09-01T14:22:40" valeur="1.409"/>
+  </pdv>
+  <pdv id="20200006" latitude="4272858.526" longitude="945947.796" cp="20200" pop="R">
+    <adresse>37 ROUTE DU CAP</adresse>
+    <ville>SAN-MARTINO-DI-LOTA</ville>
+    <services>
+      <service>Toilettes publiques</service>
+      <service>Relais colis</service>
+      <service>Boutique alimentaire</service>
+      <service>Boutique non alimentaire</service>
+      <service>Vente de gaz domestique (Butane, Propane)</service>
+      <service>Vente de fioul domestique</service>
+      <service>Vente de pétrole lampant</service>
+      <service>Station de gonflage</service>
+    </services>
+    <prix nom="Gazole" id="1" maj="2026-11-30T17:14:43" valeur="2.17"/>
+    <prix nom="SP95" id="2" maj="2026-11-14T11:17:19" valeur="1.99"/>
+    <rupture id="3" nom="E85" debut="2017-10-11T07:09:30" fin="" type="definitive"/>
+    <rupture id="4" nom="GPLc" debut="2017-10-11T07:09:31" fin="" type="definitive"/>
+    <rupture id="5" nom="E10" debut="2017-10-11T07:09:31" fin="" type="definitive"/>
+    <rupture id="6" nom="SP98" debut="2017-10-11T07:09:31" fin="" type="definitive"/>
+  </pdv>
+</pdv_liste>

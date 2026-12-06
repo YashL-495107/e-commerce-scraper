@@ -1,27 +1,5 @@
 # PROGRESS
 
-## Final status (2026-12-06): COMPLETE, paused by owner
-
-Phases 1–4 are done and merged to `main` (last merge: PR #7). Running unattended.
-
-| Item | State |
-|---|---|
-| Daily scrape (GitHub Actions, 06:17 UTC) | Live on main. Real runs: 2026-12-04, 12-05, 12-06, all PASS. 300 rows/run, 300 clean, 0 dropped; ~220 s scrape, ~4 min job |
-| Quality gates | row_count + selector_health on every run; a failed run leaves data/ unchanged, commits its report, logs FAIL, red job |
-| Output contract (for sample 3) | `data/latest.csv`, `data/history.parquet`, `data/changes_latest.csv`, `reports/latest.json`, `reports/run_log.csv` (documented in README) |
-| Google Sheets delivery | Live, verified end to end by owner; view-only demo link in README + marketing |
-| Run log | `reports/run_log.csv` created by the bot on main (seeded 12-04, 12-05 + 12-06), append-only |
-| Demo replay | `sample_output/simulated/`, clearly SIMULATED, 1 FAIL day (2026-12-04), regenerated from the 12-06 snapshot |
-| Tests / CI | 99 tests, ruff clean, actionlint clean; CI green on Python 3.11 + 3.13; actions on v7 (Node 24) |
-| Docs / marketing | README complete (all BRIEF §7 sections, real Actions screenshot uploaded by owner); marketing/ has 4 files |
-| Known open items | Upwork/Fiverr links still `<!-- TODO: Upwork/Fiverr link -->` (README, upwork_portfolio.md, fiverr_gig.md); real history only shows 0 changes (static sandbox) |
-
-**Standing rules for any future session:**
-- Only GitHub Actions writes `data/` and `reports/`. Local runs go to `out/`.
-- Merge `origin/main` into the branch before every PR.
-- Keep the output-contract paths and columns stable (sample 3 depends on them).
-- Never commit `.env`, `secrets/` or key files.
-
 ## Done
 - **Step 1 – target site chosen (by the owner):** `books.toscrape.com`, a public sandbox built specifically for scraping practice.
   - Owner checked its robots.txt and purpose before this session.
@@ -39,7 +17,7 @@ Phases 1–4 are done and merged to `main` (last merge: PR #7). Running unattend
 
 - **Owner's Windows test (Python 3.13, PowerShell 5.1):** 40 tests pass, dry run + 2-page run PASS (40/40 clean). Found BOM bug -> fixed (see Decisions). Suite also verified on Python 3.11 here.
 
-- **Phase 2 – running every day: DONE:**
+- **Phase 2 (in progress):**
   - BOM fix (owner's Windows report): CSV + Markdown now `utf-8-sig`; tests check BOM on CSV/MD and none on JSON. README gained "Problems I caught" and an output-contract draft.
   - 2.1 history.parquet + change detection (PRICE_CHANGE, OUT_OF_STOCK, BACK_IN_STOCK, NEW, REMOVED) proven with two hand-made snapshot fixtures.
   - 2.2 Row-count quality gate (first run / short history / trailing 7) + selector health check naming broken selectors; failed runs leave data/ byte-identical.
@@ -50,11 +28,11 @@ Phases 1–4 are done and merged to `main` (last merge: PR #7). Running unattend
 - **Phase 3 – proof and docs: DONE** (71 tests, ruff clean, actionlint clean).
   - 3.1 Demo replay (`python -m scraper demo-replay`): seeded SIMULATED changes on a copy of the real 300-row snapshot; 5 days, 109 events (72 price changes, 20 sell-outs, 15 restocks, 1 removed, 1 relisted, >50% jumps flagged). Labelled on every row, file name and report; refuses data/ and reports/.
   - sample_output/: real 20-row sample + real quality report from the first Actions run; simulated/ with its own README.
-  - 3.2 Full README (all sections from BRIEF §7) + placeholder docs/actions_summary.png (later replaced by the owner's real screenshot).
+  - 3.2 Full README (all sections from BRIEF §7) + placeholder docs/actions_summary.png for the owner's screenshot.
   - 3.3 marketing/: upwork_portfolio.md, fiverr_gig.md, linkedin_post.md, demo_script.md.
-  - README diagram redone as `flowchart TD` with 3 layers (Trigger / Pipeline / Outputs), 2–4 word boxes, details in text below. GitHub render not checkable from the session (sandbox proxy blocks github.githubassets.com and viewscreen.githubusercontent.com); owner confirmed the first (left-to-right) version rendered; the top-down version was not explicitly confirmed in-session.
+  - README diagram redone as `flowchart TD` with 3 layers (Trigger / Pipeline / Outputs), 2–4 word boxes, details in text below. GitHub render NOT verified from the session: sandbox proxy blocks github.githubassets.com and viewscreen.githubusercontent.com (HTTP 403 on CONNECT) — owner to confirm.
 - Phase 3 merged to main by owner. Placeholder links replaced: GitHub https://github.com/YashL-495107 (+ repo URL); Upwork/Fiverr kept as `<!-- TODO: Upwork/Fiverr link -->` (profiles not created yet); LinkedIn link dropped from README (none provided).
-- **Phase 4 – Google Sheets export ONLY: DONE** (later verified live by owner, see below).
+- **Phase 4 – Google Sheets export ONLY: DONE (code + tests; live export awaits owner's service account).**
   - `python -m scraper export-sheets` → tabs latest, changes_latest, run_log. 12 tests with a fake gspread client (83 total).
   - daily.yml: optional export step (only when GOOGLE_SERVICE_ACCOUNT_JSON and GOOGLE_SHEET_ID secrets exist), otherwise skipped with a ::notice. actionlint clean.
   - README: Sheets section with 8-step service-account walkthrough; SQLite/Supabase listed as "available on request".
@@ -63,8 +41,45 @@ Phases 1–4 are done and merged to `main` (last merge: PR #7). Running unattend
 - Review fix (before merge): header-only tabs (changes_latest on a no-change day — the normal case here) now keep one written-blank row, because Sheets rejects freezing a sheet's only row; formatting errors are warnings, not export failures (86 tests).
 - Live demo link (view-only sheet) added to README top + all 4 marketing files.
 - **reports/run_log.csv** (owner request): one row appended at the end of every run (PASS / FAIL / crash, via `finally`), 18-column schema shared with the Sheet run_log tab (15 sheet columns + started_at, finished_at, error_message), UTF-8 BOM, append-only; auto-seeded from the real run_*.json reports when the file is missing. Verified live (1-page local run -> FAIL row, exit 2). 94 tests.
-- Demo replay + run log merged (PR #7). Bot's first run after the run-log merge created reports/run_log.csv (seeded 12-04, 12-05 + 12-06 row) — seeding works on main.
+- Bot's first run after merge created reports/run_log.csv (seeded 12-04, 12-05 + 12-06 row) — seeding works on main.
 - **Demo replay improved:** simulated reports run the real selector_health check (on reconstructed raw text) + row_count; one simulated FAIL day (default day 3, `--fail-day`) where 80% of prices are missing -> real selector_health message; it follows the real rules (not appended to simulated history/latest/changes, FAIL in report + run_log_SIMULATED.csv, next day compares with last good day). sample_output/simulated/ regenerated from the 2026-12-06 real snapshot (FAIL on 2026-12-04). 99 tests.
+
+- **v2 (BRIEF_V2.md) – Step A0 research: BLOCKED on network (2026-12-06, no code written).**
+  - `data.gov.in` and `api.data.gov.in`: the session proxy allows the host, but the server end resets the connection during the TLS handshake (`ws_closed_mid_exchange`), every time (4 tries over ~10 min, robots.txt, home page and the mandi resource URL).
+  - `agmarknet.gov.in`: reachable, but the site itself answers HTTP 403 to every path, robots.txt included (served via Google's front end).
+  - Denied by this session's network policy: `www.data.gov.in`, `www.agmarknet.gov.in`, `api.agmarknet.gov.in`.
+  - So robots.txt, terms, rate limits and freshness were NOT verified; nothing guessed.
+  - **Retried 2026-12-06 08:31 UTC (new session), still BLOCKED, no code written:**
+    - `data.gov.in`, `api.data.gov.in`: connection reset during TLS (curl error 35), same as before.
+    - `www.data.gov.in`: the session proxy now lets it through, but the site's CDN (Akamai, `errors.edgesuite.net`) answers HTTP 503 on `/`, `/robots.txt` and `/terms-use`.
+    - `agmarknet.gov.in`, `www.agmarknet.gov.in`, `api.agmarknet.gov.in`: HTTP 403 from the site (Google front end) on every path, robots.txt included.
+    - `enam.gov.in` (possible alternative source): denied by this session's network policy (CONNECT 403).
+    - Pattern (all three government hosts refuse a non-Indian cloud IP in different ways) points to geo/IP blocking at the sites, not the sandbox; unconfirmed.
+
+- **v2 Source A switched to French fuel prices (owner decision, 2026-12-06).** Mandi dropped; BRIEF_V2.md Source A rewritten.
+- **v2 Step A0 (fuel) – research DONE, awaiting owner OK (no pipeline code written).** Checked 2026-12-06 ~08:35 UTC from this session:
+  - `donnees.roulez-eco.fr` (official ZIP/XML feeds): reachable. robots.txt = 404 (no rules). `jour` = PrixCarburants_quotidien_20261205.xml, Last-Modified 05 Dec 23:26 UTC, 1.14 MB zip / 14.4 MB XML; `jour/20261204` works (30-day back-fill is documented); `instantane_ruptures` Last-Modified 06:50 UTC; `instantane` 08:20 UTC. Cache-Control max-age=300; no rate limit published.
+  - Official page https://www.prix-carburants.gouv.fr/rubrique/opendata/ (allowed by its robots.txt): data "libre et gratuite (Open data)" under the "Licence ouverte / Open licence"; lists the feed URLs; daily file available "chaque jour à partir de 5h"; FAQ Q5: station names and brands are NOT published.
+  - `www.prix-carburants.gouv.fr/robots.txt`: `User-agent: * / Disallow: /opendata/`. That applies to that host's /opendata/ path, not to donnees.roulez-eco.fr. We never fetch that path.
+  - `data.economie.gouv.fr` (Opendatasoft): dataset metadata = "Licence Ouverte v2.0 (Etalab)", publisher DGCCRF, accrualperiodicity "continuous", 9,835 records (one per station, wide format), includes departement/region. Headers X-RateLimit-Limit 50000/day. robots.txt has `User-agent: * / Disallow: /api/` (and /explore/dataset/*/download). Connection resets on about half of its /api/ requests from this session.
+  - Real numbers (daily files): 2026-12-05 = 9,953 stations, 33,279 prices; 2026-12-04 = 9,955 / 33,439. Between them: 6,193 PRICE_CHANGE (median 0.51%, 13 above 10%), 326 went OUT_OF_STOCK, 123 BACK_IN_STOCK, 164 NEW, 324 REMOVED. Prices 0.60–2.999 EUR/L, none <= 0. A fuel in temporary shortage has NO price row (2,995 such pairs). 6,640 prices (20%) not updated for >7 days. 54 stations temporarily closed.
+  - Size test: full-France latest.csv ~6.8 MB/day (~0.7 MB gzipped, too big for daily commits); 5 departments (13, 31, 33, 59, 69) = ~4,000 rows ~0.8 MB csv; slim daily parquet ~35 KB (5 depts) vs ~211 KB (all France).
+  - **Blocked by this session's network policy:** `www.etalab.gouv.fr` (the licence PDF), so the licence text itself isn't quoted, only the publishers' statements naming it.
+  - Added `.github/workflows/reachability.yml` (workflow_dispatch + push of that file only; read-only, commits nothing) to prove GitHub Actions can reach the feeds.
+  - **Reachability from GitHub Actions: PASS** (run 47628956718, 2026-12-06): roulez-eco `jour` HTTP 200, 1,139,044 bytes (quotidien_20261205.xml); `instantane_ruptures` HTTP 200, 1,226,642 bytes; ODS API HTTP 200. (The first run failed on a bug in my script, not the network: grep with no Last-Modified header under `set -e`. Fixed.)
+
+- **v2 A0 approved by owner** (route = roulez-eco daily ZIP; mapping + derived label; departments 13/31/33/59/69; one Parquet per day) with additions: 30-day back-fill, Licence Ouverte attribution, fuel as its own job.
+- **v2 Source A (fuel) – BUILT on branch, awaiting merge + first green run on main** (129 tests, ruff clean):
+  - scraper/fuel/: fetch (ZIP validation), parser, cleaning (Paris->UTC, postcode->department incl. 2A/2B/97x, derived label), checks, storage (latest/changes/summary CSV + daily compact Parquet), report (attribution), pipeline (run + daily back-fill/catch-up), cli, sheets (fuel_latest, fuel_changes, fuel_source).
+  - daily.yml: independent `fuel` job (no needs:), commits data/fuel + reports/fuel only.
+  - README: "Source A: real daily fuel prices" section (attribution, PowerShell, checks, contract); legal note + project structure updated.
+  - **Local rehearsal of the first Actions run** (`fuel daily` into out/, real network): 30/30 days PASS (2026-11-06..12-05), ~3.5 min; ~36k rows validated/day, ~4,300–4,400 committed/day; PRICE_CHANGE per day 46–1,526 (Sundays low); history 1.9 MB + summary 0.6 MB for 30 days. It found a CLI crash after the loop (iterating DailyResult) -> fixed + CLI test.
+  - Edge case found: an unpublished date returns HTTP 200 + HTML (not 404) -> ZIP/filename validation, test.
+  - origin/main merged into the branch before PR.
+
+- **Pre-merge fixes (owner request):**
+  - Push race: both commit steps now `git pull --rebase origin main` + `git push origin HEAD:main`, 3 tries (5/10/15 s), `rebase --abort` between tries; data is committed only on runs from main; concurrency group kept, comment clarified. Proven with a local bare-repo race (plain push rejected "fetch first"; loop rebased and pushed, both commits on main).
+  - Unpublished/stale day = SKIPPED (warning annotation, job green, SKIPPED row in run_log); red (exit 5) only if newest data > max_data_age_days (2). robots block = real FAIL (`robots_txt` check). 134 tests.
 
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
@@ -133,11 +148,42 @@ Phases 1–4 are done and merged to `main` (last merge: PR #7). Running unattend
 - **Replay regenerates its folder from scratch (deletes old *_SIMULATED.* files first)** — dates move with today's date; append-only applies to the real run log only.
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
-## Next (only if work resumes)
-- Owner: add the Upwork/Fiverr links once the profiles exist (search `TODO: Upwork/Fiverr link`).
-- Suggested improvements (not started):
-  - point the pipeline at one real, scraping-permitted catalogue (its own selectors.yaml) so real price changes appear without simulation;
-  - a "summary" tab in the Sheet (counts per day, last 7 days);
-  - optional `is_simulated` column in both run logs (one-time header change to reports/run_log.csv) if the dashboard needs a per-row flag;
-  - SQLite / Supabase export (listed as "available on request").
-- Before any new work: read this file, merge origin/main, run `pytest -q`.
+- **(v2) A0 stopped at the network block instead of using another fetch route** — BRIEF_V2 + CLAUDE.md: name the blocked domain, don't work around it or guess robots/terms.
+- **(Owner, v2) Mandi source dropped** — Indian gov sites (data.gov.in, agmarknet.gov.in) refuse non-Indian cloud IPs, so a daily GitHub Actions run couldn't reach them.
+- **(Owner, v2) New Source A = French fuel prices** (Licence Ouverte/Etalab, official DGCCRF data); official data only, never scrape prix-carburants.gouv.fr pages.
+- **(Proposed, v2) Route = roulez-eco daily ZIP `jour/<yesterday>`** — no robots.txt rules on that host, no key, 1 request/day, stable "yesterday" file, 30-day back-fill for real history on day one; the ODS API's robots.txt disallows /api/ for generic bots and was flaky here.
+- **(Proposed, v2) Reachability workflow also triggers on a push of its own file** — so it runs once on the feature branch now; workflow_dispatch alone only appears once the file is on main.
+- **(Owner) Fuel route = roulez-eco daily ZIP `jour/<YYYYMMDD>`** — official, no key, no robots rules, stable full-day file, 30-day back-fill.
+- **(Owner) Derived display label `<fuel> · <postcode> <city> · #<station_id>`** — open data has no station names; documented as derived; brand always None.
+- **(Owner) OUT_OF_STOCK rows (temporary shortage) have price None and are exempt from missing-price flag/check** — the feed drops the price during a shortage.
+- **(Owner) stale_price_share** (prices not updated >7 days) in every report — informational, never fails (~20% normal).
+- **(Owner) Commit departments 13, 31, 33, 59, 69 (configurable); validate all of France** — repo stays small, scale still proven.
+- **(Owner) One immutable Parquet per day for fuel history** — git keeps every version of a rewritten file; daily files grow the repo linearly.
+- **Fuel history files are compact (12 columns, zstd 19): ~62 KB/day vs ~194 KB with all columns** — station details live in latest.csv; title is rebuilt from postcode/city/station_id.
+- **Fuel run_date = the day the official file covers** (yesterday for a morning run), unlike books (UTC run date) — makes back-fill and reruns unambiguous.
+- **Timestamps converted from Paris time to UTC; `tzdata` dependency on Windows only** — zoneinfo has no built-in time-zone database on Windows.
+- **Department from postcode (2A if <20200, 2B otherwise; 97x overseas) + committed INSEE name table** — the XML only has postcodes; small border errors accepted and documented.
+- **Permanent and untyped shortages are not rows** — the fuel is no longer sold; untyped ones all date from before 2018.
+- **price_validity check (>1% outside 0.30–5.00 €/L = FAIL)** — the fuel equivalent of selector health (catches a format change like thousandths).
+- **Fuel price_jump threshold 20%** (config) — fuel moves less than books; observed max ~32%.
+- **compute_changes gained price_decimals (fuel 3, books 2)** — 1.995 -> 1.999 is a real fuel change; books behaviour unchanged.
+- **`fuel daily`: first run back-fills 30 days, later runs retry missing days among the last 3** — a file published late heals itself the next morning.
+- **latest.* files/reports only refreshed when run_date >= newest** — re-running an old day never replaces newer data.
+- **Fuel exit codes: 0/1/2/4 as books, 5 = source not published/stale** — newest day's code wins, else any older failure.
+- **Change counts in the report are for committed departments only** — only they have history; all-France counts are rows/summary.
+- **Sheets: separate fuel_source tab for attribution** — keeps row 1 = header on data tabs (filters/freeze keep working).
+- **Report example lists capped at 200 (counts complete)** — keeps run JSON small with 36k rows.
+- **actionlint not run this time** — installing the binary was refused by the session's safety check; YAML validated with Python, structure copied from the books job.
+- **(Owner) Push = rebase on origin/main then push HEAD:main, 3 tries** — parallel books/fuel jobs; disjoint paths so rebases can't conflict.
+- **Data commits only from runs on main** — pushing to main from a branch run would put untested branch code's output on main.
+- **(Owner) Unpublished day = SKIPPED, warning only; red when newest data > 2 days old** — the 3-day retry covers late files; two missing days in a row is a real problem.
+- **source_fresh failures are SKIPPED too** — a stale republication is "not really published", same as a late file.
+- **robots.txt block = FAIL, not SKIPPED** — it's a rule change, retrying won't fix it.
+- **Annotations written to stdout only in GitHub Actions (GITHUB_ACTIONS=true)** — workflow commands must be on stdout; logging stays the normal channel.
+
+## Next
+- **Owner: merge `claude/bold-mccarthy-lbr2sa` into main**, then run "Daily scrape" by hand (Actions -> Run workflow) or wait for 06:17 UTC. The fuel job back-fills 30 days on its first run (~4 min).
+- Claude: confirm the run is green on main and report the real PRICE_CHANGE count (stop point 2 in BRIEF_V2).
+- Then: Source B plan (web-scraping.dev), stop for OK.
+- Dashboard request for fuel data to be written later (don't touch the dashboard repo).
+- Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.

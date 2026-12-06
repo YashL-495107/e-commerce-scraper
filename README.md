@@ -14,6 +14,114 @@
 
 ---
 
+## Source A: real daily fuel prices in France (v2)
+
+The second source tracks **real prices that really change every day**: about 36,000 station + fuel prices across France, from the French government's official open data. Every run checks all of France. It commits detailed rows for 5 departments (13 Bouches-du-Rhône, 31 Haute-Garonne, 33 Gironde, 59 Nord, 69 Rhône; configurable) and a summary of every department.
+
+> **Source and licence (attribution):** *Prix des carburants en France – flux quotidien*, Ministère de l'Économie (DGCCRF), published at [prix-carburants.gouv.fr/rubrique/opendata](https://www.prix-carburants.gouv.fr/rubrique/opendata/) under the [Licence Ouverte / Open Licence v2.0 (Etalab)](https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf). The date the publisher last updated each file (its HTTP `Last-Modified`) is recorded in every report (`reports/fuel/latest.md`, `source.last_modified` in `latest.json`) and in the Google Sheet `fuel_source` tab. Data processed by this project: cleaned, validated, filtered to the departments above and aggregated.
+
+**How it's fetched.**
+- **Download:** one request a day for the official daily ZIP file, `https://donnees.roulez-eco.fr/opendata/jour/<YYYYMMDD>`.
+- **Not scraped:** no web pages, and no API key.
+- **robots.txt:** that host publishes none (HTTP 404). The pipeline still checks it on every run.
+- **Station names and brands** are not in the open data (the publisher excludes them on purpose). So `brand` is empty, and `title` is a **label we derive** from published fields, for example `Gazole · 13001 Marseille · #13001004`. It is not a real station name.
+
+### Run it (Windows PowerShell)
+
+```powershell
+python -m scraper fuel run --dry-run                 # yesterday's file: download + all checks, writes nothing
+python -m scraper fuel run --date 2026-12-05         # one day, into out\data\fuel and out\reports\fuel
+python -m scraper fuel daily                         # every missing recent day (first time: the last 30 days)
+python -m scraper fuel export-sheets                 # optional: fuel_latest, fuel_changes, fuel_source tabs
+```
+
+In GitHub Actions, the `fuel` job in `daily.yml` runs `python -m scraper fuel daily --out data/fuel --reports reports/fuel`.
+- It runs **independently of the books job**: either one can fail without blocking the other.
+- **First run:** it back-fills the last 30 daily files as normal runs (same checks, same rules), so there's a month of real history and real price changes from day one.
+- **Later runs:** each one processes yesterday's file and retries any missing day among the last 3. That covers a file published late.
+
+**A late file is not a failure.** If the source hasn't published a day's file yet, or republished a stale one:
+- the run is **`SKIPPED`**, recorded with that status in `reports/fuel/run_log.csv` and its report;
+- the job shows a **yellow warning** and stays green, because the next morning's run retries that day automatically;
+- the job only goes **red** when the newest day we hold is more than 2 days old (`max_data_age_days` in `config.yaml`), i.e. two days in a row are missing.
+
+A robots.txt block is never just skipped: it's a real failure.
+
+Exit codes for the fuel commands:
+- `0`: OK, including a skipped day;
+- `1`: crash;
+- `2`: quality check failed;
+- `4`: Sheets export failed;
+- `5`: data too old (or, for `--dry-run`, that day's file isn't published).
+
+### Checks on every run
+
+| Check | Fails when | Why |
+|---|---|---|
+| `robots_txt` | the host's robots.txt disallows the file | we only fetch what the publisher allows |
+| `source_published` → **SKIPPED** | the file for that date isn't a ZIP holding `PrixCarburants_quotidien_<date>.xml` | the server answers **HTTP 200 with an HTML page** for unpublished days, so a status check alone would miss it |
+| `source_fresh` → **SKIPPED** | fewer than 5% of prices were updated on that date | catches a stale re-publication of an old file |
+| `price_validity` | more than 1% of prices are outside 0.30–5.00 €/L | many outliers at once mean the format changed (e.g. thousandths instead of euros) |
+| `required_fields` | more than 5% of rows miss postcode, city, or a price on an in-stock row | out-of-stock rows legitimately have no price, so they don't count |
+| `row_count` | all-France rows fall more than 30% below the trailing 7-run average (first run: minimum 20,000) | same gate as the books source |
+| `stale_price_share` | never (information only) | share of prices not updated for more than 7 days, about 20% on a normal day |
+
+Per-row `anomaly_flags`:
+- `price_non_positive`;
+- `price_out_of_range`;
+- `missing_required:<field>`;
+- `price_jump`: a move of more than 20% since the previous run. Only the committed departments have history, so only they can get this flag.
+
+A failed or skipped day writes its report and its `run_log.csv` row, but **never touches `data/fuel/`**.
+
+**Two jobs, one branch.** The books and fuel jobs run in parallel, and both push to `main`, so the second push would be rejected. Each job therefore rebases its commit onto the newest `main` before pushing, up to 3 tries. The two jobs never write the same files, so the rebase can't conflict. Two whole "Daily scrape" runs never overlap: a `concurrency` group queues the second one. Only runs on `main` commit data; a manual run on another branch is a test run.
+
+### Fuel output contract (`data/fuel/`, `reports/fuel/`)
+
+| File | What it holds |
+|---|---|
+| `data/fuel/latest.csv` | newest clean snapshot, committed departments, one row per station + fuel |
+| `data/fuel/changes_latest.csv` | events between the newest run and the one before: `PRICE_CHANGE`, `OUT_OF_STOCK`, `BACK_IN_STOCK`, `NEW`, `REMOVED` |
+| `data/fuel/history/<YYYY-MM-DD>.parquet` | one immutable compact file per run date (read all with `pd.read_parquet("data/fuel/history/")`) |
+| `data/fuel/summary_latest.csv` + `summary/<YYYY-MM-DD>.parquet` | **all of France**: one row per department + fuel |
+| `reports/fuel/latest.json` / `.md`, `run_<date>.*`, `run_log.csv` | quality report per run, with source attribution; one run-log row per run |
+
+`latest.csv` columns:
+- **Identity and label:**
+  - `product_id` (`<station_id>-<fuel>`), `station_id`;
+  - `title` (derived label);
+  - `brand` (always empty);
+  - `category` (fuel as published: Gazole, SP95, SP98, E10, E85, GPLc).
+- **Price and stock:**
+  - `price` (€ per litre, 3 decimals), `currency` (`EUR`), `unit` (`litre`);
+  - `stock_status`: `IN_STOCK`, or `OUT_OF_STOCK` during a temporary shortage (`price` is then empty);
+  - `shortage_since`;
+  - `price_updated_at` (when the station last changed the price; UTC, converted from Paris time).
+- **Location:**
+  - `address`, `postcode`, `city`;
+  - `department_code`, `department`, `region_code`, `region`: derived from the postcode, with Corsica as 2A/2B and overseas as 97x; names from INSEE in `scraper/fuel/departments.csv`;
+  - `latitude`, `longitude`;
+  - `road_type` (`motorway` / `road`), `station_closed`.
+- **Run:**
+  - `scraped_at` (UTC download time);
+  - `run_date`: **the day the official file covers**, i.e. yesterday for a morning run. This differs from books, where `run_date` is the UTC run date.
+  - `anomaly_flags`.
+
+`changes_latest.csv`:
+- the same columns as the books changes file;
+- plus `category`, `department_code`, `department`;
+- `pct_change` in %;
+- `is_simulated` is always false here: this is real data.
+
+History files keep only `run_date, product_id, station_id, category, department_code, postcode, city, price, stock_status, shortage_since, price_updated_at, anomaly_flags`. Join on `station_id` with `latest.csv` for address and coordinates.
+
+**Why one small file per day:**
+- git stores every version of a file in full. Rewriting one growing `history.parquet` daily would grow the repo quadratically; a new ~62 KB file a day grows it by about 23 MB a year.
+- `latest.csv` (~1.1 MB, ~4,400 rows) is rewritten daily. That adds roughly 150 KB a day of compressed git history.
+- To store all of France instead, add departments in `config.yaml`. Each one adds a few hundred rows a day.
+
+---
+
 ## Problem → solution
 
 **Problem.** You want to know every day what competitors charge and what is in stock. A quick scraper works once, then quietly breaks: the site changes its layout, half the rows come back empty, a price parses as `0`, and nobody notices until a wrong decision has been made.
@@ -391,6 +499,7 @@ A static site like this one takes 1–3 days, including tests and docs. JavaScri
   - at most 2 requests at a time, with a 1–1.5 s pause after each;
   - retries with exponential backoff, which also respect `Retry-After`;
   - about 300 products a day.
+- **Fuel prices (Source A):** official open data under the Licence Ouverte / Open Licence v2.0 (Etalab), which allows reuse, including commercial reuse, with attribution. The source and the file's last-update date are credited in this README, in every fuel report and in the Sheet's `fuel_source` tab. The project downloads one official file a day and never scrapes the government website. Station addresses are business locations, not personal data, and the open data contains no names or brands.
 - **Simulated data:** the demo-replay output is fake by design. It is labelled `SIMULATED` / `is_simulated = true` wherever it appears and is never mixed into the real `data/` folder.
 - **For client work:** I only scrape public pages, I respect robots.txt and rate limits, and I don't collect personal data. Whether a site's terms allow scraping is checked before any work starts.
 
@@ -400,11 +509,15 @@ A static site like this one takes 1–3 days, including tests and docs. JavaScri
 scraper/            pipeline code (config, http, robots, crawler, parsers, cleaning,
                     validation, quality_gate, selector_health, history, report, storage,
                     pipeline, demo_replay, sheets, __main__ = CLI)
-tests/              99 pytest tests + fixtures/ (saved HTML, hand-made snapshots)
-data/  reports/     real output, written only by GitHub Actions
+scraper/fuel/       Source A: fetch, parser, cleaning, checks, storage, report, pipeline,
+                    sheets, cli + departments.csv (INSEE department/region names)
+tests/              128 pytest tests + fixtures/ (saved HTML, hand-made snapshots,
+                    fuel/ = excerpts of the real official daily files)
+data/  reports/     real output, written only by GitHub Actions (fuel: data/fuel, reports/fuel)
 sample_output/      real sample + simulated/ demo replay
 marketing/          portfolio and gig copy
-.github/workflows/  ci.yml (tests) and daily.yml (scheduled scrape)
+.github/workflows/  ci.yml (tests), daily.yml (scheduled books + fuel jobs),
+                    reachability.yml (manual check that Actions can reach the fuel source)
 config.yaml  selectors.yaml  .env.example  pyproject.toml
 ```
 

@@ -37,3 +37,25 @@ output:
   # Local/dev default. GitHub Actions overrides these with data/ and reports/.
   data_dir: "out/data"
   reports_dir: "out/reports"
+
+# v2 Source A: French fuel prices, official open data (Licence Ouverte / Etalab 2.0).
+# Run with: python -m scraper fuel daily   (see README "Source A")
+fuel:
+  daily_url: "https://donnees.roulez-eco.fr/opendata/jour/{date}"   # {date} = YYYYMMDD
+  # Detailed rows committed for these departments only; all of France is validated.
+  departments: ["13", "31", "33", "59", "69"]
+  price_min_eur: 0.3            # plausible price per litre
+  price_max_eur: 5.0
+  max_invalid_price_share: 0.01 # >1% of prices out of range = feed format changed -> FAIL
+  max_missing_required_share: 0.05
+  price_change_anomaly_pct: 20  # flag day-over-day moves above this %
+  stale_price_days: 7           # stale_price_share metric (informational, never fails)
+  min_updated_share: 0.05       # <5% of prices updated on the day = stale feed -> FAIL
+  min_rows_first_run: 20000
+  max_drop_pct: 30
+  trailing_runs: 7
+  initial_backfill_days: 30     # the first daily run fills the last 30 days
+  catch_up_days: 3              # later runs retry any missing day among the last 3
+  max_data_age_days: 2          # unpublished day = SKIPPED (warning); red only if newest data is older
+  data_dir: "out/data/fuel"     # local default; GitHub Actions uses data/fuel
+  reports_dir: "out/reports/fuel"
