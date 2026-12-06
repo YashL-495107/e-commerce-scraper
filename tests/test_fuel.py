@@ -391,3 +391,61 @@ def test_daily_backfills_then_catches_up(tmp_path):
     assert [r.report.status for r in res.runs] == ["PASS", "PASS", "FAIL"]
     todo, skipped = dates_to_run(s, data, today)
     assert todo == [date(2026, 12, 6)] and skipped == [DAY2]
+
+
+# ---------- Google Sheets (fake client, no network) ----------
+
+
+def test_sheets_fuel_tabs_with_attribution(tmp_path):
+    from test_sheets import FakeClient
+
+    from scraper.fuel.sheets import export_fuel_to_sheets
+
+    s = settings(tmp_path)
+    transport, _ = fake_feed({DAY1: xml(DAY1), DAY2: xml(DAY2)})
+    for day in (DAY1, DAY2):
+        run(s, day, tmp_path, transport)
+    client = FakeClient()
+    client.sheet.add_worksheet("latest", 1, 1)  # a books tab: must be left alone
+    export_fuel_to_sheets(
+        tmp_path / "data",
+        tmp_path / "reports",
+        s,
+        client=client,
+        env={"GOOGLE_SHEET_ID": "abc"},
+        now=SCRAPED,
+    )
+    tabs = client.sheet.tabs
+    assert set(tabs) == {"latest", "fuel_latest", "fuel_changes", "fuel_source"}
+    assert tabs["latest"].values == []
+    assert tabs["fuel_latest"].values[0] == FUEL_COLUMNS and len(tabs["fuel_latest"].values) == 11
+    assert len(tabs["fuel_changes"].values) == 1 + 8
+    source = dict(tabs["fuel_source"].values[1:])
+    assert source["licence"].startswith("Licence Ouverte")
+    assert source["file_last_updated_by_publisher"] == "x"  # the HTTP Last-Modified header
+    assert "last updated by the publisher" in source["attribution"]
+
+
+def test_cli_dry_run_and_exit_code(tmp_path, monkeypatch):
+    import scraper.fuel.fetch as fetch
+    from scraper.__main__ import main
+
+    transport, _ = fake_feed({})  # nothing published
+    real = fetch.fetch_daily
+    monkeypatch.setattr(
+        "scraper.fuel.pipeline.fetch_daily", lambda st, day, _t=None: real(st, day, transport)
+    )
+    code = main(
+        [
+            "fuel",
+            "run",
+            "--date",
+            "2026-12-05",
+            "--dry-run",
+            "--out",
+            str(tmp_path / "d"),
+            "--reports",
+            str(tmp_path / "r"),
+        ]
+    )
+    assert code == EXIT_SOURCE_UNAVAILABLE and not (tmp_path / "d").exists()

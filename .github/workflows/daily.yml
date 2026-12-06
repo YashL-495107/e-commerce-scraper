@@ -103,3 +103,81 @@ jobs:
             run.log
           if-no-files-found: warn
           retention-days: 30
+
+  # v2 Source A: French fuel prices (official open data). Its own job: it runs, commits and
+  # fails independently of the books job above (no `needs:`), and only touches data/fuel/ and
+  # reports/fuel/. The first run back-fills the last 30 days; later runs fetch yesterday's
+  # file and retry any missing day among the last 3.
+  fuel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SHEETS_CONFIGURED: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON != '' && secrets.GOOGLE_SHEET_ID != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: pip install .
+
+      - name: Run fuel pipeline
+        shell: bash  # pipefail: the pipeline's exit code survives `tee`
+        env:
+          SCRAPER_CONTACT: ${{ vars.SCRAPER_CONTACT || format('{0}/{1}', github.server_url, github.repository) }}
+          LOG_LEVEL: INFO
+        run: python -m scraper fuel daily --out data/fuel --reports reports/fuel 2>&1 | tee fuel.log
+
+      - name: Show report in the job summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f reports/fuel/latest.md ]; then cat reports/fuel/latest.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Commit fuel data and reports
+        if: always()  # a failed day still commits its report + run_log.csv row
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fuel reports/fuel 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          status=$(python -c "import json;r=json.load(open('reports/fuel/latest.json'));print(r['run_date'], r['status'])" 2>/dev/null || echo "? UNKNOWN")
+          git commit -m "data: fuel run ${status% *} [${status#* }]"
+          # Retry the push: the books job may push to main at the same time.
+          for attempt in 1 2 3 4; do
+            git pull --rebase --quiet origin "${GITHUB_REF_NAME}" && git push && exit 0
+            echo "Push failed (attempt ${attempt}); retrying in $((attempt * 10))s"
+            sleep $((attempt * 10))
+          done
+          echo "::error::Could not push fuel data commit after 4 attempts"
+          exit 1
+
+      - name: Export fuel tabs to Google Sheets (optional)
+        if: always() && env.SHEETS_CONFIGURED == 'true' && hashFiles('data/fuel/latest.csv') != ''
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: |
+          pip install ".[sheets]"
+          python -m scraper fuel export-sheets --out data/fuel --reports reports/fuel
+
+      - name: Upload failure report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failed-fuel-report-${{ github.run_id }}
+          path: |
+            reports/fuel/latest.json
+            reports/fuel/latest.md
+            reports/fuel/run_log.csv
+            fuel.log
+          if-no-files-found: warn
+          retention-days: 30
