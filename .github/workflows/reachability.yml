@@ -42,7 +42,7 @@ jobs:
             out=$(curl -sS -m 60 -A "$UA" -o body.bin -D headers.txt \
                   -w "%{http_code} %{size_download} %{time_total}" "$u") || out="000 0 0"
             read -r code bytes secs <<< "$out"
-            lm=$(grep -i '^last-modified:' headers.txt 2>/dev/null | cut -d' ' -f2- | tr -d '\r')
+            lm=$(grep -i '^last-modified:' headers.txt 2>/dev/null | cut -d' ' -f2- | tr -d '\r' || true)  # some servers send none
             echo "$u -> HTTP $code, $bytes bytes, ${secs}s, last-modified: ${lm:-n/a}"
             echo "| $u | $code | $bytes | ${lm:-n/a} | $secs |" >> "$GITHUB_STEP_SUMMARY"
             if [[ "$u" == *roulez-eco* ]]; then
