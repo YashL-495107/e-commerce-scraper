@@ -10,7 +10,7 @@ Public data only. I check robots.txt and the site's terms before starting, and I
 
 Live demo: Google Sheet updated daily → https://docs.google.com/spreadsheets/d/1GIk-iekEgdy5frjOGp4Mttmn1HGuIxXYijGKl3SCqFw/edit?gid=1372341159#gid=1372341159
 
-Example: a daily price and stock tracker with 94 automated tests → https://github.com/YashL-495107/e-commerce-scraper
+Example: a daily price and stock tracker with 99 automated tests → https://github.com/YashL-495107/e-commerce-scraper
 
 ## Packages
 

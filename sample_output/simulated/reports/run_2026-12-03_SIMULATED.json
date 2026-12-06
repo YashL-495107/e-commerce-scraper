@@ -5,12 +5,12 @@
   "duration_seconds": 0.0,
   "simulated": true,
   "status": "PASS",
-  "pages_requested": 0,
-  "urls_found": 0,
+  "pages_requested": 299,
+  "urls_found": 299,
   "urls_skipped_by_robots": [],
   "fetch_errors": [],
-  "rows_scraped": 300,
-  "rows_clean": 300,
+  "rows_scraped": 299,
+  "rows_clean": 299,
   "rows_dropped": 0,
   "dropped_by_reason": {},
   "dropped": [],
@@ -35,22 +35,35 @@
   "anomalies": [],
   "prev_run_date": "2026-12-02",
   "changes_by_type": {
-    "PRICE_CHANGE": 15,
-    "OUT_OF_STOCK": 5,
-    "BACK_IN_STOCK": 5,
-    "NEW": 1
+    "PRICE_CHANGE": 13,
+    "OUT_OF_STOCK": 4,
+    "BACK_IN_STOCK": 2,
+    "REMOVED": 1
   },
   "checks": [
     {
+      "name": "selector_health",
+      "passed": true,
+      "message": "all key fields filled (checked product_id, title, price, stock on 299 rows)",
+      "details": {
+        "empty_ratio": {
+          "product_id": 0.0,
+          "title": 0.0,
+          "price": 0.0,
+          "stock": 0.0
+        }
+      }
+    },
+    {
       "name": "row_count",
       "passed": true,
-      "message": "300 rows vs trailing average 299.5 over 4 run(s) (minimum allowed 209.6, max drop 30%)",
+      "message": "299 rows vs trailing average 300.0 over 2 run(s) (minimum allowed 210.0, max drop 30%)",
       "details": {
         "mode": "short_history",
-        "rows": 300,
-        "runs_compared": 4,
-        "trailing_average": 299.5,
-        "minimum_allowed": 209.65
+        "rows": 299,
+        "runs_compared": 2,
+        "trailing_average": 300.0,
+        "minimum_allowed": 210.0
       }
     }
   ]
