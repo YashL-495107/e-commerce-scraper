@@ -44,6 +44,12 @@
 - Bot's first run after merge created reports/run_log.csv (seeded 12-04, 12-05 + 12-06 row) — seeding works on main.
 - **Demo replay improved:** simulated reports run the real selector_health check (on reconstructed raw text) + row_count; one simulated FAIL day (default day 3, `--fail-day`) where 80% of prices are missing -> real selector_health message; it follows the real rules (not appended to simulated history/latest/changes, FAIL in report + run_log_SIMULATED.csv, next day compares with last good day). sample_output/simulated/ regenerated from the 2026-12-06 real snapshot (FAIL on 2026-12-04). 99 tests.
 
+- **v2 (BRIEF_V2.md) – Step A0 research: BLOCKED on network (2026-12-06, no code written).**
+  - `data.gov.in` and `api.data.gov.in`: the session proxy allows the host, but the server end resets the connection during the TLS handshake (`ws_closed_mid_exchange`), every time (4 tries over ~10 min, robots.txt, home page and the mandi resource URL).
+  - `agmarknet.gov.in`: reachable, but the site itself answers HTTP 403 to every path, robots.txt included (served via Google's front end).
+  - Denied by this session's network policy: `www.data.gov.in`, `www.agmarknet.gov.in`, `api.agmarknet.gov.in`.
+  - So robots.txt, terms, rate limits and freshness were NOT verified; nothing guessed.
+
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
 - **Demo replay mode** — the sandbox's prices never change, so a clearly labelled SIMULATED mode applies fake changes to a *copy* of real data; simulated rows are labelled everywhere and never written to `data/`.
@@ -111,6 +117,9 @@
 - **Replay regenerates its folder from scratch (deletes old *_SIMULATED.* files first)** — dates move with today's date; append-only applies to the real run log only.
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
+- **(v2) A0 stopped at the network block instead of using another fetch route** — BRIEF_V2 + CLAUDE.md: name the blocked domain, don't work around it or guess robots/terms.
+
 ## Next
+- **v2 A0:** owner checks from an Indian connection whether data.gov.in / agmarknet.gov.in respond (geo-block test); if they do, GitHub Actions (non-Indian IPs) may still be blocked, so the run location must be decided before Source A is built. Then redo A0.
 - Owner: merge this branch to main (origin/main merged in first). The dashboard (sample 3) can show the red day from sample_output/simulated/reports/run_log_SIMULATED.csv.
 - Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.
