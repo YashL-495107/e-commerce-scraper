@@ -1,5 +1,27 @@
 # PROGRESS
 
+## Final status (2026-12-06): COMPLETE, paused by owner
+
+Phases 1–4 are done and merged to `main` (last merge: PR #7). Running unattended.
+
+| Item | State |
+|---|---|
+| Daily scrape (GitHub Actions, 06:17 UTC) | Live on main. Real runs: 2026-12-04, 12-05, 12-06, all PASS. 300 rows/run, 300 clean, 0 dropped; ~220 s scrape, ~4 min job |
+| Quality gates | row_count + selector_health on every run; a failed run leaves data/ unchanged, commits its report, logs FAIL, red job |
+| Output contract (for sample 3) | `data/latest.csv`, `data/history.parquet`, `data/changes_latest.csv`, `reports/latest.json`, `reports/run_log.csv` (documented in README) |
+| Google Sheets delivery | Live, verified end to end by owner; view-only demo link in README + marketing |
+| Run log | `reports/run_log.csv` created by the bot on main (seeded 12-04, 12-05 + 12-06), append-only |
+| Demo replay | `sample_output/simulated/`, clearly SIMULATED, 1 FAIL day (2026-12-04), regenerated from the 12-06 snapshot |
+| Tests / CI | 99 tests, ruff clean, actionlint clean; CI green on Python 3.11 + 3.13; actions on v7 (Node 24) |
+| Docs / marketing | README complete (all BRIEF §7 sections, real Actions screenshot uploaded by owner); marketing/ has 4 files |
+| Known open items | Upwork/Fiverr links still `<!-- TODO: Upwork/Fiverr link -->` (README, upwork_portfolio.md, fiverr_gig.md); real history only shows 0 changes (static sandbox) |
+
+**Standing rules for any future session:**
+- Only GitHub Actions writes `data/` and `reports/`. Local runs go to `out/`.
+- Merge `origin/main` into the branch before every PR.
+- Keep the output-contract paths and columns stable (sample 3 depends on them).
+- Never commit `.env`, `secrets/` or key files.
+
 ## Done
 - **Step 1 – target site chosen (by the owner):** `books.toscrape.com`, a public sandbox built specifically for scraping practice.
   - Owner checked its robots.txt and purpose before this session.
@@ -17,7 +39,7 @@
 
 - **Owner's Windows test (Python 3.13, PowerShell 5.1):** 40 tests pass, dry run + 2-page run PASS (40/40 clean). Found BOM bug -> fixed (see Decisions). Suite also verified on Python 3.11 here.
 
-- **Phase 2 (in progress):**
+- **Phase 2 – running every day: DONE:**
   - BOM fix (owner's Windows report): CSV + Markdown now `utf-8-sig`; tests check BOM on CSV/MD and none on JSON. README gained "Problems I caught" and an output-contract draft.
   - 2.1 history.parquet + change detection (PRICE_CHANGE, OUT_OF_STOCK, BACK_IN_STOCK, NEW, REMOVED) proven with two hand-made snapshot fixtures.
   - 2.2 Row-count quality gate (first run / short history / trailing 7) + selector health check naming broken selectors; failed runs leave data/ byte-identical.
@@ -28,11 +50,11 @@
 - **Phase 3 – proof and docs: DONE** (71 tests, ruff clean, actionlint clean).
   - 3.1 Demo replay (`python -m scraper demo-replay`): seeded SIMULATED changes on a copy of the real 300-row snapshot; 5 days, 109 events (72 price changes, 20 sell-outs, 15 restocks, 1 removed, 1 relisted, >50% jumps flagged). Labelled on every row, file name and report; refuses data/ and reports/.
   - sample_output/: real 20-row sample + real quality report from the first Actions run; simulated/ with its own README.
-  - 3.2 Full README (all sections from BRIEF §7) + placeholder docs/actions_summary.png for the owner's screenshot.
+  - 3.2 Full README (all sections from BRIEF §7) + placeholder docs/actions_summary.png (later replaced by the owner's real screenshot).
   - 3.3 marketing/: upwork_portfolio.md, fiverr_gig.md, linkedin_post.md, demo_script.md.
-  - README diagram redone as `flowchart TD` with 3 layers (Trigger / Pipeline / Outputs), 2–4 word boxes, details in text below. GitHub render NOT verified from the session: sandbox proxy blocks github.githubassets.com and viewscreen.githubusercontent.com (HTTP 403 on CONNECT) — owner to confirm.
+  - README diagram redone as `flowchart TD` with 3 layers (Trigger / Pipeline / Outputs), 2–4 word boxes, details in text below. GitHub render not checkable from the session (sandbox proxy blocks github.githubassets.com and viewscreen.githubusercontent.com); owner confirmed the first (left-to-right) version rendered; the top-down version was not explicitly confirmed in-session.
 - Phase 3 merged to main by owner. Placeholder links replaced: GitHub https://github.com/YashL-495107 (+ repo URL); Upwork/Fiverr kept as `<!-- TODO: Upwork/Fiverr link -->` (profiles not created yet); LinkedIn link dropped from README (none provided).
-- **Phase 4 – Google Sheets export ONLY: DONE (code + tests; live export awaits owner's service account).**
+- **Phase 4 – Google Sheets export ONLY: DONE** (later verified live by owner, see below).
   - `python -m scraper export-sheets` → tabs latest, changes_latest, run_log. 12 tests with a fake gspread client (83 total).
   - daily.yml: optional export step (only when GOOGLE_SERVICE_ACCOUNT_JSON and GOOGLE_SHEET_ID secrets exist), otherwise skipped with a ::notice. actionlint clean.
   - README: Sheets section with 8-step service-account walkthrough; SQLite/Supabase listed as "available on request".
@@ -41,7 +63,7 @@
 - Review fix (before merge): header-only tabs (changes_latest on a no-change day — the normal case here) now keep one written-blank row, because Sheets rejects freezing a sheet's only row; formatting errors are warnings, not export failures (86 tests).
 - Live demo link (view-only sheet) added to README top + all 4 marketing files.
 - **reports/run_log.csv** (owner request): one row appended at the end of every run (PASS / FAIL / crash, via `finally`), 18-column schema shared with the Sheet run_log tab (15 sheet columns + started_at, finished_at, error_message), UTF-8 BOM, append-only; auto-seeded from the real run_*.json reports when the file is missing. Verified live (1-page local run -> FAIL row, exit 2). 94 tests.
-- Bot's first run after merge created reports/run_log.csv (seeded 12-04, 12-05 + 12-06 row) — seeding works on main.
+- Demo replay + run log merged (PR #7). Bot's first run after the run-log merge created reports/run_log.csv (seeded 12-04, 12-05 + 12-06 row) — seeding works on main.
 - **Demo replay improved:** simulated reports run the real selector_health check (on reconstructed raw text) + row_count; one simulated FAIL day (default day 3, `--fail-day`) where 80% of prices are missing -> real selector_health message; it follows the real rules (not appended to simulated history/latest/changes, FAIL in report + run_log_SIMULATED.csv, next day compares with last good day). sample_output/simulated/ regenerated from the 2026-12-06 real snapshot (FAIL on 2026-12-04). 99 tests.
 
 ## Decisions
@@ -111,6 +133,11 @@
 - **Replay regenerates its folder from scratch (deletes old *_SIMULATED.* files first)** — dates move with today's date; append-only applies to the real run log only.
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
-## Next
-- Owner: merge this branch to main (origin/main merged in first). The dashboard (sample 3) can show the red day from sample_output/simulated/reports/run_log_SIMULATED.csv.
-- Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.
+## Next (only if work resumes)
+- Owner: add the Upwork/Fiverr links once the profiles exist (search `TODO: Upwork/Fiverr link`).
+- Suggested improvements (not started):
+  - point the pipeline at one real, scraping-permitted catalogue (its own selectors.yaml) so real price changes appear without simulation;
+  - a "summary" tab in the Sheet (counts per day, last 7 days);
+  - optional `is_simulated` column in both run logs (one-time header change to reports/run_log.csv) if the dashboard needs a per-row flag;
+  - SQLite / Supabase export (listed as "available on request").
+- Before any new work: read this file, merge origin/main, run `pytest -q`.
