@@ -449,3 +449,22 @@ def test_cli_dry_run_and_exit_code(tmp_path, monkeypatch):
         ]
     )
     assert code == EXIT_SOURCE_UNAVAILABLE and not (tmp_path / "d").exists()
+
+
+def test_cli_daily_up_to_date_and_failing_day(tmp_path, monkeypatch):
+    from scraper.__main__ import main
+
+    transport, _ = fake_feed({DAY1: xml(DAY1)})  # DAY2 not published
+    real_run_daily = __import__("scraper.fuel.pipeline", fromlist=["run_daily"]).run_daily
+
+    def fake_daily(st, **kw):
+        st.fuel = st.fuel.model_copy(
+            update={"departments": ["13"], "min_rows_first_run": 5, "initial_backfill_days": 2}
+        )
+        st.crawl = st.crawl.model_copy(update={"delay_seconds": 0, "jitter_seconds": 0})
+        return real_run_daily(st, today=date(2026, 12, 6), transport=transport, **kw)
+
+    monkeypatch.setattr("scraper.fuel.pipeline.run_daily", fake_daily)
+    args = ["fuel", "daily", "--out", str(tmp_path / "d"), "--reports", str(tmp_path / "r")]
+    assert main(args) == EXIT_SOURCE_UNAVAILABLE  # 12-04 PASS, 12-05 not published
+    assert history_dates(tmp_path / "d") == [DAY1]

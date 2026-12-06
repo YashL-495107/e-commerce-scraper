@@ -94,7 +94,8 @@ def main(args: argparse.Namespace, settings: Settings) -> int:
             ]
         else:
             reports = [
-                r.report for r in run_daily(settings, data_dir=data_dir, reports_dir=reports_dir)
+                r.report
+                for r in run_daily(settings, data_dir=data_dir, reports_dir=reports_dir).runs
             ]
     except Exception:
         log.exception("Fuel run crashed")
