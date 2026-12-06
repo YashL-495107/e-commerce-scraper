@@ -13,7 +13,7 @@ log = logging.getLogger(__name__)
 
 
 def to_markdown(r: QualityReport) -> str:
-    icon = "✅ PASS" if r.passed else "❌ FAIL"
+    icon = {"PASS": "✅ PASS", "SKIPPED": "⚠️ SKIPPED"}.get(r.status, "❌ FAIL")
     lines = []
     if r.simulated:
         lines += ["> **SIMULATED DATA** — demo replay, not real site data.", ""]

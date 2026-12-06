@@ -1,0 +1,54 @@
+# Reachability check for v2 Source A (French fuel prices). Research only: it downloads nothing
+# into the repo, commits nothing and touches no data/ or reports/ files.
+#
+# Purpose: prove that GitHub Actions runners (non-French cloud IPs) can reach the official
+# open-data endpoints BEFORE we build the source. We dropped the Indian mandi source because
+# its sites refused non-Indian cloud IPs, so we check first this time.
+#
+# Runs on: the "Run workflow" button (workflow_dispatch), and on a push that changes this file
+# (so it also runs once on the feature branch without anything being merged).
+name: Reachability check (fuel)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/reachability.yml
+
+permissions:
+  contents: read  # read-only: this job writes nothing back
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      UA: "ecommerce-scraper-portfolio/0.1 (+contact: ${{ github.server_url }}/${{ github.repository }})"
+    steps:
+      - name: Fetch endpoints and print status + byte count
+        shell: bash
+        run: |
+          # Recommended route (official ZIP feeds) first, Opendatasoft API last for comparison.
+          urls=(
+            "https://donnees.roulez-eco.fr/opendata/jour"
+            "https://donnees.roulez-eco.fr/opendata/instantane_ruptures"
+            "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?limit=1"
+          )
+          fail=0
+          echo "| URL | HTTP | bytes | last-modified | seconds |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          for u in "${urls[@]}"; do
+            # -D saves headers so we can print Last-Modified (shows how fresh the file is).
+            out=$(curl -sS -m 60 -A "$UA" -o body.bin -D headers.txt \
+                  -w "%{http_code} %{size_download} %{time_total}" "$u") || out="000 0 0"
+            read -r code bytes secs <<< "$out"
+            lm=$(grep -i '^last-modified:' headers.txt 2>/dev/null | cut -d' ' -f2- | tr -d '\r' || true)  # some servers send none
+            echo "$u -> HTTP $code, $bytes bytes, ${secs}s, last-modified: ${lm:-n/a}"
+            echo "| $u | $code | $bytes | ${lm:-n/a} | $secs |" >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$u" == *roulez-eco* ]]; then
+              unzip -l body.bin || true  # the XML file name inside the ZIP carries the feed date
+              [[ "$code" == 200 && "$bytes" -gt 100000 ]] || fail=1  # the recommended route must work
+            fi
+            rm -f body.bin headers.txt
+          done
+          exit $fail
