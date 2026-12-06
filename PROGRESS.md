@@ -68,6 +68,15 @@
   - Added `.github/workflows/reachability.yml` (workflow_dispatch + push of that file only; read-only, commits nothing) to prove GitHub Actions can reach the feeds.
   - **Reachability from GitHub Actions: PASS** (run 47628956718, 2026-12-06): roulez-eco `jour` HTTP 200, 1,139,044 bytes (quotidien_20261205.xml); `instantane_ruptures` HTTP 200, 1,226,642 bytes; ODS API HTTP 200. (The first run failed on a bug in my script, not the network: grep with no Last-Modified header under `set -e`. Fixed.)
 
+- **v2 A0 approved by owner** (route = roulez-eco daily ZIP; mapping + derived label; departments 13/31/33/59/69; one Parquet per day) with additions: 30-day back-fill, Licence Ouverte attribution, fuel as its own job.
+- **v2 Source A (fuel) – BUILT on branch, awaiting merge + first green run on main** (129 tests, ruff clean):
+  - scraper/fuel/: fetch (ZIP validation), parser, cleaning (Paris->UTC, postcode->department incl. 2A/2B/97x, derived label), checks, storage (latest/changes/summary CSV + daily compact Parquet), report (attribution), pipeline (run + daily back-fill/catch-up), cli, sheets (fuel_latest, fuel_changes, fuel_source).
+  - daily.yml: independent `fuel` job (no needs:), commits data/fuel + reports/fuel only.
+  - README: "Source A: real daily fuel prices" section (attribution, PowerShell, checks, contract); legal note + project structure updated.
+  - **Local rehearsal of the first Actions run** (`fuel daily` into out/, real network): 30/30 days PASS (2026-11-06..12-05), ~3.5 min; ~36k rows validated/day, ~4,300–4,400 committed/day; PRICE_CHANGE per day 46–1,526 (Sundays low); history 1.9 MB + summary 0.6 MB for 30 days. It found a CLI crash after the loop (iterating DailyResult) -> fixed + CLI test.
+  - Edge case found: an unpublished date returns HTTP 200 + HTML (not 404) -> ZIP/filename validation, test.
+  - origin/main merged into the branch before PR.
+
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
 - **Demo replay mode** — the sandbox's prices never change, so a clearly labelled SIMULATED mode applies fake changes to a *copy* of real data; simulated rows are labelled everywhere and never written to `data/`.
@@ -140,8 +149,31 @@
 - **(Owner, v2) New Source A = French fuel prices** (Licence Ouverte/Etalab, official DGCCRF data); official data only, never scrape prix-carburants.gouv.fr pages.
 - **(Proposed, v2) Route = roulez-eco daily ZIP `jour/<yesterday>`** — no robots.txt rules on that host, no key, 1 request/day, stable "yesterday" file, 30-day back-fill for real history on day one; the ODS API's robots.txt disallows /api/ for generic bots and was flaky here.
 - **(Proposed, v2) Reachability workflow also triggers on a push of its own file** — so it runs once on the feature branch now; workflow_dispatch alone only appears once the file is on main.
+- **(Owner) Fuel route = roulez-eco daily ZIP `jour/<YYYYMMDD>`** — official, no key, no robots rules, stable full-day file, 30-day back-fill.
+- **(Owner) Derived display label `<fuel> · <postcode> <city> · #<station_id>`** — open data has no station names; documented as derived; brand always None.
+- **(Owner) OUT_OF_STOCK rows (temporary shortage) have price None and are exempt from missing-price flag/check** — the feed drops the price during a shortage.
+- **(Owner) stale_price_share** (prices not updated >7 days) in every report — informational, never fails (~20% normal).
+- **(Owner) Commit departments 13, 31, 33, 59, 69 (configurable); validate all of France** — repo stays small, scale still proven.
+- **(Owner) One immutable Parquet per day for fuel history** — git keeps every version of a rewritten file; daily files grow the repo linearly.
+- **Fuel history files are compact (12 columns, zstd 19): ~62 KB/day vs ~194 KB with all columns** — station details live in latest.csv; title is rebuilt from postcode/city/station_id.
+- **Fuel run_date = the day the official file covers** (yesterday for a morning run), unlike books (UTC run date) — makes back-fill and reruns unambiguous.
+- **Timestamps converted from Paris time to UTC; `tzdata` dependency on Windows only** — zoneinfo has no built-in time-zone database on Windows.
+- **Department from postcode (2A if <20200, 2B otherwise; 97x overseas) + committed INSEE name table** — the XML only has postcodes; small border errors accepted and documented.
+- **Permanent and untyped shortages are not rows** — the fuel is no longer sold; untyped ones all date from before 2018.
+- **price_validity check (>1% outside 0.30–5.00 €/L = FAIL)** — the fuel equivalent of selector health (catches a format change like thousandths).
+- **Fuel price_jump threshold 20%** (config) — fuel moves less than books; observed max ~32%.
+- **compute_changes gained price_decimals (fuel 3, books 2)** — 1.995 -> 1.999 is a real fuel change; books behaviour unchanged.
+- **`fuel daily`: first run back-fills 30 days, later runs retry missing days among the last 3** — a file published late heals itself the next morning.
+- **latest.* files/reports only refreshed when run_date >= newest** — re-running an old day never replaces newer data.
+- **Fuel exit codes: 0/1/2/4 as books, 5 = source not published/stale** — newest day's code wins, else any older failure.
+- **Change counts in the report are for committed departments only** — only they have history; all-France counts are rows/summary.
+- **Sheets: separate fuel_source tab for attribution** — keeps row 1 = header on data tabs (filters/freeze keep working).
+- **Report example lists capped at 200 (counts complete)** — keeps run JSON small with 36k rows.
+- **actionlint not run this time** — installing the binary was refused by the session's safety check; YAML validated with Python, structure copied from the books job.
 
 ## Next
-- **v2 A0 (fuel): owner OK needed** on route, mapping and scope. Reachability already proven from Actions (green run on this branch); after merge it can be re-run by hand from the Actions tab.
-- Then build Source A phase by phase (data/fuel/, reports/fuel/).
+- **Owner: merge `claude/bold-mccarthy-lbr2sa` into main**, then run "Daily scrape" by hand (Actions -> Run workflow) or wait for 06:17 UTC. The fuel job back-fills 30 days on its first run (~4 min).
+- Claude: confirm the run is green on main and report the real PRICE_CHANGE count (stop point 2 in BRIEF_V2).
+- Then: Source B plan (web-scraping.dev), stop for OK.
+- Dashboard request for fuel data to be written later (don't touch the dashboard repo).
 - Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.
