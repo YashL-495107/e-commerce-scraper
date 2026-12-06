@@ -147,6 +147,7 @@ Reading all history from GitHub (e.g. in the dashboard):
 
 ```python
 import pandas as pd, requests
+
 base = "https://raw.githubusercontent.com/YashL-495107/e-commerce-scraper/main/data/fuel/history/"
 index = requests.get(base + "index.json", timeout=30).json()
 history = pd.concat(pd.read_parquet(base + f["file"]) for f in index["files"])
