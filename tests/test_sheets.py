@@ -241,3 +241,22 @@ def test_formatting_error_does_not_fail_the_export(outputs, caplog):
     assert url.endswith("/abc123")
     assert len(client.sheet.tabs["latest"].values) == 9  # data still delivered
     assert "Sheet formatting skipped" in caplog.text
+
+
+def test_sheet_run_log_uses_last_csv_row_even_after_a_crash(outputs):
+    from scraper.runlog import append_run_log, row_from_report
+
+    data, reports, report = outputs
+    crash = row_from_report(
+        {"run_date": "2026-12-03", "status": "FAIL"}, error_message="crash: OSError: boom"
+    )
+    append_run_log(reports, row_from_report(report))  # 2026-12-02 PASS
+    append_run_log(reports, crash)  # newer than latest.json (a crash writes no report)
+    client = FakeClient()
+    export_to_sheets(data, reports, client=client, env=ENV)
+    log = client.sheet.tabs["run_log"].values
+    assert log[0] == RUN_LOG_COLUMNS  # same schema as reports/run_log.csv
+    last = dict(zip(log[0], log[-1], strict=True))
+    assert last["run_date"] == "2026-12-03" and last["status"] == "FAIL"
+    assert last["error_message"] == "crash: OSError: boom"
+    assert last["exported_at_utc"].endswith("Z")

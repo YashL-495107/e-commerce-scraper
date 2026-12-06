@@ -69,7 +69,7 @@ flowchart TD
 **3 · Outputs:**
 
 - **PASS:** `data/latest.csv`, `data/history.parquet` and `data/changes_latest.csv` are updated and committed, ready for the dashboard (sample 3), Google Sheets or an API.
-- **Always:** `reports/run_<date>.json/.md` and `reports/latest.json` are committed and shown on the Actions job summary page, whether the run passed or failed.
+- **Always:** a row is appended to `reports/run_log.csv` (even on a crash), and `reports/run_<date>.json/.md` and `reports/latest.json` are committed and shown on the Actions job summary page, whether the run passed or failed.
 - **FAIL:** the job goes red, and the report and log are uploaded as an artifact. `data/` is left exactly as it was after the last good run, and the failed run is not added to history.
 
 **Why no Playwright?** The target pages are plain server-rendered HTML; every field is in the first response. A real browser would be ~10× slower and heavier for zero gain. `httpx` + `selectolax` is enough. For a JavaScript-heavy client site, Playwright would replace only the fetch step.
@@ -96,7 +96,7 @@ Install, configure, test, run:
 ```powershell
 pip install -e ".[dev]"
 Copy-Item .env.example .env        # then put your email/website in SCRAPER_CONTACT
-pytest -q                           # 86 tests, no network needed
+pytest -q                           # 94 tests, no network needed
 python -m scraper run --pages 1 --dry-run   # fetch + parse, write nothing, print summary
 python -m scraper run --pages 5             # writes to out\data and out\reports
 python -m scraper demo-replay --source out\data\latest.csv --out out\simulated   # SIMULATED demo
@@ -135,7 +135,7 @@ In GitHub Actions, `SCRAPER_CONTACT` comes from a repository variable (falls bac
 |---|---|
 | `latest` | `data/latest.csv` (same columns) |
 | `changes_latest` | `data/changes_latest.csv` |
-| `run_log` | one row per run, PASS **and** FAIL: rows, drops, anomalies, change counts, failed checks |
+| `run_log` | one row per run date, PASS **and** FAIL, with the same columns as [`reports/run_log.csv`](#reportsrun_logcsv-columns) (a same-day rerun replaces that date's row; the CSV keeps every run) |
 
 On a failed run, `run_log` records the FAIL while `latest` keeps showing the last good data.
 
@@ -229,6 +229,7 @@ A separate dashboard reads these files, so their paths and columns are kept stab
 | `data/history.parquet` | all successful runs appended, with a `run_date` column |
 | `data/changes_latest.csv` | price changes and stock events from the latest run |
 | `reports/latest.json` | the quality report for the latest run (also `latest.md`, and `run_<YYYY-MM-DD>.json/.md` per run) |
+| `reports/run_log.csv` | one row per run (PASS, FAIL **or crash**), append-only |
 
 **`run_date` is the UTC date of the run** (not your local date), and `scraped_at` is a UTC timestamp. A run at 02:00 in India (UTC+5:30) is still dated the previous day. In `history.parquet`, `run_date` is stored as a midnight timestamp so it plots directly; in CSV files it is `YYYY-MM-DD`.
 
@@ -269,6 +270,24 @@ Empty cells mean the site didn't show the value: nothing is guessed.
 
 One row per event: a product that got cheaper *and* came back in stock appears twice. On the first run (nothing to compare with) the file has only the header.
 
+### `reports/run_log.csv` columns
+
+One row is appended at the end of **every** run, including runs that fail a check or crash halfway (the append runs in a `finally` block, and the workflow commits `reports/` with `if: always()`). Past rows are never rewritten. A same-day rerun adds a new row. Dry runs add nothing. The Google Sheet `run_log` tab uses exactly these columns.
+
+| Column | Notes |
+|---|---|
+| `run_date` | UTC date of the run |
+| `status` | `PASS` or `FAIL` (a crash is a `FAIL` whose `error_message` starts with `crash:`) |
+| `rows_scraped`, `rows_clean`, `rows_dropped`, `duplicates_removed`, `anomalies_found` | as in the quality report |
+| `PRICE_CHANGE`, `OUT_OF_STOCK`, `BACK_IN_STOCK`, `NEW`, `REMOVED` | change counts vs the last good run. On a `FAIL` row they describe the **rejected** data (e.g. a 20-row run shows `REMOVED=280`), which helps explain the failure; `data/` was not changed. |
+| `failed_checks` | e.g. `row_count, selector_health`; empty on PASS |
+| `duration_seconds` | |
+| `exported_at_utc` | when the row was pushed to Google Sheets; **always empty in the CSV** (the export runs after the row is written), filled in the Sheet |
+| `started_at`, `finished_at` | UTC ISO timestamps, e.g. `2026-12-05T06:17:00Z` |
+| `error_message` | empty on PASS; the failed checks' messages, or `crash: <Error>: <message>` |
+
+When the file doesn't exist yet, it is first **seeded from the per-run reports already in `reports/`** (`run_<date>.json`, never simulated ones), so it starts with the real past runs (2026-12-04 and 2026-12-05) instead of empty. A run that crashes before the pipeline starts (e.g. an unreadable `config.yaml`) or a hard kill of the runner can't write a row; the red job still shows it.
+
 ### `reports/latest.json` key fields
 
 `run_date`, `status` (`PASS`/`FAIL`), `simulated`, `rows_scraped`, `rows_clean`, `rows_dropped`, `dropped_by_reason`, `duplicates_removed`, `null_rate` (per field, 0–1), `anomalies_found`, `anomalies_by_flag`, `anomalies` (list), `changes_by_type`, `prev_run_date`, `checks` (name / passed / message / details), `fetch_errors`, `urls_skipped_by_robots`, `duration_seconds`.
@@ -308,7 +327,7 @@ Simulated data is labelled everywhere: `is_simulated = True` on every row, `SIMU
 ## Tests
 
 ```powershell
-pytest -q        # 86 tests
+pytest -q        # 94 tests
 ruff check .     # lint
 ```
 
@@ -319,6 +338,7 @@ ruff check .     # lint
 - Selector health: names the broken selectors.
 - Crawler: pagination, retries, no retry on 404, robots.txt skipping and the concurrency limit, all through `httpx.MockTransport`. **No test touches the live site.**
 - Failure path: a failed run leaves `data/` byte-for-byte unchanged and still writes the report.
+- Run log: PASS, gate-FAIL and mid-run crash each append exactly one row; past bytes untouched, BOM written once; seeded from real reports (never simulated); dry runs write nothing.
 - Encoding: a BOM on CSV and Markdown, none on JSON.
 - Demo replay: labelling, dates, determinism and the refusal to write into real folders.
 - Google Sheets export, through a fake client so no network or keys are needed: tabs, number and empty-cell handling, formula-like text kept as text, write-then-shrink, `run_log` upsert, and clear errors for missing or bad credentials.
@@ -367,7 +387,7 @@ A static site like this one takes 1–3 days, including tests and docs. JavaScri
 scraper/            pipeline code (config, http, robots, crawler, parsers, cleaning,
                     validation, quality_gate, selector_health, history, report, storage,
                     pipeline, demo_replay, sheets, __main__ = CLI)
-tests/              86 pytest tests + fixtures/ (saved HTML, hand-made snapshots)
+tests/              94 pytest tests + fixtures/ (saved HTML, hand-made snapshots)
 data/  reports/     real output, written only by GitHub Actions
 sample_output/      real sample + simulated/ demo replay
 marketing/          portfolio and gig copy
