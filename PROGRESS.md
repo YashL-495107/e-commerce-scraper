@@ -66,6 +66,7 @@
   - Size test: full-France latest.csv ~6.8 MB/day (~0.7 MB gzipped, too big for daily commits); 5 departments (13, 31, 33, 59, 69) = ~4,000 rows ~0.8 MB csv; slim daily parquet ~35 KB (5 depts) vs ~211 KB (all France).
   - **Blocked by this session's network policy:** `www.etalab.gouv.fr` (the licence PDF), so the licence text itself isn't quoted, only the publishers' statements naming it.
   - Added `.github/workflows/reachability.yml` (workflow_dispatch + push of that file only; read-only, commits nothing) to prove GitHub Actions can reach the feeds.
+  - **Reachability from GitHub Actions: PASS** (run 47628956718, 2026-12-06): roulez-eco `jour` HTTP 200, 1,139,044 bytes (quotidien_20261205.xml); `instantane_ruptures` HTTP 200, 1,226,642 bytes; ODS API HTTP 200. (The first run failed on a bug in my script, not the network: grep with no Last-Modified header under `set -e`. Fixed.)
 
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
@@ -141,6 +142,6 @@
 - **(Proposed, v2) Reachability workflow also triggers on a push of its own file** — so it runs once on the feature branch now; workflow_dispatch alone only appears once the file is on main.
 
 ## Next
-- **v2 A0 (fuel): owner OK needed** on route, mapping and scope. Check the "Reachability check (fuel)" run on branch claude/bold-mccarthy-lbr2sa; after merge, it can also be run by hand from the Actions tab.
+- **v2 A0 (fuel): owner OK needed** on route, mapping and scope. Reachability already proven from Actions (green run on this branch); after merge it can be re-run by hand from the Actions tab.
 - Then build Source A phase by phase (data/fuel/, reports/fuel/).
 - Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.
