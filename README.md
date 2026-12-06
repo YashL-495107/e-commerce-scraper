@@ -40,14 +40,27 @@ In GitHub Actions, the `fuel` job in `daily.yml` runs `python -m scraper fuel da
 - **First run:** it back-fills the last 30 daily files as normal runs (same checks, same rules), so there's a month of real history and real price changes from day one.
 - **Later runs:** each one processes yesterday's file and retries any missing day among the last 3. That covers a file published late.
 
-Exit codes for the fuel commands: `0` pass · `1` crash · `2` quality check failed · `4` Sheets export failed · `5` the source didn't publish that day's file (or it's stale).
+**A late file is not a failure.** If the source hasn't published a day's file yet, or republished a stale one:
+- the run is **`SKIPPED`**, recorded with that status in `reports/fuel/run_log.csv` and its report;
+- the job shows a **yellow warning** and stays green, because the next morning's run retries that day automatically;
+- the job only goes **red** when the newest day we hold is more than 2 days old (`max_data_age_days` in `config.yaml`), i.e. two days in a row are missing.
+
+A robots.txt block is never just skipped: it's a real failure.
+
+Exit codes for the fuel commands:
+- `0`: OK, including a skipped day;
+- `1`: crash;
+- `2`: quality check failed;
+- `4`: Sheets export failed;
+- `5`: data too old (or, for `--dry-run`, that day's file isn't published).
 
 ### Checks on every run
 
 | Check | Fails when | Why |
 |---|---|---|
-| `source_published` | the file for that date isn't a ZIP holding `PrixCarburants_quotidien_<date>.xml` | the server answers **HTTP 200 with an HTML page** for unpublished days, so a status check alone would miss it |
-| `source_fresh` | fewer than 5% of prices were updated on that date | catches a stale re-publication of an old file |
+| `robots_txt` | the host's robots.txt disallows the file | we only fetch what the publisher allows |
+| `source_published` → **SKIPPED** | the file for that date isn't a ZIP holding `PrixCarburants_quotidien_<date>.xml` | the server answers **HTTP 200 with an HTML page** for unpublished days, so a status check alone would miss it |
+| `source_fresh` → **SKIPPED** | fewer than 5% of prices were updated on that date | catches a stale re-publication of an old file |
 | `price_validity` | more than 1% of prices are outside 0.30–5.00 €/L | many outliers at once mean the format changed (e.g. thousandths instead of euros) |
 | `required_fields` | more than 5% of rows miss postcode, city, or a price on an in-stock row | out-of-stock rows legitimately have no price, so they don't count |
 | `row_count` | all-France rows fall more than 30% below the trailing 7-run average (first run: minimum 20,000) | same gate as the books source |
@@ -59,7 +72,9 @@ Per-row `anomaly_flags`:
 - `missing_required:<field>`;
 - `price_jump`: a move of more than 20% since the previous run. Only the committed departments have history, so only they can get this flag.
 
-A failed day writes its report and its `run_log.csv` row, but **never touches `data/fuel/`**.
+A failed or skipped day writes its report and its `run_log.csv` row, but **never touches `data/fuel/`**.
+
+**Two jobs, one branch.** The books and fuel jobs run in parallel, and both push to `main`, so the second push would be rejected. Each job therefore rebases its commit onto the newest `main` before pushing, up to 3 tries. The two jobs never write the same files, so the rebase can't conflict. Two whole "Daily scrape" runs never overlap: a `concurrency` group queues the second one. Only runs on `main` commit data; a manual run on another branch is a test run.
 
 ### Fuel output contract (`data/fuel/`, `reports/fuel/`)
 

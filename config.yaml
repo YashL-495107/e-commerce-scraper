@@ -56,5 +56,6 @@ fuel:
   trailing_runs: 7
   initial_backfill_days: 30     # the first daily run fills the last 30 days
   catch_up_days: 3              # later runs retry any missing day among the last 3
+  max_data_age_days: 2          # unpublished day = SKIPPED (warning); red only if newest data is older
   data_dir: "out/data/fuel"     # local default; GitHub Actions uses data/fuel
   reports_dir: "out/reports/fuel"

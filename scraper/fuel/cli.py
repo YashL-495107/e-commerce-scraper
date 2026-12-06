@@ -5,14 +5,22 @@
     python -m scraper fuel run --dry-run              # yesterday, fetch + check, write nothing
     python -m scraper fuel export-sheets              # optional Google Sheets tabs
 
-Exit codes (fuel's own): 0 = PASS, 1 = crash, 2 = quality check failed,
-4 = Google Sheets export failed, 5 = source not published / stale for that date.
+Exit codes (fuel's own): 0 = OK, 1 = crash, 2 = quality check failed,
+4 = Google Sheets export failed, 5 = our newest data is too old (see below).
+
+A day the source hasn't published (or published stale) is SKIPPED, not failed: it gets a
+warning (a yellow annotation in GitHub Actions), a SKIPPED row in run_log.csv, and the job
+stays green, because the next daily runs retry it automatically. The job only goes red (exit 5)
+when the newest day we hold is more than `max_data_age_days` (default 2) days old, i.e. two
+days in a row are missing. A dry run returns 5 directly if that day's file isn't published.
 """
 
 from __future__ import annotations
 
 import argparse
 import logging
+import os
+import sys
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -50,17 +58,53 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     common(sheets)
 
 
-def exit_code(report) -> int:
-    failed = [c for c in report.checks if not c.passed]
-    for check in failed:
-        log.error("FAILED CHECK %s: %s", check.name, check.message)
-    if not failed:
-        return EXIT_OK
-    from scraper.fuel.pipeline import SOURCE_CHECKS
+def annotate(level: str, title: str, message: str) -> None:
+    """A GitHub Actions annotation (shown on the run page). Workflow commands must go to
+    stdout, so this is the one place we write there directly instead of using logging."""
+    if os.getenv("GITHUB_ACTIONS") == "true":
+        sys.stdout.write(f"::{level} title={title}::{message}\n")
+        sys.stdout.flush()
 
-    if any(c.name in SOURCE_CHECKS for c in failed):
+
+def exit_code(report) -> int:
+    """One run on its own: PASS -> 0, SKIPPED (source not published) -> 5, FAIL -> 2."""
+    from scraper.fuel.pipeline import SKIPPED
+
+    if report.status == "PASS":
+        return EXIT_OK
+    return EXIT_SOURCE_UNAVAILABLE if report.status == SKIPPED else EXIT_QUALITY_FAILED
+
+
+def outcome(reports: list, data_dir: Path, today: date, max_age_days: int) -> int:
+    """Exit code for a whole command: red for real failures, green with a warning for a
+    skipped day, red again if the data is getting too old."""
+    from scraper.fuel.pipeline import SKIPPED, data_age_days
+
+    quality_failed = False
+    for r in reports:
+        failed = [c for c in r.checks if not c.passed]
+        reason = "; ".join(f"{c.name}: {c.message}" for c in failed)
+        if r.status == SKIPPED:
+            log.warning(
+                "SKIPPED %s: %s (retried automatically on the next runs)", r.run_date, reason
+            )
+            annotate(
+                "warning", "Fuel day skipped", f"{r.run_date}: {reason}. Retried on the next runs."
+            )
+        elif r.status != "PASS":
+            quality_failed = True
+            log.error("FAILED %s: %s", r.run_date, reason)
+            annotate("error", "Fuel quality check failed", f"{r.run_date}: {reason}")
+    if quality_failed:
+        return EXIT_QUALITY_FAILED
+    age = data_age_days(data_dir, today)
+    if age is None or age > max_age_days:
+        newest = "no data yet" if age is None else f"newest day is {age} days old"
+        msg = f"Fuel data is stale: {newest} (allowed: {max_age_days})"
+        log.error(msg)
+        annotate("error", "Fuel data stale", msg)
         return EXIT_SOURCE_UNAVAILABLE
-    return EXIT_QUALITY_FAILED
+    return EXIT_OK
 
 
 def summary(r) -> str:
@@ -85,6 +129,7 @@ def main(args: argparse.Namespace, settings: Settings) -> int:
     if args.fuel_command == "export-sheets":
         return _export(data_dir, reports_dir, settings)
     try:
+        today = datetime.now(UTC).date()
         if args.fuel_command == "run":
             day = args.date or datetime.now(UTC).date() - timedelta(days=1)
             reports = [
@@ -93,22 +138,17 @@ def main(args: argparse.Namespace, settings: Settings) -> int:
                 ).report
             ]
         else:
-            reports = [
-                r.report
-                for r in run_daily(settings, data_dir=data_dir, reports_dir=reports_dir).runs
-            ]
+            daily = run_daily(settings, data_dir=data_dir, reports_dir=reports_dir)
+            reports = [r.report for r in daily.runs]
+            today = daily.today
     except Exception:
         log.exception("Fuel run crashed")
         return EXIT_ERROR
-    codes = []
     for report in reports:
         log.info("Fuel run summary:%s", summary(report))
-        codes.append(exit_code(report))
-    failed = [c for c in codes if c != EXIT_OK]
-    if failed:
-        log.error("%d of %d fuel run(s) failed", len(failed), len(codes))
-    # The newest date decides first; otherwise report any older failure.
-    return codes[-1] if codes and codes[-1] != EXIT_OK else (failed[0] if failed else EXIT_OK)
+    if args.fuel_command == "run" and args.dry_run:
+        return exit_code(reports[0])  # nothing written, so the data age doesn't apply
+    return outcome(reports, data_dir, today, settings.fuel.max_data_age_days)
 
 
 def _export(data_dir: Path, reports_dir: Path, settings: Settings) -> int:

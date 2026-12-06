@@ -77,6 +77,10 @@
   - Edge case found: an unpublished date returns HTTP 200 + HTML (not 404) -> ZIP/filename validation, test.
   - origin/main merged into the branch before PR.
 
+- **Pre-merge fixes (owner request):**
+  - Push race: both commit steps now `git pull --rebase origin main` + `git push origin HEAD:main`, 3 tries (5/10/15 s), `rebase --abort` between tries; data is committed only on runs from main; concurrency group kept, comment clarified. Proven with a local bare-repo race (plain push rejected "fetch first"; loop rebased and pushed, both commits on main).
+  - Unpublished/stale day = SKIPPED (warning annotation, job green, SKIPPED row in run_log); red (exit 5) only if newest data > max_data_age_days (2). robots block = real FAIL (`robots_txt` check). 134 tests.
+
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
 - **Demo replay mode** — the sandbox's prices never change, so a clearly labelled SIMULATED mode applies fake changes to a *copy* of real data; simulated rows are labelled everywhere and never written to `data/`.
@@ -170,6 +174,12 @@
 - **Sheets: separate fuel_source tab for attribution** — keeps row 1 = header on data tabs (filters/freeze keep working).
 - **Report example lists capped at 200 (counts complete)** — keeps run JSON small with 36k rows.
 - **actionlint not run this time** — installing the binary was refused by the session's safety check; YAML validated with Python, structure copied from the books job.
+- **(Owner) Push = rebase on origin/main then push HEAD:main, 3 tries** — parallel books/fuel jobs; disjoint paths so rebases can't conflict.
+- **Data commits only from runs on main** — pushing to main from a branch run would put untested branch code's output on main.
+- **(Owner) Unpublished day = SKIPPED, warning only; red when newest data > 2 days old** — the 3-day retry covers late files; two missing days in a row is a real problem.
+- **source_fresh failures are SKIPPED too** — a stale republication is "not really published", same as a late file.
+- **robots.txt block = FAIL, not SKIPPED** — it's a rule change, retrying won't fix it.
+- **Annotations written to stdout only in GitHub Actions (GITHUB_ACTIONS=true)** — workflow commands must be on stdout; logging stays the normal channel.
 
 ## Next
 - **Owner: merge `claude/bold-mccarthy-lbr2sa` into main**, then run "Daily scrape" by hand (Actions -> Run workflow) or wait for 06:17 UTC. The fuel job back-fills 30 days on its first run (~4 min).

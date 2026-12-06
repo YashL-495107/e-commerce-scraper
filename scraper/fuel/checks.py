@@ -1,6 +1,7 @@
 """Quality checks that fit fuel data. Any failed check flips the run to FAIL, and then
 data/fuel/ is left untouched (bad data never replaces good data).
 
+- robots_txt         the host's robots.txt allows the file (a block is a real FAIL)
 - source_published   the official file for that date exists and is the right file
 - source_fresh       enough prices were actually updated on that date (else the feed is stale)
 - price_validity     almost all prices are inside a plausible EUR/litre range; many outliers at
@@ -8,6 +9,9 @@ data/fuel/ is left untouched (bad data never replaces good data).
 - required_fields    postcode/city (and price on IN_STOCK rows) are filled for almost all rows
 - row_count          the books gate, re-used: all-France rows vs the trailing average
 Informational only (never fails): stale_price_share.
+
+If the only failures are source_published / source_fresh, the run is SKIPPED, not FAIL (see
+pipeline.mark_skipped): the file is late, and the next runs retry that day.
 """
 
 from __future__ import annotations
@@ -23,6 +27,10 @@ from scraper.validation import CheckResult
 
 def source_published(ok: bool, message: str) -> CheckResult:
     return CheckResult(name="source_published", passed=ok, message=message)
+
+
+def robots_allowed(ok: bool, message: str) -> CheckResult:
+    return CheckResult(name="robots_txt", passed=ok, message=message)
 
 
 def source_fresh(products: list[FuelPrice], run_date: date, cfg: FuelConfig) -> CheckResult:

@@ -75,6 +75,9 @@ class FuelConfig(BaseModel):
     trailing_runs: int = Field(7, ge=1)
     initial_backfill_days: int = Field(30, ge=1)  # first ever daily run fills this many days
     catch_up_days: int = Field(3, ge=1)  # later daily runs retry missing recent days
+    # A day the source didn't publish is SKIPPED (warning, job stays green) because the next
+    # runs retry it. The job fails only when the newest data we hold is older than this.
+    max_data_age_days: int = Field(2, ge=1)
     data_dir: Path = Path("out/data/fuel")
     reports_dir: Path = Path("out/reports/fuel")
     # Attribution required by the Licence Ouverte: source + date of last update.

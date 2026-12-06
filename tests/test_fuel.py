@@ -27,7 +27,7 @@ from scraper.fuel.cleaning import (
     parse_local_time,
     parse_price,
 )
-from scraper.fuel.cli import EXIT_QUALITY_FAILED, EXIT_SOURCE_UNAVAILABLE, exit_code
+from scraper.fuel.cli import EXIT_QUALITY_FAILED, EXIT_SOURCE_UNAVAILABLE, exit_code, outcome
 from scraper.fuel.fetch import SourceUnavailable, unpack
 from scraper.fuel.models import FUEL_COLUMNS, FuelPrice
 from scraper.fuel.parser import parse_daily_xml
@@ -268,7 +268,9 @@ def test_unpack_rejects_html_and_wrong_day():
 def test_robots_disallow_blocks_download(tmp_path):
     transport, calls = fake_feed({DAY2: xml(DAY2)}, robots="User-agent: *\nDisallow: /")
     res = run(settings(tmp_path), DAY2, tmp_path, transport)
-    assert res.report.status == "FAIL" and "robots.txt disallows" in res.report.checks[0].message
+    check = res.report.checks[0]
+    assert res.report.status == "FAIL"  # a robots block is a rule, never just "skipped"
+    assert check.name == "robots_txt" and "robots.txt disallows" in check.message
     assert len(calls) == 1  # only robots.txt was fetched
 
 
@@ -331,20 +333,21 @@ def test_back_in_stock_and_removed(tmp_path):
     assert removed["title"].str.contains("#13090018").all()
 
 
-def test_unpublished_day_fails_without_touching_data(tmp_path):
+def test_unpublished_day_is_skipped_without_touching_data(tmp_path):
     s = settings(tmp_path)
     transport, _ = fake_feed({DAY1: xml(DAY1)})
     run(s, DAY1, tmp_path, transport)
     before = (tmp_path / "data" / "latest.csv").read_bytes()
     r = run(s, DAY2, tmp_path, transport).report
-    assert r.status == "FAIL" and exit_code(r) == EXIT_SOURCE_UNAVAILABLE
+    assert r.status == "SKIPPED" and exit_code(r) == EXIT_SOURCE_UNAVAILABLE
     assert (tmp_path / "data" / "latest.csv").read_bytes() == before
     assert history_dates(tmp_path / "data") == [DAY1]
     report = json.loads((tmp_path / "reports" / "latest.json").read_text(encoding="utf-8"))
-    assert report["run_date"] == "2026-12-05" and report["status"] == "FAIL"
-    assert read_run_log(tmp_path / "reports" / "run_log.csv")[-1]["failed_checks"] == (
-        "source_published"
-    )
+    assert report["run_date"] == "2026-12-05" and report["status"] == "SKIPPED"
+    last = read_run_log(tmp_path / "reports" / "run_log.csv")[-1]
+    assert (last["status"], last["failed_checks"]) == ("SKIPPED", "source_published")
+    md = (tmp_path / "reports" / "latest.md").read_text(encoding="utf-8-sig")
+    assert "⚠️ SKIPPED" in md
 
 
 def test_quality_failure_exit_code_and_data_unchanged(tmp_path):
@@ -388,7 +391,7 @@ def test_daily_backfills_then_catches_up(tmp_path):
     res = run_daily(
         s, data_dir=data, reports_dir=tmp_path / "reports", today=today, transport=transport
     )
-    assert [r.report.status for r in res.runs] == ["PASS", "PASS", "FAIL"]
+    assert [r.report.status for r in res.runs] == ["PASS", "PASS", "SKIPPED"]
     todo, skipped = dates_to_run(s, data, today)
     assert todo == [date(2026, 12, 6)] and skipped == [DAY2]
 
@@ -466,5 +469,56 @@ def test_cli_daily_up_to_date_and_failing_day(tmp_path, monkeypatch):
 
     monkeypatch.setattr("scraper.fuel.pipeline.run_daily", fake_daily)
     args = ["fuel", "daily", "--out", str(tmp_path / "d"), "--reports", str(tmp_path / "r")]
-    assert main(args) == EXIT_SOURCE_UNAVAILABLE  # 12-04 PASS, 12-05 not published
+    # 12-04 PASS, 12-05 not published: SKIPPED, newest data 2 days old -> still green.
+    assert main(args) == 0
     assert history_dates(tmp_path / "d") == [DAY1]
+
+
+# ---------- skipped days vs stale data (exit codes + GitHub annotations) ----------
+
+
+def _skipped_then(tmp_path, today):
+    """History holds DAY1 only; DAY2 wasn't published. Return outcome() for `today`."""
+    s = settings(tmp_path)
+    transport, _ = fake_feed({DAY1: xml(DAY1)})
+    run(s, DAY1, tmp_path, transport)
+    skipped = run(s, DAY2, tmp_path, transport).report
+    return outcome([skipped], tmp_path / "data", today, s.fuel.max_data_age_days)
+
+
+def test_one_missing_day_is_a_warning_not_a_failure(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    assert _skipped_then(tmp_path, date(2026, 12, 6)) == 0  # newest data 2 days old: OK
+    out = capsys.readouterr().out
+    assert "::warning title=Fuel day skipped::2026-12-05" in out and "::error" not in out
+
+
+def test_two_missing_days_turn_the_job_red(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    assert _skipped_then(tmp_path, date(2026, 12, 7)) == EXIT_SOURCE_UNAVAILABLE  # 3 days old
+    assert "::error title=Fuel data stale::" in capsys.readouterr().out
+
+
+def test_no_data_at_all_is_red(tmp_path):
+    assert outcome([], tmp_path / "nothing", date(2026, 12, 6), 2) == EXIT_SOURCE_UNAVAILABLE
+
+
+def test_quality_failure_is_red_even_with_fresh_data(tmp_path, monkeypatch, capsys):
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)  # no annotations outside Actions
+    s = settings(tmp_path)
+    broken = xml(DAY2).replace(b'valeur="1.', b'valeur="1')
+    transport, _ = fake_feed({DAY1: xml(DAY1), DAY2: broken})
+    run(s, DAY1, tmp_path, transport)
+    failed = run(s, DAY2, tmp_path, transport).report
+    assert failed.status == "FAIL"
+    assert outcome([failed], tmp_path / "data", date(2026, 12, 5), 2) == EXIT_QUALITY_FAILED
+    assert "::" not in capsys.readouterr().out
+
+
+def test_stale_republication_is_skipped_not_failed(tmp_path):
+    # The server republishes an old file under a new date: nothing updated that day.
+    s = settings(tmp_path)
+    transport, _ = fake_feed({DAY1: xml(DAY1), date(2026, 12, 20): xml(DAY1)})
+    run(s, DAY1, tmp_path, transport)
+    r = run(s, date(2026, 12, 20), tmp_path, transport).report
+    assert r.status == "SKIPPED" and [c.name for c in r.checks if not c.passed] == ["source_fresh"]

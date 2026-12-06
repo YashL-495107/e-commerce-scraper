@@ -27,6 +27,10 @@ class SourceUnavailable(Exception):
     """The file for that date isn't (yet) published, or isn't what we expected."""
 
 
+class SourceBlocked(SourceUnavailable):
+    """robots.txt disallows the file: not a late file, so it is never just 'skipped'."""
+
+
 @dataclass
 class DailyFile:
     url: str
@@ -61,7 +65,7 @@ async def _download(settings: Settings, url: str, transport) -> httpx.Response:
     async with PoliteClient(settings, transport=transport) as client:
         robots = await RobotsChecker.load(client, url, settings.crawl.respect_robots_txt)
         if not robots.allowed(url):
-            raise SourceUnavailable(f"robots.txt disallows {url}")
+            raise SourceBlocked(f"robots.txt disallows {url}")
         return await client.get(url)
 
 

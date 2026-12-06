@@ -17,7 +17,7 @@ import pandas as pd
 from scraper.config import Settings
 from scraper.fuel import checks
 from scraper.fuel.cleaning import clean_rows, flag_anomalies
-from scraper.fuel.fetch import SourceUnavailable, fetch_daily
+from scraper.fuel.fetch import SourceBlocked, SourceUnavailable, fetch_daily
 from scraper.fuel.parser import parse_daily_xml
 from scraper.fuel.report import FuelQualityReport, fill_report, write_report
 from scraper.fuel.storage import (
@@ -35,6 +35,16 @@ from scraper.runlog import append_run_log, row_from_report
 log = logging.getLogger(__name__)
 
 SOURCE_CHECKS = {"source_published", "source_fresh"}
+SKIPPED = "SKIPPED"
+
+
+def mark_skipped(report: FuelQualityReport) -> None:
+    """If the ONLY failures are "the source didn't (really) publish this day", the run is
+    SKIPPED, not FAIL: nothing is wrong with our pipeline or the data, the file just isn't
+    there yet, and the next runs retry that day. Any other failed check keeps it FAIL."""
+    failed = {c.name for c in report.checks if not c.passed}
+    if failed and failed <= SOURCE_CHECKS:
+        report.status = SKIPPED
 
 
 @dataclass
@@ -48,6 +58,7 @@ class FuelRunResult:
 class DailyResult:
     runs: list[FuelRunResult] = field(default_factory=list)
     skipped_dates: list[date] = field(default_factory=list)  # already in history
+    today: date | None = None
 
 
 def new_report(settings: Settings, run_date: date, started: datetime) -> FuelQualityReport:
@@ -124,7 +135,11 @@ def _steps(
         log.error("Source not available: %s", exc)
         url = cfg.daily_url.format(date=f"{run_date:%Y%m%d}")
         report.fetch_errors = [{"url": url, "error": str(exc)}]
-        report.add_check(checks.source_published(False, str(exc)))
+        if isinstance(exc, SourceBlocked):  # a rule, not a late file: real FAIL
+            report.add_check(checks.robots_allowed(False, str(exc)))
+        else:
+            report.add_check(checks.source_published(False, str(exc)))
+        mark_skipped(report)
         _finish(report, t0)
         if not dry_run:
             write_report(report, reports_dir)
@@ -166,6 +181,7 @@ def _steps(
     report.add_check(checks.price_validity(products, cfg))
     report.add_check(checks.required_fields(products, cfg))
     report.add_check(checks.row_count(report.rows_clean, national_counts(data_dir, run_date), cfg))
+    mark_skipped(report)
     _finish(report, t0)
 
     if dry_run:
@@ -174,7 +190,7 @@ def _steps(
     if report.passed:
         write_outputs(data_dir, run_date, snapshot, changes, build_summary(national))
     else:
-        log.error("Fuel run FAILED quality checks: data/fuel left unchanged, report written.")
+        log.error("Fuel run %s: data/fuel left unchanged, report written.", report.status)
     write_report(report, reports_dir)
     return FuelRunResult(report, snapshot, changes)
 
@@ -204,9 +220,16 @@ def run_daily(
     if skipped:
         log.info("Already in history, skipped: %s", ", ".join(map(str, skipped)))
     log.info("Fuel dates to run: %s", ", ".join(map(str, todo)) or "none (up to date)")
-    result = DailyResult(skipped_dates=skipped)
+    result = DailyResult(skipped_dates=skipped, today=today)
     for day in todo:
         result.runs.append(
             run_fuel(settings, day, data_dir=data_dir, reports_dir=reports_dir, transport=transport)
         )
     return result
+
+
+def data_age_days(data_dir: Path, today: date) -> int | None:
+    """Days between today and the newest day we hold good data for (None = no data at all).
+    Normal: 1 (yesterday's file). One unpublished day: 2. Two in a row: 3."""
+    have = history_dates(data_dir)
+    return (today - have[-1]).days if have else None
