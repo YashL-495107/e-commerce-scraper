@@ -59,6 +59,8 @@ v2 fixes both by adding two new sources to the same pipeline.
 
 ## Source B: hard-site techniques on web-scraping.dev (priority 2)
 
+> **Deferred: revisit if client demand appears.** (Owner decision, 2026-12-06. Deferred, not cancelled: nothing below has been built.)
+
 web-scraping.dev is Scrapfly's test site, built for practising advanced scraping. Pick **4–5 scenarios** that show distinct skills, and for each one show the technique and explain it in the README:
 - **Hidden web data:** read the JSON embedded in `/product/1` instead of parsing visible HTML.
 - **Background API:** call the GraphQL endpoint behind `/reviews` directly, and compare its speed with clicking "Load more" in a browser.
@@ -80,8 +82,12 @@ web-scraping.dev is Scrapfly's test site, built for practising advanced scraping
 ## Order and stop points
 1. **A0 research**, then stop for my OK.
 2. **Source A, phase by phase.** Stop after it runs green on `main` for one real daily run, and show me a real PRICE_CHANGE count.
-3. **Source B plan**, then stop for my OK.
-4. **Source B build.**
+3. ~~**Source B plan**, then stop for my OK.~~ **Deferred: revisit if client demand appears.**
+4. ~~**Source B build.**~~ **Deferred: revisit if client demand appears.**
 5. **README and marketing**, then the final report in the same format as before.
+
+## Deferred items
+- **Source B (web-scraping.dev hard-site techniques).** Deferred: revisit if client demand appears.
+- **Price alerts** (e.g. notify when a tracked price moves past a threshold). Deferred: revisit if client demand appears.
 
 **Don't touch the dashboard repo.** If the dashboard needs a change to show fuel data, write me the exact request to paste into its own session.

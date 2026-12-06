@@ -12,11 +12,14 @@ file in full. Rewriting one growing file every day makes the repo grow quadratic
 small new file per day grows it linearly. History files also keep only HISTORY_COLUMNS (what
 changes day to day, plus what's needed to rebuild the label): ~62 KB/day with zstd, versus
 ~194 KB with every column. Station details (address, coordinates...) are in latest.csv.
-Read all days with pd.read_parquet("data/fuel/history/").
+history/index.json lists the files (for readers over HTTP, which can't list a folder). Because
+that JSON sits in the folder, read the days locally with an explicit file list:
+    pd.read_parquet(sorted(Path("data/fuel/history").glob("*.parquet")))
 """
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 from datetime import date
@@ -258,3 +261,57 @@ def write_outputs(
         log.info("Wrote latest files (%d rows, %d changes)", len(snapshot), len(changes))
     else:
         log.info("%s is older than %s: latest files left unchanged", run_date, newest)
+
+
+# ---------- manifest for readers that can't list folders ----------
+
+INDEX_JSON = "index.json"
+
+
+def _file_entries(folder: Path) -> list[dict]:
+    import pyarrow.parquet as pq
+
+    entries = []
+    for day in _dates(folder):
+        path = folder / f"{day.isoformat()}.parquet"
+        entries.append(
+            {
+                "date": day.isoformat(),
+                "file": path.name,
+                "rows": pq.read_metadata(path).num_rows,  # from the footer: no full read
+                "bytes": path.stat().st_size,
+            }
+        )
+    return entries
+
+
+def write_history_index(data_dir: Path) -> Path | None:
+    """data/fuel/history/index.json: every history file with its date and row count (and the
+    same for summary/), so the dashboard can find the files over raw.githubusercontent.com,
+    which serves single files but can't list a folder.
+
+    Deterministic (no timestamp, sorted): if no file changed, the bytes don't change either,
+    so writing it on every run never creates an empty commit. Returns None if no history yet."""
+    history = _file_entries(data_dir / HISTORY_DIR)
+    if not history:
+        return None
+    summary = _file_entries(data_dir / SUMMARY_DIR)
+    index = {
+        "description": (
+            "Fuel price history: one compact Parquet file per run date. Each 'file' is relative "
+            "to the folder holding this index; summary files are in ../summary/."
+        ),
+        "first_date": history[0]["date"],
+        "last_date": history[-1]["date"],
+        "file_count": len(history),
+        "total_rows": sum(e["rows"] for e in history),
+        "columns": HISTORY_COLUMNS,
+        "files": history,
+        "summary_files": summary,
+    }
+    path = data_dir / HISTORY_DIR / INDEX_JSON
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")  # JSON: no BOM
+    os.replace(tmp, path)
+    log.info("History index: %d files, %d rows -> %s", len(history), index["total_rows"], path)
+    return path

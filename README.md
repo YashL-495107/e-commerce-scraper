@@ -5,6 +5,8 @@
 [![Daily scrape](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/daily.yml/badge.svg)](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/daily.yml)
 [![CI](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/ci.yml/badge.svg)](https://github.com/YashL-495107/e-commerce-scraper/actions/workflows/ci.yml)
 
+**See this data as a live dashboard: https://ecommerce-price-dashboard.streamlit.app/**
+
 **Live demo: [Google Sheet updated daily](https://docs.google.com/spreadsheets/d/1GIk-iekEgdy5frjOGp4Mttmn1HGuIxXYijGKl3SCqFw/edit?gid=1372341159#gid=1372341159)** (view-only: `latest`, `changes_latest` and `run_log` tabs, refreshed by every scheduled run)
 
 ![GitHub Actions run summary: quality report and PASS](docs/actions_summary.png)
@@ -82,7 +84,8 @@ A failed or skipped day writes its report and its `run_log.csv` row, but **never
 |---|---|
 | `data/fuel/latest.csv` | newest clean snapshot, committed departments, one row per station + fuel |
 | `data/fuel/changes_latest.csv` | events between the newest run and the one before: `PRICE_CHANGE`, `OUT_OF_STOCK`, `BACK_IN_STOCK`, `NEW`, `REMOVED` |
-| `data/fuel/history/<YYYY-MM-DD>.parquet` | one immutable compact file per run date (read all with `pd.read_parquet("data/fuel/history/")`) |
+| `data/fuel/history/<YYYY-MM-DD>.parquet` | one immutable compact file per run date |
+| `data/fuel/history/index.json` | manifest of the history (and summary) files: date, file name, row count, bytes; rewritten every run |
 | `data/fuel/summary_latest.csv` + `summary/<YYYY-MM-DD>.parquet` | **all of France**: one row per department + fuel |
 | `reports/fuel/latest.json` / `.md`, `run_<date>.*`, `run_log.csv` | quality report per run, with source attribution; one run-log row per run |
 
@@ -112,6 +115,27 @@ A failed or skipped day writes its report and its `run_log.csv` row, but **never
 - plus `category`, `department_code`, `department`;
 - `pct_change` in %;
 - `is_simulated` is always false here: this is real data.
+
+**Reading the history.**
+- **Locally:** `pd.read_parquet(sorted(Path("data/fuel/history").glob("*.parquet")))`. Pass that explicit file list: pointing pandas at the folder itself fails, because `index.json` sits there too.
+- **Over HTTP** (e.g. the dashboard reading `raw.githubusercontent.com`, which can't list a folder): fetch `data/fuel/history/index.json`, then download each listed `file` from the same folder.
+
+The index has no timestamp, so on a day where no file changed it's byte-identical and makes no commit. Example:
+
+```json
+{
+  "description": "...",
+  "first_date": "2026-11-06",
+  "last_date": "2026-12-05",
+  "file_count": 30,
+  "total_rows": 131465,
+  "columns": ["run_date", "product_id", "station_id", "category", "..."],
+  "files": [{"date": "2026-11-06", "file": "2026-11-06.parquet", "rows": 4361, "bytes": 63908}],
+  "summary_files": [{"date": "2026-11-06", "file": "2026-11-06.parquet", "rows": 580, "bytes": 18290}]
+}
+```
+
+`summary_files` entries are in `data/fuel/summary/`, the same file names under a different folder.
 
 History files keep only `run_date, product_id, station_id, category, department_code, postcode, city, price, stock_status, shortage_since, price_updated_at, anomaly_flags`. Join on `station_id` with `latest.csv` for address and coordinates.
 

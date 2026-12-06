@@ -123,6 +123,7 @@ def summary(r) -> str:
 
 def main(args: argparse.Namespace, settings: Settings) -> int:
     from scraper.fuel.pipeline import run_daily, run_fuel
+    from scraper.fuel.storage import write_history_index
 
     data_dir = args.out or settings.fuel.data_dir
     reports_dir = args.reports or settings.fuel.reports_dir
@@ -141,6 +142,8 @@ def main(args: argparse.Namespace, settings: Settings) -> int:
             daily = run_daily(settings, data_dir=data_dir, reports_dir=reports_dir)
             reports = [r.report for r in daily.runs]
             today = daily.today
+        if not (args.fuel_command == "run" and args.dry_run):
+            write_history_index(data_dir)  # every run; unchanged files -> identical bytes
     except Exception:
         log.exception("Fuel run crashed")
         return EXIT_ERROR

@@ -302,7 +302,7 @@ def test_two_days_real_changes(tmp_path):
         "1.979",
         "1.28",
     )
-    hist = pd.read_parquet(data / "history")
+    hist = pd.read_parquet(sorted((data / "history").glob("*.parquet")))  # documented recipe
     assert list(pd.read_parquet(data / "history" / "2026-12-05.parquet").columns) == (
         HISTORY_COLUMNS
     )
@@ -522,3 +522,47 @@ def test_stale_republication_is_skipped_not_failed(tmp_path):
     run(s, DAY1, tmp_path, transport)
     r = run(s, date(2026, 12, 20), tmp_path, transport).report
     assert r.status == "SKIPPED" and [c.name for c in r.checks if not c.passed] == ["source_fresh"]
+
+
+# ---------- history manifest ----------
+
+
+def test_history_index_lists_files_and_is_deterministic(tmp_path):
+    from scraper.fuel.storage import write_history_index
+
+    s = settings(tmp_path)
+    data = tmp_path / "data"
+    assert write_history_index(data) is None  # no history yet: nothing written
+    transport, _ = fake_feed({DAY1: xml(DAY1), DAY2: xml(DAY2)})
+    for day in (DAY1, DAY2):
+        run(s, day, tmp_path, transport)
+    path = write_history_index(data)
+    index = json.loads(path.read_text(encoding="utf-8"))
+    assert path == data / "history" / "index.json"
+    assert [(f["date"], f["file"], f["rows"]) for f in index["files"]] == [
+        ("2026-12-04", "2026-12-04.parquet", 7),
+        ("2026-12-05", "2026-12-05.parquet", 10),
+    ]
+    assert index["first_date"] == "2026-12-04" and index["last_date"] == "2026-12-05"
+    assert index["total_rows"] == 17 and index["columns"] == HISTORY_COLUMNS
+    assert [f["file"] for f in index["summary_files"]] == [
+        "2026-12-04.parquet",
+        "2026-12-05.parquet",
+    ]
+    before = path.read_bytes()
+    write_history_index(data)
+    assert path.read_bytes() == before  # no timestamp: no empty daily commits
+    # The documented way to read every day still works with index.json in the folder.
+    assert len(pd.read_parquet(sorted((data / "history").glob("*.parquet")))) == 17
+
+
+def test_cli_daily_writes_index_even_when_up_to_date(tmp_path, monkeypatch):
+    from scraper.__main__ import main
+
+    s = settings(tmp_path)
+    transport, _ = fake_feed({DAY1: xml(DAY1)})
+    run(s, DAY1, tmp_path, transport)
+    monkeypatch.setattr("scraper.fuel.pipeline.dates_to_run", lambda *a, **k: ([], [DAY1]))
+    args = ["fuel", "daily", "--out", str(tmp_path / "data"), "--reports", str(tmp_path / "r")]
+    main(args)
+    assert (tmp_path / "data" / "history" / "index.json").exists()
