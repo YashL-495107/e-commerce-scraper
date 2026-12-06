@@ -81,6 +81,11 @@
   - Push race: both commit steps now `git pull --rebase origin main` + `git push origin HEAD:main`, 3 tries (5/10/15 s), `rebase --abort` between tries; data is committed only on runs from main; concurrency group kept, comment clarified. Proven with a local bare-repo race (plain push rejected "fetch first"; loop rebased and pushed, both commits on main).
   - Unpublished/stale day = SKIPPED (warning annotation, job green, SKIPPED row in run_log); red (exit 5) only if newest data > max_data_age_days (2). robots block = real FAIL (`robots_txt` check). 134 tests.
 
+- **v2 Source A merged (PR #8) and GREEN on main** (manual "Daily scrape" run 47670690674, 2026-12-06): `scrape` and `fuel` jobs both success. Fuel back-filled 30 days (2026-11-06..12-05), 30/30 PASS, job 3m45s. **Real PRICE_CHANGE: 25,055 over 29 day-to-day comparisons (avg 864/day; latest 2026-12-05: 919)**; also 1,365 OUT_OF_STOCK, 1,191 BACK_IN_STOCK, 857 NEW, 821 REMOVED. Push race fix proven live: fuel pushed first, books rebased onto it and pushed on attempt 1.
+- **History manifest `data/fuel/history/index.json`** (dates, file names, row counts, bytes for history + summary files; deterministic, written on every non-dry fuel run). Found: `pd.read_parquet("data/fuel/history/")` breaks once a JSON is in the folder -> documented recipe is now an explicit `*.parquet` list. README contract updated. 136 tests.
+- README: live dashboard line at the top (https://ecommerce-price-dashboard.streamlit.app/).
+- **Source B and price alerts: Deferred, revisit if client demand appears** (owner) — marked in BRIEF_V2.md; nothing built.
+
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
 - **Demo replay mode** — the sandbox's prices never change, so a clearly labelled SIMULATED mode applies fake changes to a *copy* of real data; simulated rows are labelled everywhere and never written to `data/`.
@@ -180,10 +185,13 @@
 - **source_fresh failures are SKIPPED too** — a stale republication is "not really published", same as a late file.
 - **robots.txt block = FAIL, not SKIPPED** — it's a rule change, retrying won't fix it.
 - **Annotations written to stdout only in GitHub Actions (GITHUB_ACTIONS=true)** — workflow commands must be on stdout; logging stays the normal channel.
+- **(Owner) history/index.json at exactly that path** — raw.githubusercontent.com can't list folders; JSON next to the Parquet files means local reads use an explicit `*.parquet` list.
+- **index.json has no timestamp** — unchanged files give identical bytes, so no empty daily commits.
+- **(Owner) Source B + price alerts deferred** — revisit if client demand appears.
 
 ## Next
-- **Owner: merge `claude/bold-mccarthy-lbr2sa` into main**, then run "Daily scrape" by hand (Actions -> Run workflow) or wait for 06:17 UTC. The fuel job back-fills 30 days on its first run (~4 min).
-- Claude: confirm the run is green on main and report the real PRICE_CHANGE count (stop point 2 in BRIEF_V2).
-- Then: Source B plan (web-scraping.dev), stop for OK.
-- Dashboard request for fuel data to be written later (don't touch the dashboard repo).
+- Owner: merge this branch (index.json + README line + deferrals). index.json appears on main after the next fuel run (any manual or scheduled run writes it).
+- Not yet done from BRIEF_V2 step 5: README repositioning (lead with fuel, books = "original sandbox demo", one-paragraph ethics stance) and `marketing/` updated with v2 numbers. Do it when the owner asks.
+- Dashboard (sample 3) request for fuel data: write the paste-in request when the owner asks (don't touch that repo).
+- Deferred (revisit if client demand appears): Source B (web-scraping.dev), price alerts.
 - Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.
