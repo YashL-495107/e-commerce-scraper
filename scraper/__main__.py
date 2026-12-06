@@ -4,9 +4,11 @@
     python -m scraper run --dry-run
     python -m scraper demo-replay --days 5 --seed 42   # SIMULATED changes, clearly labelled
     python -m scraper export-sheets --data out/data --reports out/reports   # optional
+    python -m scraper fuel daily          # v2 Source A: French fuel prices (see scraper/fuel)
 
 Exit codes: 0 = success, 1 = unexpected error, 2 = quality gate failed (too few rows),
 3 = selector health failed (site layout probably changed), 4 = Google Sheets export failed.
+The fuel commands have their own codes, documented in scraper/fuel/cli.py (5 = source stale).
 """
 
 from __future__ import annotations
@@ -72,6 +74,10 @@ def build_parser() -> argparse.ArgumentParser:
     sheets.add_argument("--data", type=Path, help="data folder (default: config.yaml)")
     sheets.add_argument("--reports", type=Path, help="reports folder (default: config.yaml)")
     sheets.add_argument("--config", type=Path, help="path to config.yaml")
+
+    from scraper.fuel.cli import add_parser as add_fuel_parser
+
+    add_fuel_parser(sub)
     return p
 
 
@@ -105,6 +111,10 @@ def main(argv: list[str] | None = None) -> int:
         return demo_replay(args, settings)
     if args.command == "export-sheets":
         return export_sheets(args, settings)
+    if args.command == "fuel":
+        from scraper.fuel.cli import main as fuel_main
+
+        return fuel_main(args, settings)
     try:
         result = run_pipeline(
             settings,

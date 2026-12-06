@@ -55,12 +55,47 @@ class OutputConfig(BaseModel):
     reports_dir: Path = Path("out/reports")
 
 
+class FuelConfig(BaseModel):
+    """v2 Source A: French fuel prices (official open data, Licence Ouverte / Etalab 2.0)."""
+
+    # {date} = YYYYMMDD. The official daily file covers one whole day (Paris time).
+    daily_url: str = "https://donnees.roulez-eco.fr/opendata/jour/{date}"
+    # Detailed rows are committed only for these departments (keeps the repo small);
+    # all of France is still downloaded, cleaned and validated every run.
+    departments: list[str] = Field(default_factory=lambda: ["13", "31", "33", "59", "69"])
+    price_min_eur: float = Field(0.3, gt=0)  # plausible price per litre range
+    price_max_eur: float = Field(5.0, gt=0)
+    max_invalid_price_share: float = Field(0.01, ge=0, le=1)  # more = feed format changed
+    max_missing_required_share: float = Field(0.05, ge=0, le=1)
+    price_change_anomaly_pct: float = Field(20, gt=0)  # fuel moves less than 50% a day
+    stale_price_days: int = Field(7, ge=1)  # informational stale_price_share metric
+    min_updated_share: float = Field(0.05, ge=0, le=1)  # stale-feed check
+    min_rows_first_run: int = Field(20000, ge=0)
+    max_drop_pct: float = Field(30, gt=0, lt=100)
+    trailing_runs: int = Field(7, ge=1)
+    initial_backfill_days: int = Field(30, ge=1)  # first ever daily run fills this many days
+    catch_up_days: int = Field(3, ge=1)  # later daily runs retry missing recent days
+    data_dir: Path = Path("out/data/fuel")
+    reports_dir: Path = Path("out/reports/fuel")
+    # Attribution required by the Licence Ouverte: source + date of last update.
+    source_name: str = (
+        "Ministère de l'Économie (DGCCRF) – Prix des carburants en France, flux quotidien"
+    )
+    source_url: str = "https://www.prix-carburants.gouv.fr/rubrique/opendata/"
+    licence: str = "Licence Ouverte / Open Licence v2.0 (Etalab)"
+    # The licence link the publisher itself gives on its open-data page.
+    licence_url: str = (
+        "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf"
+    )
+
+
 class Settings(BaseModel):
     site: SiteConfig
     crawl: CrawlConfig = CrawlConfig()
     cleaning: CleaningConfig = CleaningConfig()
     quality: QualityConfig = QualityConfig()
     output: OutputConfig = OutputConfig()
+    fuel: FuelConfig = FuelConfig()
     # From .env, never from config.yaml:
     contact: str = "contact-not-set"
     proxy_url: str | None = None

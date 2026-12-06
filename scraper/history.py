@@ -91,14 +91,19 @@ def write_history(history: pd.DataFrame, data_dir: Path) -> Path:
     return path
 
 
-def compute_changes(prev: pd.DataFrame, curr: pd.DataFrame) -> pd.DataFrame:
+def compute_changes(
+    prev: pd.DataFrame, curr: pd.DataFrame, *, price_decimals: int = 2
+) -> pd.DataFrame:
     """Price changes and stock events between two snapshots. One row per event, so a product
-    that got cheaper AND came back in stock appears twice."""
+    that got cheaper AND came back in stock appears twice.
+
+    price_decimals: precision at which two prices count as different (books: 2; fuel prices
+    are published to 3 decimals, so 1.995 -> 1.999 is a real change there)."""
     if prev.empty or curr.empty:
         return pd.DataFrame(columns=CHANGE_COLUMNS)
     run_date = curr["run_date"].iloc[0]
     prev_run_date = prev["run_date"].iloc[0]
-    simulated = bool(curr["is_simulated"].any())
+    simulated = bool(curr["is_simulated"].any()) if "is_simulated" in curr else False
     merged = prev[["product_id", "title", "price", "stock_status"]].merge(
         curr[["product_id", "title", "price", "stock_status"]],
         on="product_id",
@@ -138,7 +143,8 @@ def compute_changes(prev: pd.DataFrame, curr: pd.DataFrame) -> pd.DataFrame:
             add(row, REMOVED)
             continue
         old_p, new_p = row["price_old"], row["price_new"]
-        if pd.notna(old_p) and pd.notna(new_p) and round(old_p, 2) != round(new_p, 2):
+        both = pd.notna(old_p) and pd.notna(new_p)
+        if both and round(old_p, price_decimals) != round(new_p, price_decimals):
             add(row, PRICE_CHANGE)
         old_s, new_s = row["stock_status_old"], row["stock_status_new"]
         if old_s != StockStatus.OUT_OF_STOCK.value and new_s == StockStatus.OUT_OF_STOCK.value:
