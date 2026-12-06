@@ -96,7 +96,7 @@ Install, configure, test, run:
 ```powershell
 pip install -e ".[dev]"
 Copy-Item .env.example .env        # then put your email/website in SCRAPER_CONTACT
-pytest -q                           # 94 tests, no network needed
+pytest -q                           # 99 tests, no network needed
 python -m scraper run --pages 1 --dry-run   # fetch + parse, write nothing, print summary
 python -m scraper run --pages 5             # writes to out\data and out\reports
 python -m scraper demo-replay --source out\data\latest.csv --out out\simulated   # SIMULATED demo
@@ -110,7 +110,7 @@ On macOS/Linux use `python3 -m venv .venv` and `source .venv/bin/activate`; ever
 | `--pages N` | Listing pages to crawl (20 products each). |
 | `--out DIR` / `--reports DIR` | Output folders. Default `out/data` and `out/reports` (gitignored). GitHub Actions passes `--out data --reports reports`. |
 | `--dry-run` | Fetch and parse, write nothing, print the summary. |
-| `demo-replay --days 5 --seed 42` | **SIMULATED** changes on a copy of real data (see below). |
+| `demo-replay --days 5 --seed 42 [--fail-day 3]` | **SIMULATED** changes on a copy of real data, with one simulated FAIL day (`--fail-day 0` for none; see below). |
 | `export-sheets --data DIR --reports DIR` | Push the outputs to a Google Sheet (optional, see below). |
 
 **Exit codes:** `0` OK · `1` crash · `2` quality gate failed (too few rows) · `3` selector health failed (site layout probably changed) · `4` Google Sheets export failed.
@@ -312,22 +312,35 @@ Real quality report: 300 rows scraped, 300 clean, 0 dropped, 0 duplicates, 0 ano
 
 | run_date | title | change_type | old_price | new_price | pct_change | old_stock | new_stock | is_simulated |
 |:--|:--|:--|--:|--:|--:|:--|:--|:--|
-| 2026-12-04 | So Cute It Hurts!!, Vol. 6 | PRICE_CHANGE | 35.43 | 56.85 | 60.46 ⚠️ `price_jump` | IN_STOCK | IN_STOCK | True |
-| 2026-12-04 | Luckiest Girl Alive | PRICE_CHANGE | 49.83 | 40.95 | -17.82 | IN_STOCK | IN_STOCK | True |
-| 2026-12-04 | orange: The Complete Collection 1 | PRICE_CHANGE | 57.13 | 67.06 | 17.38 | IN_STOCK | IN_STOCK | True |
-| 2026-12-04 | Poems That Make Grown Women Cry | OUT_OF_STOCK | 14.19 | 14.19 | | IN_STOCK | OUT_OF_STOCK | True |
-| 2026-12-04 | The Songs of the Gods | BACK_IN_STOCK | 44.48 | 44.48 | | OUT_OF_STOCK | IN_STOCK | True |
+| 2026-12-06 | Poems That Make Grown Women Cry | PRICE_CHANGE | 14.19 | 23.68 | 66.88 ⚠️ `price_jump` | IN_STOCK | IN_STOCK | True |
+| 2026-12-06 | The Four Agreements | PRICE_CHANGE | 17.66 | 14.50 | -17.89 | IN_STOCK | IN_STOCK | True |
+| 2026-12-06 | Luckiest Girl Alive | PRICE_CHANGE | 49.83 | 41.08 | -17.56 | IN_STOCK | IN_STOCK | True |
+| 2026-12-06 | Twenty Yawns | OUT_OF_STOCK | 22.08 | 22.08 | | IN_STOCK | OUT_OF_STOCK | True |
+| 2026-12-06 | Worlds Elsewhere: Journeys Around Shakespeare’s Globe | BACK_IN_STOCK | 40.30 | 40.30 | | OUT_OF_STOCK | IN_STOCK | True |
+
+**⚠️ SIMULATED run log** (`sample_output/simulated/reports/run_log_SIMULATED.csv`, selected columns). Day 4 is a simulated **site redesign**, so you can see what a red run looks like:
+
+| run_date | status | rows_clean | failed_checks | error_message |
+|:--|:--|--:|:--|:--|
+| 2026-12-03 | PASS | 299 | | |
+| 2026-12-04 | **FAIL** | 299 | `selector_health` | [SIMULATED] selector_health: site layout probably changed — broken selectors: price (detail.price = 'div.product_main p.price_color') empty in 80% of 299 rows |
+| 2026-12-05 | PASS | 300 | | |
 
 ### Why simulated data, and how it's kept separate
 
-books.toscrape.com is a practice sandbox: its prices and stock **never change**, so real runs always report 0 changes. To show what change tracking looks like on a live catalogue, `python -m scraper demo-replay` copies a real snapshot and applies **seeded random** price and stock changes over 5 simulated days (109 events: 72 price changes, 20 sell-outs, 15 restocks, 1 removal, 1 relisting). Each simulated day goes through the **same** anomaly, change-detection and report code as real runs.
+books.toscrape.com is a practice sandbox: its prices and stock **never change**, so real runs always report 0 changes. To show what change tracking looks like on a live catalogue, `python -m scraper demo-replay` copies a real snapshot and applies **seeded random** price and stock changes over 5 simulated days (109 change events: 71 price changes, 23 sell-outs, 13 restocks, 1 removal, 1 relisting).
 
-Simulated data is labelled everywhere: `is_simulated = True` on every row, `SIMULATED` in every file name, a banner and `"simulated": true` in every report. The command refuses to write into `data/` or `reports/`. Change detection itself is also proven without simulation, by tests over two hand-made snapshots (`tests/fixtures/snapshot_day1.csv` / `snapshot_day2.csv`) that cover every change type.
+Each simulated day goes through the **same** anomaly, change-detection, `selector_health` and `row_count` code as real runs. One day (`--fail-day`, default 3) simulates a site redesign: the price is missing on 80% of pages, so `selector_health` fails with the real message. The **real failure rules** then apply:
+- that day's data is not added to the simulated history, latest snapshot or changes;
+- its report and run-log row say `FAIL`;
+- the next day is compared with the last good day (here 2026-12-05 vs 2026-12-03).
+
+Simulated data is labelled everywhere: `is_simulated = True` on every row, `SIMULATED` in every file name, a banner and `"simulated": true` in every report, and a `[SIMULATED]` prefix on the run log's error message. The run log keeps the real 18-column schema; a simulated PASS row has an empty error message, as a real one does, and is labelled by its file name. The command refuses to write into `data/` or `reports/`. Change detection itself is also proven without simulation, by tests over two hand-made snapshots (`tests/fixtures/snapshot_day1.csv` / `snapshot_day2.csv`) that cover every change type.
 
 ## Tests
 
 ```powershell
-pytest -q        # 94 tests
+pytest -q        # 99 tests
 ruff check .     # lint
 ```
 
@@ -340,7 +353,7 @@ ruff check .     # lint
 - Failure path: a failed run leaves `data/` byte-for-byte unchanged and still writes the report.
 - Run log: PASS, gate-FAIL and mid-run crash each append exactly one row; past bytes untouched, BOM written once; seeded from real reports (never simulated); dry runs write nothing.
 - Encoding: a BOM on CSV and Markdown, none on JSON.
-- Demo replay: labelling, dates, determinism and the refusal to write into real folders.
+- Demo replay: labelling, dates, determinism, the refusal to write into real folders, the same checks as real reports, and a FAIL day that follows the real failure rules (not appended, FAIL in report and run log, next day compares with the last good day).
 - Google Sheets export, through a fake client so no network or keys are needed: tabs, number and empty-cell handling, formula-like text kept as text, write-then-shrink, `run_log` upsert, and clear errors for missing or bad credentials.
 
 CI runs the suite on Python 3.11 and 3.13 on every push.
@@ -387,7 +400,7 @@ A static site like this one takes 1–3 days, including tests and docs. JavaScri
 scraper/            pipeline code (config, http, robots, crawler, parsers, cleaning,
                     validation, quality_gate, selector_health, history, report, storage,
                     pipeline, demo_replay, sheets, __main__ = CLI)
-tests/              94 pytest tests + fixtures/ (saved HTML, hand-made snapshots)
+tests/              99 pytest tests + fixtures/ (saved HTML, hand-made snapshots)
 data/  reports/     real output, written only by GitHub Actions
 sample_output/      real sample + simulated/ demo replay
 marketing/          portfolio and gig copy

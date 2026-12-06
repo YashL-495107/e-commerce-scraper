@@ -41,6 +41,8 @@
 - Review fix (before merge): header-only tabs (changes_latest on a no-change day — the normal case here) now keep one written-blank row, because Sheets rejects freezing a sheet's only row; formatting errors are warnings, not export failures (86 tests).
 - Live demo link (view-only sheet) added to README top + all 4 marketing files.
 - **reports/run_log.csv** (owner request): one row appended at the end of every run (PASS / FAIL / crash, via `finally`), 18-column schema shared with the Sheet run_log tab (15 sheet columns + started_at, finished_at, error_message), UTF-8 BOM, append-only; auto-seeded from the real run_*.json reports when the file is missing. Verified live (1-page local run -> FAIL row, exit 2). 94 tests.
+- Bot's first run after merge created reports/run_log.csv (seeded 12-04, 12-05 + 12-06 row) — seeding works on main.
+- **Demo replay improved:** simulated reports run the real selector_health check (on reconstructed raw text) + row_count; one simulated FAIL day (default day 3, `--fail-day`) where 80% of prices are missing -> real selector_health message; it follows the real rules (not appended to simulated history/latest/changes, FAIL in report + run_log_SIMULATED.csv, next day compares with last good day). sample_output/simulated/ regenerated from the 2026-12-06 real snapshot (FAIL on 2026-12-04). 99 tests.
 
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
@@ -103,8 +105,12 @@
 - **Sheet tab = latest row per run_date; CSV = every run** — same schema, different granularity (documented).
 - **Change counts on FAIL rows describe the rejected data** (e.g. REMOVED=280 on a 20-row run) — kept as a diagnostic, documented in README.
 - **Limits:** a crash before the pipeline starts (bad config) or a hard kill (SIGKILL) can't append a row; the red job still shows it.
+- **Simulated run log keeps the real 18-column schema (no is_simulated column)** — the real run_log.csv already exists on main with that header and is append-only; simulated rows are labelled by the file name run_log_SIMULATED.csv and a "[SIMULATED] " prefix on error_message (PASS rows stay empty, like real ones).
+- **Simulated fail day = default day 3 (middle)** — so the demo shows a red day AND the recovery that compares against the last good day; `--fail-day 0` disables it.
+- **Simulated "site" keeps evolving on the fail day; only the scrape is broken** — so the day after a failure shows two days of accumulated changes, like a real outage.
+- **Replay regenerates its folder from scratch (deletes old *_SIMULATED.* files first)** — dates move with today's date; append-only applies to the real run log only.
 - **(Owner change 5) `run_date` is the UTC date**; stated in the README output-contract section.
 
 ## Next
-- Owner: merge this branch to main. The next scheduled run creates reports/run_log.csv seeded with 2026-12-04 and 2026-12-05 + its own row, and the Sheet run_log tab gains the 3 new columns.
+- Owner: merge this branch to main (origin/main merged in first). The dashboard (sample 3) can show the red day from sample_output/simulated/reports/run_log_SIMULATED.csv.
 - Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.

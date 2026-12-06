@@ -104,12 +104,15 @@ def seed_rows(reports_dir: Path, exclude_run_date: str) -> list[dict[str, Any]]:
     return rows
 
 
-def append_run_log(reports_dir: Path, row: dict[str, Any]) -> Path:
-    """Append one row (seeding the file first if it doesn't exist). Never rewrites rows."""
+def append_run_log(
+    reports_dir: Path, row: dict[str, Any], *, filename: str = RUN_LOG_FILE, seed: bool = True
+) -> Path:
+    """Append one row (seeding the file first if it doesn't exist). Never rewrites rows.
+    The demo replay passes filename="run_log_SIMULATED.csv" and seed=False."""
     reports_dir.mkdir(parents=True, exist_ok=True)
-    path = reports_dir / RUN_LOG_FILE
+    path = reports_dir / filename
     is_new = not path.exists() or path.stat().st_size == 0
-    rows = (seed_rows(reports_dir, row["run_date"]) if is_new else []) + [row]
+    rows = (seed_rows(reports_dir, row["run_date"]) if is_new and seed else []) + [row]
     # "a" = append mode: existing bytes are never touched. The BOM goes in only once.
     with path.open("a", encoding=TEXT_ENCODING if is_new else "utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=RUN_LOG_COLUMNS, lineterminator="\n")

@@ -2,7 +2,6 @@
 
 import shutil
 from datetime import UTC, datetime
-from pathlib import Path
 
 import pytest
 from test_crawler import fake_site, fast_settings
@@ -110,6 +109,8 @@ def test_new_log_is_seeded_from_existing_real_reports(tmp_path):
     assert rows[0]["started_at"] == "2026-12-04T11:44:11Z"
 
 
-def test_seed_skips_the_current_runs_own_report():
-    rows = seed_rows(Path(PROJECT_ROOT / "reports"), exclude_run_date="2026-12-05")
+def test_seed_skips_the_current_runs_own_report(tmp_path):
+    for day in ("2026-12-04", "2026-12-05"):  # copies, so new bot runs can't break this test
+        shutil.copy(PROJECT_ROOT / "reports" / f"run_{day}.json", tmp_path)
+    rows = seed_rows(tmp_path, exclude_run_date="2026-12-05")
     assert [r["run_date"] for r in rows] == ["2026-12-04"]

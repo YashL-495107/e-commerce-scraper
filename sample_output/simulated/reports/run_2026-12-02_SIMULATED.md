@@ -4,8 +4,8 @@
 
 | Metric | Value |
 |---|---|
-| Rows scraped | 299 |
-| Rows clean | 299 |
+| Rows scraped | 300 |
+| Rows clean | 300 |
 | Rows dropped | 0 |
 | Duplicates removed | 0 |
 | Anomalies found | 1 |
@@ -17,15 +17,15 @@
 
 Compared with 2026-12-01:
 
-- `PRICE_CHANGE`: 14
-- `OUT_OF_STOCK`: 5
-- `BACK_IN_STOCK`: 3
+- `PRICE_CHANGE`: 13
+- `OUT_OF_STOCK`: 3
 
 ## Checks
 
 | Check | Result | Message |
 |---|---|---|
-| row_count | ✅ | 299 rows vs trailing average 299.7 over 3 run(s) (minimum allowed 209.8, max drop 30%) |
+| selector_health | ✅ | all key fields filled (checked product_id, title, price, stock on 300 rows) |
+| row_count | ✅ | 300 rows vs trailing average 300.0 over 1 run(s) (minimum allowed 210.0, max drop 30%) |
 
 ## Anomalies by flag
 

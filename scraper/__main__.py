@@ -58,6 +58,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     demo.add_argument("--days", type=int, default=5, help="simulated days after day 0")
     demo.add_argument("--seed", type=int, default=42, help="random seed (same seed = same output)")
+    demo.add_argument(
+        "--fail-day",
+        type=int,
+        default=3,
+        help="simulated day (1..days) with a broken-selector FAIL; 0 = no failing day",
+    )
     demo.add_argument("--config", type=Path, help="path to config.yaml")
 
     sheets = sub.add_parser(
@@ -119,12 +125,21 @@ def demo_replay(args, settings) -> int:
     from scraper.demo_replay import run_replay
 
     try:
-        res = run_replay(settings, args.source, args.out, days=args.days, seed=args.seed)
+        res = run_replay(
+            settings,
+            args.source,
+            args.out,
+            days=args.days,
+            seed=args.seed,
+            fail_day=args.fail_day or None,
+        )
     except Exception:
         log.exception("Demo replay failed")
         return EXIT_ERROR
     counts = res.all_changes["change_type"].value_counts().to_dict()
     log.info("SIMULATED change events over %d days: %s", res.days, counts)
+    if res.failed_dates:
+        log.info("SIMULATED FAIL day(s): %s", ", ".join(map(str, res.failed_dates)))
     return EXIT_OK
 
 

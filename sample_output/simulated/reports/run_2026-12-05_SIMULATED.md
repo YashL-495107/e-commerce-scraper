@@ -1,6 +1,6 @@
 ﻿> **SIMULATED DATA** — demo replay, not real site data.
 
-# Quality report — 2026-11-30 (UTC) — ✅ PASS
+# Quality report — 2026-12-05 (UTC) — ✅ PASS
 
 | Metric | Value |
 |---|---|
@@ -15,16 +15,19 @@
 
 ## Changes since previous run
 
-Compared with 2026-11-29:
+Compared with 2026-12-03:
 
-- `PRICE_CHANGE`: 13
-- `OUT_OF_STOCK`: 3
+- `PRICE_CHANGE`: 30
+- `OUT_OF_STOCK`: 9
+- `BACK_IN_STOCK`: 5
+- `NEW`: 1
 
 ## Checks
 
 | Check | Result | Message |
 |---|---|---|
-| row_count | ✅ | 300 rows vs trailing average 300.0 over 1 run(s) (minimum allowed 210.0, max drop 30%) |
+| selector_health | ✅ | all key fields filled (checked product_id, title, price, stock on 300 rows) |
+| row_count | ✅ | 300 rows vs trailing average 299.7 over 3 run(s) (minimum allowed 209.8, max drop 30%) |
 
 ## Anomalies by flag
 

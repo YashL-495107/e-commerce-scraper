@@ -4,13 +4,13 @@
   "finished_at": "2026-12-04T06:17:00Z",
   "duration_seconds": 0.0,
   "simulated": true,
-  "status": "PASS",
-  "pages_requested": 0,
-  "urls_found": 0,
+  "status": "FAIL",
+  "pages_requested": 299,
+  "urls_found": 299,
   "urls_skipped_by_robots": [],
   "fetch_errors": [],
-  "rows_scraped": 300,
-  "rows_clean": 300,
+  "rows_scraped": 299,
+  "rows_clean": 299,
   "rows_dropped": 0,
   "dropped_by_reason": {},
   "dropped": [],
@@ -21,7 +21,7 @@
     "title": 0.0,
     "brand": 1.0,
     "category": 0.0,
-    "price": 0.0,
+    "price": 0.7993,
     "currency": 0.0,
     "original_price": 1.0,
     "discount_pct": 1.0,
@@ -30,34 +30,1246 @@
     "rating": 0.0,
     "review_count": 0.0
   },
-  "anomalies_found": 1,
+  "anomalies_found": 240,
   "anomalies_by_flag": {
+    "missing_required:price": 239,
     "price_jump": 1
   },
   "anomalies": [
     {
-      "product_id": "394f6d30cafc3edb",
+      "product_id": "a897fe39b1053632",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "90fa61229261140a",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "6957f44c3847a760",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e00eb4fd7b871a48",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "4165285e1663650f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "2597b5a345f45e1b",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "1dfe412b8ac00530",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "0312262ecafa5a40",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "30a7f60cd76ca58c",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "ce6396b0f23f6ecc",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "3b1c02bac2a429e6",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "a34ba96d4081e6a4",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "deda3e61b9514b83",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "feb7cc7701ecf901",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e30f54cea9b38190",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "a18a4f574854aced",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "a22124811bfa8350",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "327f68a59745c102",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "5674a18a29a43ced",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "c2e46a2ee3b4a322",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "00bfed9e18bb36f3",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "9528d0948525bf5f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "c7d160c2c0de586f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "904208d6aa64b655",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "6258a1f6a6dcfe50",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "3c039985229453bf",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "9f6568e9c95f60b0",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "6be3beb0793a53e7",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "668fe56b17cfcd4f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "094b269567e1c300",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "19ed25f4641d5efd",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "be5cc846f45496fb",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "b4fd5943413e089a",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "b12b89017878a60d",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "acddfeab2a407640",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "8d455c7539795d2a",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "d170b5a0da46380e",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "7ae099f3898e0209",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "9a9d6e9bc555731e",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "09555be379ad9253",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "7858914fad68493c",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "51653ef291ab7ddc",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "709822d0b5bcb7f4",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "4eed62cf5f8d8edf",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "b5ea0b5dabed25a8",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "142d767a56a9254d",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "5ee94540d0749ea0",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "cedf82b5086e4691",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "7d385d34d12e60ff",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "31075275518532d7",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "0da9aa9d24677fc0",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "8c9e6bf2467d740d",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "acd86a5426e21ca0",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "a30b270e25489e5c",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "bd261725b99f5983",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "43c6a960757cf559",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "80cfab6bcff3a244",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "a3d2a4250807f1e9",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "7d6d2a6c0276f81b",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "87b0615b6e1f4d7b",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e6af5bf1163c1151",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "6f78a0d744c35456",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "c849f0b2f5d6a742",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "53a3d11bb568cc8b",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "d7310206583a54b6",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "0fa6dceead7ce47a",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e80f8e518b300dfe",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "7392c0032f92d816",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "9429b4d59c537af5",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "11809b1d323b3057",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "9ffa38d3b832433a",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "b757c0c361e689ce",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "784bc2279baa878d",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "fa9610a50a1bf149",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "72f9d5be3472d34e",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "460089f796fb3f82",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "b6ee99bcf06fc91f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "57e5a4d515c8ce44",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "7b75cc7f223791f4",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "228f74b74f3a08ae",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "18ad3ed896c7ce05",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e4f74c16de34d440",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "8d4eefad7a2b3915",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "a6f99b9e687f9d46",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "f2df3bb043a8abb0",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "9beb96a2300109d7",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "9e28048cea8d41f7",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "7add3f8e49ec0826",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "311c0dd0e354a33e",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "09b6cc87e62c2c58",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "7267864328ae8b9d",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "8754c83ab2a7ae71",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "bee3672891cca906",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "5ceb951f629700a2",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "74baabfc8fd84b38",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "6d5300b2d8f37e07",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "38d45839cb1c83c1",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "70ed59f194b3c556",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "8a380641491d43ed",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "f733e8c19d40ec2e",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "3a6fb983e2554023",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "842790dfaa937484",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "01d2001ac1e6f8a3",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e4ac92d89b946781",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "796c87ddbbaaf8c5",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "d7d6d50c1e3d0b81",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "590a9cccf7db9f7d",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "bc2a85fd35fdc7bd",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "37c0cb19713d8dda",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "623e1a180426039b",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "fd3a622648667296",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "3bebf34ee9330cbd",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "d6361d16212664ed",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "961f18db4f138211",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e98a4efa85070c2f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "790ef197c8f236f5",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "8ec14b1576cb7cb5",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e4c7f3487d17fd42",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "c7b5183f4d1d4efe",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "99ff4cc6491e8f5c",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e28e330cbdf01126",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "abeafe151a587d3b",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "eac1a180047ad54e",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "9287e238d7c3b06e",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e956d67c9bcc5809",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "dd047728de72ad62",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e7469e22b5bfb3e7",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "c99761a700ade23f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "ca71e72655bece85",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "2a70769cdc6eb8b8",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "1b33663ad7b95fd8",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "0e0dcc3339602b28",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "ad04ad9fc179fc5d",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "1c929cfd16b71907",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e656e280bc8edd56",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "b53db2271c9624f7",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "d9c643fa1fc57bdb",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "31001a1210623bd4",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "50b8f80311b31ede",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "cfeb1e1e0e695b58",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "a40723994f715420",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "caf4fe9311f1dc59",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "4aa03792b50f0b22",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "ba54932df84e8cea",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "fd8585283fc7d2d7",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "4ce91d31c1e57c33",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "d163dd6c352fbcd2",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "ce60436f52c5ee68",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "116a2fdc9a45bab0",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "8585760646e3aa2a",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "2f88b08bf0a0e367",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "edb3097e71330040",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "65d034adf80834b7",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "29c0025455f8c585",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "6ffb36aaeff1c81e",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "f6d967cdadc6fbd9",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "46c1530d7546ea6d",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "88c21fcd38e2486e",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "a57b1dcbd6849222",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "513271dadc1322ae",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "1f329c2e7d7de8bd",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "919e7cb2269a25d2",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "3f69e667a67e54d9",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "7edc0527cf782e19",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "47271d8e08b5d31c",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "05f7c6d9a4e582d3",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "7ebfa6c1bee69e1e",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "bb8245f52c7cce8f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "ffd54178acc9a6a5",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "d195e7f4ed697350",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "024387ca4cafd5cc",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "047097293bb4d1c0",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "3fb15ace50d6142b",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "2b5054a4192e9b06",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "44a10f1ac8ce822e",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "92275cedf6d8ee15",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "6a31307a81e8f3a8",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "4a1debca3135ff37",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "aba2db9afb1469c7",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "76c84daa539426e2",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "f0f38174a7e689a3",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "34c0d7c4ee5650af",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "08b2f71d93836313",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "6875c5657661b2fb",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e9906e2f0d189745",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "081305e6df719dff",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "1528279aec1f3dce",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "00c4543ec6bd25b4",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "012094e90a4b908d",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "6bdd909329435e80",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "52cf2a5933ec5d8f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "4e812d32d64e2431",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "f21effc079a2b38a",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "2d88a31f325dfd3b",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "4881cc53f6c8892f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "992974ba6a0536ea",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "ddc8340dabc8641b",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "847935fc68707426",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "a86972014275e072",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "3d76bc83c6b644c9",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "6edacfd1f8ebb9eb",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "dc6f688b82e42a5b",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "923831a05c9f91f7",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "1b8187fa4bf6ab05",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "0c7b9cf2b7662b65",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "2d1e337aaf341858",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "4c8b7540409da4ac",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "ac8e3949d284e9a9",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "fe44cc816576c652",
       "flag": "price_jump",
-      "detail": "35.43 -> 56.85 (+60.5%)"
+      "detail": "26.41 -> 43.15 (+63.4%)"
+    },
+    {
+      "product_id": "3edcccc4f341fb1a",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "a278db6b2b09cf9f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "394f6d30cafc3edb",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "830fb3967c74866d",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "f9705c362f070608",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "85b2176b3b194030",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "31e2e2d9cca3778f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "a6454e329f872b78",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "aa35446aab16017f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "af58a74e4b2a23a0",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "8ecf0356a3878811",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "e34efcc824685332",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "02b74068fa98d8a4",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "132ec5e8c984adef",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "71e36f33981ddb74",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "727bf2b86b19ad88",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "cc82685d9f49bc2c",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "137b0b2775701e11",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "caa2e5b3fb1b2d4c",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "47d47155e89c8be7",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "b96fc7a0ea7d4b45",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "5b43cae640f2338a",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "d512871626a5e588",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "a10c7515834240f3",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "adb5f51c2e2ab13f",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "24af96df0bafb925",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "17fb5a88180f9904",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "708345c9897fd7c5",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "245e6bf08b8d2955",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "b8a8ff84233f0570",
+      "flag": "missing_required:price",
+      "detail": ""
+    },
+    {
+      "product_id": "6b6cd77fbc91b7a6",
+      "flag": "missing_required:price",
+      "detail": ""
     }
   ],
   "prev_run_date": "2026-12-03",
   "changes_by_type": {
-    "PRICE_CHANGE": 17,
-    "BACK_IN_STOCK": 5,
-    "OUT_OF_STOCK": 3
+    "OUT_OF_STOCK": 5,
+    "PRICE_CHANGE": 3,
+    "BACK_IN_STOCK": 3
   },
   "checks": [
     {
+      "name": "selector_health",
+      "passed": false,
+      "message": "site layout probably changed — broken selectors: price (detail.price = 'div.product_main p.price_color') empty in 80% of 299 rows",
+      "details": {
+        "empty_ratio": {
+          "product_id": 0.0,
+          "title": 0.0,
+          "price": 0.7993,
+          "stock": 0.0
+        },
+        "broken": [
+          "price"
+        ]
+      }
+    },
+    {
       "name": "row_count",
       "passed": true,
-      "message": "300 rows vs trailing average 299.6 over 5 run(s) (minimum allowed 209.7, max drop 30%)",
+      "message": "299 rows vs trailing average 299.7 over 3 run(s) (minimum allowed 209.8, max drop 30%)",
       "details": {
         "mode": "short_history",
-        "rows": 300,
-        "runs_compared": 5,
-        "trailing_average": 299.6,
-        "minimum_allowed": 209.72
+        "rows": 299,
+        "runs_compared": 3,
+        "trailing_average": 299.67,
+        "minimum_allowed": 209.77
       }
     }
   ]

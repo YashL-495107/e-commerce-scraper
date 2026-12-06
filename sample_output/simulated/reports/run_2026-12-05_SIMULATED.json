@@ -1,0 +1,78 @@
+{
+  "run_date": "2026-12-05",
+  "started_at": "2026-12-05T06:17:00Z",
+  "finished_at": "2026-12-05T06:17:00Z",
+  "duration_seconds": 0.0,
+  "simulated": true,
+  "status": "PASS",
+  "pages_requested": 300,
+  "urls_found": 300,
+  "urls_skipped_by_robots": [],
+  "fetch_errors": [],
+  "rows_scraped": 300,
+  "rows_clean": 300,
+  "rows_dropped": 0,
+  "dropped_by_reason": {},
+  "dropped": [],
+  "duplicates_removed": 0,
+  "null_rate": {
+    "product_id": 0.0,
+    "url": 0.0,
+    "title": 0.0,
+    "brand": 1.0,
+    "category": 0.0,
+    "price": 0.0,
+    "currency": 0.0,
+    "original_price": 1.0,
+    "discount_pct": 1.0,
+    "stock_status": 0.0,
+    "stock_qty": 0.0,
+    "rating": 0.0,
+    "review_count": 0.0
+  },
+  "anomalies_found": 1,
+  "anomalies_by_flag": {
+    "price_jump": 1
+  },
+  "anomalies": [
+    {
+      "product_id": "fe44cc816576c652",
+      "flag": "price_jump",
+      "detail": "26.41 -> 40.89 (+54.8%)"
+    }
+  ],
+  "prev_run_date": "2026-12-03",
+  "changes_by_type": {
+    "PRICE_CHANGE": 30,
+    "OUT_OF_STOCK": 9,
+    "BACK_IN_STOCK": 5,
+    "NEW": 1
+  },
+  "checks": [
+    {
+      "name": "selector_health",
+      "passed": true,
+      "message": "all key fields filled (checked product_id, title, price, stock on 300 rows)",
+      "details": {
+        "empty_ratio": {
+          "product_id": 0.0,
+          "title": 0.0,
+          "price": 0.0,
+          "stock": 0.0
+        }
+      }
+    },
+    {
+      "name": "row_count",
+      "passed": true,
+      "message": "300 rows vs trailing average 299.7 over 3 run(s) (minimum allowed 209.8, max drop 30%)",
+      "details": {
+        "mode": "short_history",
+        "rows": 300,
+        "runs_compared": 3,
+        "trailing_average": 299.67,
+        "minimum_allowed": 209.77
+      }
+    }
+  ]
+}
