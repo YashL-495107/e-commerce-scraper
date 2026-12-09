@@ -1,4 +1,4 @@
-﻿# Quality report — 2026-12-08 (UTC) — ✅ PASS
+﻿# Quality report — 2026-12-09 (UTC) — ✅ PASS
 
 | Metric | Value |
 |---|---|
@@ -9,18 +9,18 @@
 | Anomalies found | 0 |
 | Fetch errors | 0 |
 | URLs skipped by robots.txt | 0 |
-| Duration | 211.1s |
+| Duration | 213.4s |
 
 ## Changes since previous run
 
-No changes since 2026-12-07.
+No changes since 2026-12-08.
 
 ## Checks
 
 | Check | Result | Message |
 |---|---|---|
 | selector_health | ✅ | all key fields filled (checked product_id, title, price, stock on 300 rows) |
-| row_count | ✅ | 300 rows vs trailing average 300.0 over 4 run(s) (minimum allowed 210.0, max drop 30%) |
+| row_count | ✅ | 300 rows vs trailing average 300.0 over 5 run(s) (minimum allowed 210.0, max drop 30%) |
 
 ## Null rate per field (fields not listed are 100% filled)
 
