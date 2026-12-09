@@ -1,581 +1,581 @@
 ﻿run_date,department_code,department,region,category,rows,priced,out_of_stock,price_min,price_median,price_mean,price_max
-2026-12-07,01,Ain,Auvergne-Rhône-Alpes,E10,95,88,7,1.845,1.902,1.924,2.307
-2026-12-07,01,Ain,Auvergne-Rhône-Alpes,E85,48,42,6,0.815,0.858,0.901,1.5
-2026-12-07,01,Ain,Auvergne-Rhône-Alpes,GPLc,16,6,10,1.02,1.134,1.122,1.176
-2026-12-07,01,Ain,Auvergne-Rhône-Alpes,Gazole,122,120,2,1.906,2.023,2.05,2.299
-2026-12-07,01,Ain,Auvergne-Rhône-Alpes,SP95,43,42,1,1.899,1.99,1.987,2.179
-2026-12-07,01,Ain,Auvergne-Rhône-Alpes,SP98,104,103,1,1.943,1.994,2.019,2.457
-2026-12-07,02,Aisne,Hauts-de-France,E10,72,67,5,1.833,1.9,1.925,2.219
-2026-12-07,02,Aisne,Hauts-de-France,E85,51,45,6,0.78,0.858,0.881,1.089
-2026-12-07,02,Aisne,Hauts-de-France,GPLc,26,18,8,1.039,1.09,1.116,1.177
-2026-12-07,02,Aisne,Hauts-de-France,Gazole,90,89,1,1.934,1.999,2.046,2.329
-2026-12-07,02,Aisne,Hauts-de-France,SP95,33,24,9,1.916,1.964,1.986,2.209
-2026-12-07,02,Aisne,Hauts-de-France,SP98,77,70,7,1.949,1.99,2.026,2.329
-2026-12-07,03,Allier,Auvergne-Rhône-Alpes,E10,65,60,5,1.844,1.934,1.946,2.199
-2026-12-07,03,Allier,Auvergne-Rhône-Alpes,E85,29,25,4,0.809,0.86,0.9,1.187
-2026-12-07,03,Allier,Auvergne-Rhône-Alpes,GPLc,16,11,5,0.999,1.099,1.098,1.204
-2026-12-07,03,Allier,Auvergne-Rhône-Alpes,Gazole,81,77,4,1.929,2.019,2.041,2.405
-2026-12-07,03,Allier,Auvergne-Rhône-Alpes,SP95,27,23,4,1.97,1.998,2.007,2.099
-2026-12-07,03,Allier,Auvergne-Rhône-Alpes,SP98,70,65,5,1.959,2.023,2.045,2.309
-2026-12-07,04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,E10,42,42,0,1.869,1.914,1.938,2.169
-2026-12-07,04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,E85,23,22,1,0.814,0.859,0.93,1.949
-2026-12-07,04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,GPLc,11,7,4,1.049,1.069,1.107,1.179
-2026-12-07,04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,Gazole,56,55,1,1.896,2.015,2.066,2.5
-2026-12-07,04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,SP95,18,14,4,1.959,1.99,2.006,2.22
-2026-12-07,04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,SP98,45,41,4,1.953,1.999,2.028,2.239
-2026-12-07,05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,E10,34,32,2,1.882,1.899,1.913,2.05
-2026-12-07,05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,E85,19,16,3,0.839,0.903,0.963,1.99
-2026-12-07,05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,GPLc,9,4,5,1.039,1.074,1.087,1.16
-2026-12-07,05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,Gazole,43,42,1,1.988,2.003,2.052,2.52
-2026-12-07,05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,SP95,22,17,5,1.884,1.998,2.019,2.36
-2026-12-07,05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,SP98,35,33,2,1.989,1.999,2.028,2.39
-2026-12-07,06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,E10,130,124,6,1.834,1.928,1.938,2.278
-2026-12-07,06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,E85,74,61,13,0.799,0.899,0.912,1.21
-2026-12-07,06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,GPLc,28,11,17,0.952,1.098,1.069,1.189
-2026-12-07,06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,Gazole,145,143,2,1.948,2.079,2.088,2.649
-2026-12-07,06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,SP95,39,24,15,1.899,2.043,2.054,2.298
-2026-12-07,06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,SP98,129,123,6,1.954,2.015,2.044,2.549
-2026-12-07,07,Ardèche,Auvergne-Rhône-Alpes,E10,52,50,2,1.844,1.899,1.908,1.999
-2026-12-07,07,Ardèche,Auvergne-Rhône-Alpes,E85,29,27,2,0.748,0.858,0.866,0.947
-2026-12-07,07,Ardèche,Auvergne-Rhône-Alpes,GPLc,10,7,3,1.064,1.111,1.094,1.111
-2026-12-07,07,Ardèche,Auvergne-Rhône-Alpes,Gazole,72,71,1,1.899,1.999,2.028,2.191
-2026-12-07,07,Ardèche,Auvergne-Rhône-Alpes,SP95,35,30,5,1.929,1.982,1.978,2.065
-2026-12-07,07,Ardèche,Auvergne-Rhône-Alpes,SP98,58,55,3,1.954,1.999,2.015,2.289
-2026-12-07,08,Ardennes,Grand Est,E10,36,33,3,1.856,1.909,1.918,2.041
-2026-12-07,08,Ardennes,Grand Est,E85,20,17,3,0.834,0.846,0.882,1.059
-2026-12-07,08,Ardennes,Grand Est,GPLc,11,4,7,0.978,0.989,0.989,0.999
-2026-12-07,08,Ardennes,Grand Est,Gazole,49,48,1,1.916,2.029,2.055,2.28
-2026-12-07,08,Ardennes,Grand Est,SP95,21,17,4,1.885,1.974,1.982,2.25
-2026-12-07,08,Ardennes,Grand Est,SP98,42,37,5,1.948,2.017,2.034,2.176
-2026-12-07,09,Ariège,Occitanie,E10,30,28,2,1.86,1.92,1.934,2.269
-2026-12-07,09,Ariège,Occitanie,E85,20,20,0,0.818,0.883,0.894,0.995
-2026-12-07,09,Ariège,Occitanie,GPLc,4,3,1,1.095,1.095,1.096,1.097
-2026-12-07,09,Ariège,Occitanie,Gazole,34,34,0,1.907,2.022,2.035,2.324
-2026-12-07,09,Ariège,Occitanie,SP95,12,11,1,1.86,1.972,1.973,2.07
-2026-12-07,09,Ariège,Occitanie,SP98,29,29,0,1.97,2.009,2.043,2.389
-2026-12-07,10,Aube,Grand Est,E10,52,47,5,1.83,1.919,1.919,2.024
-2026-12-07,10,Aube,Grand Est,E85,29,27,2,0.823,0.858,0.882,1.059
-2026-12-07,10,Aube,Grand Est,GPLc,9,6,3,0.999,1.11,1.265,2.12
-2026-12-07,10,Aube,Grand Est,Gazole,72,66,6,1.929,2.035,2.054,2.319
-2026-12-07,10,Aube,Grand Est,SP95,31,26,5,1.929,1.99,2.017,2.199
-2026-12-07,10,Aube,Grand Est,SP98,59,54,5,1.927,1.999,2.026,2.499
-2026-12-07,11,Aude,Occitanie,E10,72,69,3,1.853,1.909,1.934,2.089
-2026-12-07,11,Aude,Occitanie,E85,49,47,2,0.79,0.896,0.907,1.129
-2026-12-07,11,Aude,Occitanie,GPLc,20,15,5,1.045,1.111,1.133,1.195
-2026-12-07,11,Aude,Occitanie,Gazole,86,85,1,1.935,2.013,2.063,2.484
-2026-12-07,11,Aude,Occitanie,SP95,29,20,9,1.919,1.979,2.015,2.364
-2026-12-07,11,Aude,Occitanie,SP98,68,66,2,1.956,2.0,2.047,2.376
-2026-12-07,12,Aveyron,Occitanie,E10,56,55,1,1.851,1.9,1.92,2.099
-2026-12-07,12,Aveyron,Occitanie,E85,28,27,1,0.839,0.898,0.904,1.07
-2026-12-07,12,Aveyron,Occitanie,GPLc,10,8,2,1.069,1.079,1.095,1.159
-2026-12-07,12,Aveyron,Occitanie,Gazole,88,88,0,1.963,2.038,2.052,2.395
-2026-12-07,12,Aveyron,Occitanie,SP95,49,48,1,1.917,1.974,1.981,2.216
-2026-12-07,12,Aveyron,Occitanie,SP98,61,59,2,1.974,1.999,2.038,2.367
-2026-12-07,13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,E10,240,233,7,1.825,1.899,1.92,2.449
-2026-12-07,13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,E85,145,132,13,0.72,0.899,0.89,1.059
-2026-12-07,13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,GPLc,52,29,23,0.959,1.099,1.093,1.185
-2026-12-07,13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,Gazole,275,271,4,1.887,2.039,2.05,2.399
-2026-12-07,13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,SP95,70,52,18,1.845,1.979,1.99,2.279
-2026-12-07,13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,SP98,235,216,19,1.919,1.998,2.02,2.309
-2026-12-07,14,Calvados,Normandie,E10,97,92,5,1.824,1.899,1.915,2.07
-2026-12-07,14,Calvados,Normandie,E85,47,42,5,0.786,0.864,0.881,1.23
-2026-12-07,14,Calvados,Normandie,GPLc,31,20,11,0.98,1.069,1.073,1.176
-2026-12-07,14,Calvados,Normandie,Gazole,119,118,1,1.912,1.999,2.019,2.222
-2026-12-07,14,Calvados,Normandie,SP95,44,36,8,1.917,1.96,1.965,2.04
-2026-12-07,14,Calvados,Normandie,SP98,103,97,6,1.934,1.99,2.005,2.2
-2026-12-07,15,Cantal,Auvergne-Rhône-Alpes,E10,29,27,2,1.866,1.918,1.948,2.178
-2026-12-07,15,Cantal,Auvergne-Rhône-Alpes,E85,16,15,1,0.79,0.858,0.863,0.949
-2026-12-07,15,Cantal,Auvergne-Rhône-Alpes,GPLc,5,5,0,1.09,1.09,1.122,1.199
-2026-12-07,15,Cantal,Auvergne-Rhône-Alpes,Gazole,52,49,3,1.964,2.047,2.065,2.29
-2026-12-07,15,Cantal,Auvergne-Rhône-Alpes,SP95,36,32,4,1.932,1.989,2.011,2.33
-2026-12-07,15,Cantal,Auvergne-Rhône-Alpes,SP98,34,34,0,1.979,2.072,2.072,2.39
-2026-12-07,16,Charente,Nouvelle-Aquitaine,E10,57,54,3,1.819,1.879,1.895,2.049
-2026-12-07,16,Charente,Nouvelle-Aquitaine,E85,34,30,4,0.779,0.848,0.841,0.923
-2026-12-07,16,Charente,Nouvelle-Aquitaine,GPLc,12,9,3,0.98,1.087,1.071,1.176
-2026-12-07,16,Charente,Nouvelle-Aquitaine,Gazole,67,66,1,1.881,1.989,2.032,2.49
-2026-12-07,16,Charente,Nouvelle-Aquitaine,SP95,23,16,7,1.899,1.999,2.078,2.333
-2026-12-07,16,Charente,Nouvelle-Aquitaine,SP98,58,58,0,1.929,1.988,2.023,2.399
-2026-12-07,17,Charente-Maritime,Nouvelle-Aquitaine,E10,97,94,3,1.814,1.877,1.899,2.245
-2026-12-07,17,Charente-Maritime,Nouvelle-Aquitaine,E85,53,50,3,0.743,0.839,0.837,1.094
-2026-12-07,17,Charente-Maritime,Nouvelle-Aquitaine,GPLc,28,23,5,0.995,1.098,1.095,1.259
-2026-12-07,17,Charente-Maritime,Nouvelle-Aquitaine,Gazole,118,115,3,1.878,1.979,2.004,2.294
-2026-12-07,17,Charente-Maritime,Nouvelle-Aquitaine,SP95,33,25,8,1.875,1.948,1.95,2.09
-2026-12-07,17,Charente-Maritime,Nouvelle-Aquitaine,SP98,107,105,2,1.911,1.989,2.005,2.395
-2026-12-07,18,Cher,Centre-Val de Loire,E10,49,45,4,1.864,1.899,1.93,2.16
-2026-12-07,18,Cher,Centre-Val de Loire,E85,21,19,2,0.839,0.858,0.866,0.99
-2026-12-07,18,Cher,Centre-Val de Loire,GPLc,8,4,4,1.088,1.147,1.143,1.189
-2026-12-07,18,Cher,Centre-Val de Loire,Gazole,63,59,4,1.929,2.029,2.05,2.329
-2026-12-07,18,Cher,Centre-Val de Loire,SP95,26,20,6,1.94,1.99,2.004,2.078
-2026-12-07,18,Cher,Centre-Val de Loire,SP98,55,49,6,1.966,2.019,2.057,2.494
-2026-12-07,19,Corrèze,Nouvelle-Aquitaine,E10,50,49,1,1.839,1.914,1.916,2.099
-2026-12-07,19,Corrèze,Nouvelle-Aquitaine,E85,23,21,2,0.814,0.859,0.881,1.059
-2026-12-07,19,Corrèze,Nouvelle-Aquitaine,GPLc,8,5,3,1.064,1.099,1.118,1.166
-2026-12-07,19,Corrèze,Nouvelle-Aquitaine,Gazole,63,63,0,1.95,2.019,2.055,2.42
-2026-12-07,19,Corrèze,Nouvelle-Aquitaine,SP95,22,20,2,1.899,1.977,1.986,2.23
-2026-12-07,19,Corrèze,Nouvelle-Aquitaine,SP98,52,50,2,1.919,1.997,2.022,2.299
-2026-12-07,21,Côte-d'Or,Bourgogne-Franche-Comté,E10,90,85,5,1.859,1.929,1.945,2.3
-2026-12-07,21,Côte-d'Or,Bourgogne-Franche-Comté,E85,46,40,6,0.83,0.899,0.915,1.099
-2026-12-07,21,Côte-d'Or,Bourgogne-Franche-Comté,GPLc,24,13,11,0.969,1.114,1.098,1.289
-2026-12-07,21,Côte-d'Or,Bourgogne-Franche-Comté,Gazole,125,121,4,1.965,2.049,2.071,2.439
-2026-12-07,21,Côte-d'Or,Bourgogne-Franche-Comté,SP95,52,43,9,1.939,2.049,2.026,2.137
-2026-12-07,21,Côte-d'Or,Bourgogne-Franche-Comté,SP98,102,98,4,1.969,2.019,2.051,2.42
-2026-12-07,22,Côtes-d'Armor,Bretagne,E10,91,87,4,1.814,1.869,1.879,2.099
-2026-12-07,22,Côtes-d'Armor,Bretagne,E85,42,39,3,0.768,0.859,0.868,1.072
-2026-12-07,22,Côtes-d'Armor,Bretagne,GPLc,21,15,6,0.969,1.029,1.023,1.099
-2026-12-07,22,Côtes-d'Armor,Bretagne,Gazole,114,110,4,1.888,1.98,1.997,2.259
-2026-12-07,22,Côtes-d'Armor,Bretagne,SP95,41,37,4,1.889,1.935,1.943,2.07
-2026-12-07,22,Côtes-d'Armor,Bretagne,SP98,100,96,4,1.919,1.969,1.985,2.349
-2026-12-07,23,Creuse,Nouvelle-Aquitaine,E10,26,26,0,1.866,1.934,1.946,2.069
-2026-12-07,23,Creuse,Nouvelle-Aquitaine,E85,12,11,1,0.809,0.858,0.868,0.949
-2026-12-07,23,Creuse,Nouvelle-Aquitaine,GPLc,3,3,0,1.049,1.049,1.059,1.079
-2026-12-07,23,Creuse,Nouvelle-Aquitaine,Gazole,33,33,0,1.969,2.049,2.069,2.256
-2026-12-07,23,Creuse,Nouvelle-Aquitaine,SP95,14,13,1,1.91,1.985,1.991,2.1
-2026-12-07,23,Creuse,Nouvelle-Aquitaine,SP98,23,22,1,1.981,2.042,2.068,2.207
-2026-12-07,24,Dordogne,Nouvelle-Aquitaine,E10,69,69,0,1.816,1.885,1.9,2.029
-2026-12-07,24,Dordogne,Nouvelle-Aquitaine,E85,36,32,4,0.834,0.858,0.871,0.999
-2026-12-07,24,Dordogne,Nouvelle-Aquitaine,GPLc,19,11,8,0.999,1.019,1.041,1.137
-2026-12-07,24,Dordogne,Nouvelle-Aquitaine,Gazole,99,98,1,1.879,1.998,2.031,2.299
-2026-12-07,24,Dordogne,Nouvelle-Aquitaine,SP95,49,42,7,1.879,1.952,1.972,2.259
-2026-12-07,24,Dordogne,Nouvelle-Aquitaine,SP98,84,83,1,1.899,1.99,2.014,2.325
-2026-12-07,25,Doubs,Bourgogne-Franche-Comté,E10,78,68,10,1.864,1.929,1.945,2.099
-2026-12-07,25,Doubs,Bourgogne-Franche-Comté,E85,44,38,6,0.744,0.869,0.879,1.053
-2026-12-07,25,Doubs,Bourgogne-Franche-Comté,GPLc,17,8,9,1.036,1.099,1.077,1.099
-2026-12-07,25,Doubs,Bourgogne-Franche-Comté,Gazole,103,95,8,1.929,2.044,2.052,2.32
-2026-12-07,25,Doubs,Bourgogne-Franche-Comté,SP95,48,43,5,1.939,1.999,2.024,2.22
-2026-12-07,25,Doubs,Bourgogne-Franche-Comté,SP98,81,73,8,1.975,2.049,2.066,2.259
-2026-12-07,26,Drôme,Auvergne-Rhône-Alpes,E10,97,94,3,1.844,1.898,1.926,2.277
-2026-12-07,26,Drôme,Auvergne-Rhône-Alpes,E85,64,60,4,0.799,0.867,0.884,1.089
-2026-12-07,26,Drôme,Auvergne-Rhône-Alpes,GPLc,31,24,7,1.039,1.094,1.111,1.189
-2026-12-07,26,Drôme,Auvergne-Rhône-Alpes,Gazole,119,117,2,1.899,2.027,2.047,2.33
-2026-12-07,26,Drôme,Auvergne-Rhône-Alpes,SP95,39,33,6,1.929,1.969,1.98,2.178
-2026-12-07,26,Drôme,Auvergne-Rhône-Alpes,SP98,94,92,2,1.95,1.999,2.035,2.427
-2026-12-07,27,Eure,Normandie,E10,86,83,3,1.814,1.899,1.905,2.069
-2026-12-07,27,Eure,Normandie,E85,57,51,6,0.809,0.858,0.882,1.149
-2026-12-07,27,Eure,Normandie,GPLc,20,18,2,0.999,1.047,1.069,1.215
-2026-12-07,27,Eure,Normandie,Gazole,97,96,1,1.899,1.989,2.001,2.199
-2026-12-07,27,Eure,Normandie,SP95,22,19,3,1.86,1.969,1.978,2.185
-2026-12-07,27,Eure,Normandie,SP98,93,89,4,1.919,1.989,1.996,2.169
-2026-12-07,28,Eure-et-Loir,Centre-Val de Loire,E10,68,66,2,1.813,1.889,1.925,2.256
-2026-12-07,28,Eure-et-Loir,Centre-Val de Loire,E85,29,28,1,0.839,0.859,0.881,0.995
-2026-12-07,28,Eure-et-Loir,Centre-Val de Loire,GPLc,15,8,7,0.999,1.029,1.062,1.259
-2026-12-07,28,Eure-et-Loir,Centre-Val de Loire,Gazole,77,75,2,1.891,1.99,2.024,2.329
-2026-12-07,28,Eure-et-Loir,Centre-Val de Loire,SP95,24,20,4,1.878,1.938,1.94,1.995
-2026-12-07,28,Eure-et-Loir,Centre-Val de Loire,SP98,72,69,3,1.914,1.982,2.013,2.406
-2026-12-07,29,Finistère,Bretagne,E10,113,108,5,1.824,1.869,1.874,2.069
-2026-12-07,29,Finistère,Bretagne,E85,49,45,4,0.799,0.858,0.863,0.935
-2026-12-07,29,Finistère,Bretagne,GPLc,24,19,5,0.99,1.02,1.039,1.199
-2026-12-07,29,Finistère,Bretagne,Gazole,144,142,2,1.899,1.975,1.99,2.199
-2026-12-07,29,Finistère,Bretagne,SP95,76,68,8,1.859,1.919,1.93,2.106
-2026-12-07,29,Finistère,Bretagne,SP98,116,114,2,1.919,1.974,1.986,2.279
-2026-12-07,2A,Corse-du-Sud,Corse,E10,3,0,3,,,,
-2026-12-07,2A,Corse-du-Sud,Corse,E85,2,0,2,,,,
-2026-12-07,2A,Corse-du-Sud,Corse,GPLc,6,5,1,1.38,1.409,1.402,1.42
-2026-12-07,2A,Corse-du-Sud,Corse,Gazole,59,59,0,2.105,2.175,2.168,2.321
-2026-12-07,2A,Corse-du-Sud,Corse,SP95,59,59,0,1.92,1.985,2.002,2.21
-2026-12-07,2A,Corse-du-Sud,Corse,SP98,1,0,1,,,,
-2026-12-07,2B,Haute-Corse,Corse,E10,3,0,3,,,,
-2026-12-07,2B,Haute-Corse,Corse,E85,3,0,3,,,,
-2026-12-07,2B,Haute-Corse,Corse,GPLc,10,7,3,1.3,1.35,1.353,1.394
-2026-12-07,2B,Haute-Corse,Corse,Gazole,66,66,0,2.06,2.17,2.158,2.23
-2026-12-07,2B,Haute-Corse,Corse,SP95,66,66,0,1.94,1.99,1.991,2.19
-2026-12-07,2B,Haute-Corse,Corse,SP98,4,0,4,,,,
-2026-12-07,30,Gard,Occitanie,E10,108,104,4,1.844,1.899,1.92,2.144
-2026-12-07,30,Gard,Occitanie,E85,71,66,5,0.819,0.862,0.876,1.059
-2026-12-07,30,Gard,Occitanie,GPLc,28,18,10,0.995,1.104,1.111,1.22
-2026-12-07,30,Gard,Occitanie,Gazole,138,130,8,1.949,1.999,2.039,2.333
-2026-12-07,30,Gard,Occitanie,SP95,55,39,16,1.911,1.979,1.992,2.21
-2026-12-07,30,Gard,Occitanie,SP98,110,105,5,1.957,1.999,2.032,2.38
-2026-12-07,31,Haute-Garonne,Occitanie,E10,174,165,9,1.833,1.895,1.914,2.216
-2026-12-07,31,Haute-Garonne,Occitanie,E85,122,109,13,0.791,0.858,0.886,1.039
-2026-12-07,31,Haute-Garonne,Occitanie,GPLc,60,39,21,0.989,1.099,1.088,1.199
-2026-12-07,31,Haute-Garonne,Occitanie,Gazole,191,189,2,1.929,1.999,2.033,2.24
-2026-12-07,31,Haute-Garonne,Occitanie,SP95,52,40,12,1.915,1.96,1.974,2.19
-2026-12-07,31,Haute-Garonne,Occitanie,SP98,175,155,20,1.939,1.995,2.012,2.366
-2026-12-07,32,Gers,Occitanie,E10,38,37,1,1.867,1.919,1.928,2.06
-2026-12-07,32,Gers,Occitanie,E85,16,14,2,0.839,0.867,0.903,1.099
-2026-12-07,32,Gers,Occitanie,GPLc,10,7,3,0.999,1.11,1.109,1.24
-2026-12-07,32,Gers,Occitanie,Gazole,49,48,1,1.965,2.04,2.055,2.25
-2026-12-07,32,Gers,Occitanie,SP95,22,15,7,1.939,1.99,1.975,1.999
-2026-12-07,32,Gers,Occitanie,SP98,37,36,1,1.964,2.019,2.039,2.349
-2026-12-07,33,Gironde,Nouvelle-Aquitaine,E10,196,186,10,1.813,1.879,1.905,2.25
-2026-12-07,33,Gironde,Nouvelle-Aquitaine,E85,109,104,5,0.73,0.847,0.849,1.151
-2026-12-07,33,Gironde,Nouvelle-Aquitaine,GPLc,58,37,21,0.979,1.052,1.075,1.331
-2026-12-07,33,Gironde,Nouvelle-Aquitaine,Gazole,228,221,7,1.893,1.999,2.028,2.43
-2026-12-07,33,Gironde,Nouvelle-Aquitaine,SP95,82,67,15,1.879,1.942,1.957,2.24
-2026-12-07,33,Gironde,Nouvelle-Aquitaine,SP98,201,189,12,1.919,1.989,2.012,2.499
-2026-12-07,34,Hérault,Occitanie,E10,146,142,4,1.833,1.894,1.914,2.273
-2026-12-07,34,Hérault,Occitanie,E85,89,82,7,0.66,0.862,0.883,1.099
-2026-12-07,34,Hérault,Occitanie,GPLc,39,27,12,1.059,1.099,1.107,1.206
-2026-12-07,34,Hérault,Occitanie,Gazole,163,160,3,1.945,2.019,2.04,2.29
-2026-12-07,34,Hérault,Occitanie,SP95,42,32,10,1.906,1.969,1.968,2.099
-2026-12-07,34,Hérault,Occitanie,SP98,143,135,8,1.929,1.994,2.019,2.423
-2026-12-07,35,Ille-et-Vilaine,Bretagne,E10,126,116,10,1.829,1.879,1.898,2.269
-2026-12-07,35,Ille-et-Vilaine,Bretagne,E85,69,64,5,0.749,0.858,0.852,1.059
-2026-12-07,35,Ille-et-Vilaine,Bretagne,GPLc,38,25,13,0.929,0.999,1.02,1.176
-2026-12-07,35,Ille-et-Vilaine,Bretagne,Gazole,146,141,5,1.939,1.988,2.019,2.43
-2026-12-07,35,Ille-et-Vilaine,Bretagne,SP95,55,48,7,1.879,1.95,1.948,2.1
-2026-12-07,35,Ille-et-Vilaine,Bretagne,SP98,128,116,12,1.928,1.979,1.991,2.329
-2026-12-07,36,Indre,Centre-Val de Loire,E10,38,36,2,1.852,1.923,1.926,2.139
-2026-12-07,36,Indre,Centre-Val de Loire,E85,17,17,0,0.839,0.919,0.952,1.292
-2026-12-07,36,Indre,Centre-Val de Loire,GPLc,7,3,4,1.039,1.039,1.055,1.086
-2026-12-07,36,Indre,Centre-Val de Loire,Gazole,48,47,1,1.989,2.019,2.049,2.3
-2026-12-07,36,Indre,Centre-Val de Loire,SP95,24,21,3,1.91,1.967,1.967,2.009
-2026-12-07,36,Indre,Centre-Val de Loire,SP98,42,37,5,1.96,2.004,2.013,2.129
-2026-12-07,37,Indre-et-Loire,Centre-Val de Loire,E10,71,58,13,1.833,1.899,1.916,2.199
-2026-12-07,37,Indre-et-Loire,Centre-Val de Loire,E85,37,34,3,0.839,0.869,0.882,1.059
-2026-12-07,37,Indre-et-Loire,Centre-Val de Loire,GPLc,21,16,5,0.999,1.064,1.088,1.199
-2026-12-07,37,Indre-et-Loire,Centre-Val de Loire,Gazole,92,87,5,1.929,1.994,2.025,2.299
-2026-12-07,37,Indre-et-Loire,Centre-Val de Loire,SP95,38,33,5,1.879,1.97,1.969,2.099
-2026-12-07,37,Indre-et-Loire,Centre-Val de Loire,SP98,85,74,11,1.927,1.99,2.009,2.379
-2026-12-07,38,Isère,Auvergne-Rhône-Alpes,E10,164,158,6,1.839,1.899,1.921,2.307
-2026-12-07,38,Isère,Auvergne-Rhône-Alpes,E85,88,77,11,0.699,0.859,0.891,1.089
-2026-12-07,38,Isère,Auvergne-Rhône-Alpes,GPLc,35,23,12,0.939,1.01,1.05,1.189
-2026-12-07,38,Isère,Auvergne-Rhône-Alpes,Gazole,191,187,4,1.898,2.017,2.046,2.414
-2026-12-07,38,Isère,Auvergne-Rhône-Alpes,SP95,59,43,16,1.853,1.983,1.982,2.239
-2026-12-07,38,Isère,Auvergne-Rhône-Alpes,SP98,171,163,8,1.93,1.999,2.023,2.457
-2026-12-07,39,Jura,Bourgogne-Franche-Comté,E10,54,46,8,1.845,1.919,1.934,2.149
-2026-12-07,39,Jura,Bourgogne-Franche-Comté,E85,27,23,4,0.819,0.899,0.898,0.999
-2026-12-07,39,Jura,Bourgogne-Franche-Comté,GPLc,15,13,2,1.01,1.097,1.108,1.204
-2026-12-07,39,Jura,Bourgogne-Franche-Comté,Gazole,77,72,5,1.96,2.057,2.077,2.499
-2026-12-07,39,Jura,Bourgogne-Franche-Comté,SP95,33,26,7,1.889,2.099,2.091,2.299
-2026-12-07,39,Jura,Bourgogne-Franche-Comté,SP98,62,56,6,1.959,2.049,2.08,2.999
-2026-12-07,40,Landes,Nouvelle-Aquitaine,E10,82,80,2,1.854,1.899,1.938,2.299
-2026-12-07,40,Landes,Nouvelle-Aquitaine,E85,48,43,5,0.787,0.858,0.863,1.059
-2026-12-07,40,Landes,Nouvelle-Aquitaine,GPLc,22,16,6,0.979,1.073,1.082,1.185
-2026-12-07,40,Landes,Nouvelle-Aquitaine,Gazole,103,103,0,1.947,1.999,2.042,2.399
-2026-12-07,40,Landes,Nouvelle-Aquitaine,SP95,43,41,2,1.895,1.963,1.978,2.299
-2026-12-07,40,Landes,Nouvelle-Aquitaine,SP98,77,74,3,1.959,1.999,2.035,2.31
-2026-12-07,41,Loir-et-Cher,Centre-Val de Loire,E10,53,49,4,1.872,1.944,1.959,2.256
-2026-12-07,41,Loir-et-Cher,Centre-Val de Loire,E85,30,27,3,0.839,0.889,0.921,1.149
-2026-12-07,41,Loir-et-Cher,Centre-Val de Loire,GPLc,16,11,5,0.955,1.064,1.052,1.174
-2026-12-07,41,Loir-et-Cher,Centre-Val de Loire,Gazole,64,60,4,1.958,2.009,2.049,2.371
-2026-12-07,41,Loir-et-Cher,Centre-Val de Loire,SP95,24,19,5,1.919,1.982,1.99,2.116
-2026-12-07,41,Loir-et-Cher,Centre-Val de Loire,SP98,57,51,6,1.969,2.014,2.048,2.406
-2026-12-07,42,Loire,Auvergne-Rhône-Alpes,E10,102,97,5,1.853,1.908,1.932,2.307
-2026-12-07,42,Loire,Auvergne-Rhône-Alpes,E85,61,53,8,0.744,0.898,0.892,1.059
-2026-12-07,42,Loire,Auvergne-Rhône-Alpes,GPLc,21,16,5,0.994,1.029,1.062,1.259
-2026-12-07,42,Loire,Auvergne-Rhône-Alpes,Gazole,128,122,6,1.949,2.019,2.045,2.414
-2026-12-07,42,Loire,Auvergne-Rhône-Alpes,SP95,49,40,9,1.929,1.985,1.994,2.195
-2026-12-07,42,Loire,Auvergne-Rhône-Alpes,SP98,94,87,7,1.963,1.999,2.03,2.457
-2026-12-07,43,Haute-Loire,Auvergne-Rhône-Alpes,E10,34,32,2,1.859,1.929,1.924,2.08
-2026-12-07,43,Haute-Loire,Auvergne-Rhône-Alpes,E85,20,18,2,0.839,0.858,0.877,0.949
-2026-12-07,43,Haute-Loire,Auvergne-Rhône-Alpes,GPLc,8,5,3,1.076,1.123,1.169,1.37
-2026-12-07,43,Haute-Loire,Auvergne-Rhône-Alpes,Gazole,54,52,2,1.949,2.029,2.057,2.41
-2026-12-07,43,Haute-Loire,Auvergne-Rhône-Alpes,SP95,25,21,4,1.935,1.979,1.978,2.099
-2026-12-07,43,Haute-Loire,Auvergne-Rhône-Alpes,SP98,36,34,2,1.979,1.999,2.035,2.35
-2026-12-07,44,Loire-Atlantique,Pays de la Loire,E10,144,128,16,1.813,1.872,1.891,2.059
-2026-12-07,44,Loire-Atlantique,Pays de la Loire,E85,73,72,1,0.749,0.858,0.853,1.059
-2026-12-07,44,Loire-Atlantique,Pays de la Loire,GPLc,47,35,12,0.928,0.999,1.015,1.189
-2026-12-07,44,Loire-Atlantique,Pays de la Loire,Gazole,174,166,8,1.913,1.979,2.007,2.332
-2026-12-07,44,Loire-Atlantique,Pays de la Loire,SP95,53,44,9,1.875,1.95,1.962,2.252
-2026-12-07,44,Loire-Atlantique,Pays de la Loire,SP98,156,144,12,1.91,1.969,1.985,2.239
-2026-12-07,45,Loiret,Centre-Val de Loire,E10,98,89,9,1.812,1.909,1.921,2.059
-2026-12-07,45,Loiret,Centre-Val de Loire,E85,52,47,5,0.795,0.858,0.882,1.09
-2026-12-07,45,Loiret,Centre-Val de Loire,GPLc,26,19,7,0.989,1.059,1.069,1.359
-2026-12-07,45,Loiret,Centre-Val de Loire,Gazole,113,108,5,1.929,1.999,2.026,2.256
-2026-12-07,45,Loiret,Centre-Val de Loire,SP95,30,19,11,1.928,1.959,1.988,2.069
-2026-12-07,45,Loiret,Centre-Val de Loire,SP98,107,98,9,1.922,1.99,2.008,2.239
-2026-12-07,46,Lot,Occitanie,E10,55,50,5,1.849,1.912,1.938,2.177
-2026-12-07,46,Lot,Occitanie,E85,25,22,3,0.809,0.869,0.883,1.159
-2026-12-07,46,Lot,Occitanie,GPLc,10,8,2,1.064,1.101,1.11,1.174
-2026-12-07,46,Lot,Occitanie,Gazole,63,59,4,1.952,2.027,2.064,2.405
-2026-12-07,46,Lot,Occitanie,SP95,18,11,7,1.884,1.989,1.966,1.99
-2026-12-07,46,Lot,Occitanie,SP98,56,53,3,1.949,1.995,2.024,2.293
-2026-12-07,47,Lot-et-Garonne,Nouvelle-Aquitaine,E10,67,63,4,1.836,1.899,1.918,2.159
-2026-12-07,47,Lot-et-Garonne,Nouvelle-Aquitaine,E85,38,38,0,0.79,0.858,0.873,1.039
-2026-12-07,47,Lot-et-Garonne,Nouvelle-Aquitaine,GPLc,11,9,2,1.01,1.164,1.139,1.199
-2026-12-07,47,Lot-et-Garonne,Nouvelle-Aquitaine,Gazole,84,82,2,1.938,1.998,2.029,2.365
-2026-12-07,47,Lot-et-Garonne,Nouvelle-Aquitaine,SP95,39,38,1,1.886,1.951,1.962,2.209
-2026-12-07,47,Lot-et-Garonne,Nouvelle-Aquitaine,SP98,60,59,1,1.931,1.99,2.014,2.198
-2026-12-07,48,Lozère,Occitanie,E10,25,24,1,1.879,1.959,1.95,2.039
-2026-12-07,48,Lozère,Occitanie,E85,13,13,0,0.795,0.899,0.898,0.988
-2026-12-07,48,Lozère,Occitanie,GPLc,2,1,1,1.15,1.15,1.15,1.15
-2026-12-07,48,Lozère,Occitanie,Gazole,36,36,0,1.965,2.079,2.079,2.279
-2026-12-07,48,Lozère,Occitanie,SP95,14,13,1,1.949,2.039,2.05,2.259
-2026-12-07,48,Lozère,Occitanie,SP98,22,21,1,1.989,2.055,2.089,2.319
-2026-12-07,49,Maine-et-Loire,Pays de la Loire,E10,86,80,6,1.834,1.897,1.913,2.329
-2026-12-07,49,Maine-et-Loire,Pays de la Loire,E85,47,45,2,0.789,0.858,0.857,0.989
-2026-12-07,49,Maine-et-Loire,Pays de la Loire,GPLc,23,17,6,0.992,1.079,1.13,1.899
-2026-12-07,49,Maine-et-Loire,Pays de la Loire,Gazole,108,108,0,1.935,1.999,2.019,2.329
-2026-12-07,49,Maine-et-Loire,Pays de la Loire,SP95,37,31,6,1.899,1.979,1.972,2.089
-2026-12-07,49,Maine-et-Loire,Pays de la Loire,SP98,92,82,10,1.919,1.989,2.017,2.509
-2026-12-07,50,Manche,Normandie,E10,87,82,5,1.843,1.909,1.922,2.249
-2026-12-07,50,Manche,Normandie,E85,50,43,7,0.799,0.859,0.871,1.059
-2026-12-07,50,Manche,Normandie,GPLc,21,13,8,0.99,1.02,1.056,1.176
-2026-12-07,50,Manche,Normandie,Gazole,121,117,4,1.89,1.999,2.035,2.296
-2026-12-07,50,Manche,Normandie,SP95,51,42,9,1.899,1.965,1.966,2.094
-2026-12-07,50,Manche,Normandie,SP98,100,93,7,1.894,1.99,2.005,2.399
-2026-12-07,51,Marne,Grand Est,E10,78,73,5,1.852,1.896,1.912,2.248
-2026-12-07,51,Marne,Grand Est,E85,49,45,4,0.819,0.863,0.882,1.039
-2026-12-07,51,Marne,Grand Est,GPLc,26,16,10,0.979,1.018,1.077,1.329
-2026-12-07,51,Marne,Grand Est,Gazole,88,86,2,1.96,1.999,2.04,2.299
-2026-12-07,51,Marne,Grand Est,SP95,23,18,5,1.909,1.99,2.006,2.199
-2026-12-07,51,Marne,Grand Est,SP98,86,76,10,1.954,1.992,2.018,2.398
-2026-12-07,52,Haute-Marne,Grand Est,E10,39,36,3,1.846,1.924,1.941,2.179
-2026-12-07,52,Haute-Marne,Grand Est,E85,23,20,3,0.839,0.892,0.908,1.019
-2026-12-07,52,Haute-Marne,Grand Est,GPLc,13,7,6,1.138,1.15,1.167,1.204
-2026-12-07,52,Haute-Marne,Grand Est,Gazole,50,48,2,1.952,2.054,2.071,2.329
-2026-12-07,52,Haute-Marne,Grand Est,SP95,16,13,3,1.927,2.069,2.048,2.299
-2026-12-07,52,Haute-Marne,Grand Est,SP98,42,37,5,1.939,2.009,2.054,2.349
-2026-12-07,53,Mayenne,Pays de la Loire,E10,37,35,2,1.836,1.905,1.915,2.089
-2026-12-07,53,Mayenne,Pays de la Loire,E85,16,14,2,0.766,0.878,0.864,0.999
-2026-12-07,53,Mayenne,Pays de la Loire,GPLc,16,13,3,0.969,1.064,1.038,1.089
-2026-12-07,53,Mayenne,Pays de la Loire,Gazole,55,53,2,1.935,1.999,2.017,2.269
-2026-12-07,53,Mayenne,Pays de la Loire,SP95,31,27,4,1.899,1.941,1.951,1.999
-2026-12-07,53,Mayenne,Pays de la Loire,SP98,48,44,4,1.919,1.993,2.008,2.189
-2026-12-07,54,Meurthe-et-Moselle,Grand Est,E10,72,60,12,1.844,1.908,1.933,2.089
-2026-12-07,54,Meurthe-et-Moselle,Grand Est,E85,42,36,6,0.836,0.899,0.907,1.313
-2026-12-07,54,Meurthe-et-Moselle,Grand Est,GPLc,24,14,10,0.999,1.046,1.05,1.145
-2026-12-07,54,Meurthe-et-Moselle,Grand Est,Gazole,95,87,8,1.905,2.039,2.07,2.5
-2026-12-07,54,Meurthe-et-Moselle,Grand Est,SP95,39,28,11,1.926,1.99,2.003,2.35
-2026-12-07,54,Meurthe-et-Moselle,Grand Est,SP98,80,68,12,1.94,2.022,2.04,2.299
-2026-12-07,55,Meuse,Grand Est,E10,29,27,2,1.859,1.89,1.914,2.037
-2026-12-07,55,Meuse,Grand Est,E85,12,12,0,0.839,0.849,0.869,0.923
-2026-12-07,55,Meuse,Grand Est,GPLc,7,6,1,1.07,1.087,1.109,1.169
-2026-12-07,55,Meuse,Grand Est,Gazole,37,36,1,1.948,1.999,2.029,2.199
-2026-12-07,55,Meuse,Grand Est,SP95,12,11,1,1.899,1.99,1.993,2.199
-2026-12-07,55,Meuse,Grand Est,SP98,29,26,3,1.959,1.997,2.029,2.299
-2026-12-07,56,Morbihan,Bretagne,E10,119,115,4,1.806,1.877,1.888,2.115
-2026-12-07,56,Morbihan,Bretagne,E85,58,53,5,0.748,0.858,0.853,1.163
-2026-12-07,56,Morbihan,Bretagne,GPLc,28,18,10,0.925,1.058,1.044,1.159
-2026-12-07,56,Morbihan,Bretagne,Gazole,143,143,0,1.927,1.979,2.016,2.412
-2026-12-07,56,Morbihan,Bretagne,SP95,58,48,10,1.856,1.95,1.99,2.6
-2026-12-07,56,Morbihan,Bretagne,SP98,116,113,3,1.919,1.969,1.98,2.28
-2026-12-07,57,Moselle,Grand Est,E10,117,102,15,1.854,1.932,1.945,2.099
-2026-12-07,57,Moselle,Grand Est,E85,47,41,6,0.807,0.899,0.892,0.999
-2026-12-07,57,Moselle,Grand Est,GPLc,27,19,8,0.929,0.999,1.031,1.184
-2026-12-07,57,Moselle,Grand Est,Gazole,131,115,16,1.959,2.035,2.06,2.249
-2026-12-07,57,Moselle,Grand Est,SP95,40,29,11,1.888,1.989,1.997,2.1
-2026-12-07,57,Moselle,Grand Est,SP98,116,98,18,1.959,2.018,2.056,2.259
-2026-12-07,58,Nièvre,Bourgogne-Franche-Comté,E10,41,37,4,1.849,1.899,1.92,2.069
-2026-12-07,58,Nièvre,Bourgogne-Franche-Comté,E85,22,20,2,0.837,0.858,0.874,0.994
-2026-12-07,58,Nièvre,Bourgogne-Franche-Comté,GPLc,9,6,3,0.999,1.044,1.04,1.105
-2026-12-07,58,Nièvre,Bourgogne-Franche-Comté,Gazole,59,58,1,1.918,2.049,2.049,2.25
-2026-12-07,58,Nièvre,Bourgogne-Franche-Comté,SP95,31,28,3,1.924,2.039,2.032,2.179
-2026-12-07,58,Nièvre,Bourgogne-Franche-Comté,SP98,49,45,4,1.944,2.075,2.053,2.199
-2026-12-07,59,Nord,Hauts-de-France,E10,221,209,12,1.809,1.889,1.902,2.179
-2026-12-07,59,Nord,Hauts-de-France,E85,140,130,10,0.786,0.869,0.875,1.239
-2026-12-07,59,Nord,Hauts-de-France,GPLc,57,31,26,0.989,1.049,1.069,1.22
-2026-12-07,59,Nord,Hauts-de-France,Gazole,251,243,8,1.899,1.999,2.022,2.49
-2026-12-07,59,Nord,Hauts-de-France,SP95,52,34,18,1.837,1.94,1.954,2.079
-2026-12-07,59,Nord,Hauts-de-France,SP98,226,212,14,1.925,1.984,1.995,2.339
-2026-12-07,60,Oise,Hauts-de-France,E10,100,89,11,1.845,1.899,1.907,1.99
-2026-12-07,60,Oise,Hauts-de-France,E85,59,49,10,0.829,0.868,0.884,1.059
-2026-12-07,60,Oise,Hauts-de-France,GPLc,24,14,10,0.866,1.082,1.069,1.179
-2026-12-07,60,Oise,Hauts-de-France,Gazole,117,113,4,1.926,1.999,2.016,2.129
-2026-12-07,60,Oise,Hauts-de-France,SP95,43,31,12,1.862,1.954,1.959,2.079
-2026-12-07,60,Oise,Hauts-de-France,SP98,106,85,21,1.91,1.99,1.999,2.213
-2026-12-07,61,Orne,Normandie,E10,43,39,4,1.819,1.899,1.909,2.06
-2026-12-07,61,Orne,Normandie,E85,22,18,4,0.839,0.86,0.903,1.146
-2026-12-07,61,Orne,Normandie,GPLc,10,7,3,1.039,1.089,1.09,1.21
-2026-12-07,61,Orne,Normandie,Gazole,59,57,2,1.91,1.999,2.043,2.249
-2026-12-07,61,Orne,Normandie,SP95,27,21,6,1.885,1.99,1.995,2.15
-2026-12-07,61,Orne,Normandie,SP98,49,44,5,1.915,1.999,2.016,2.179
-2026-12-07,62,Pas-de-Calais,Hauts-de-France,E10,199,188,11,1.785,1.889,1.898,2.139
-2026-12-07,62,Pas-de-Calais,Hauts-de-France,E85,119,98,21,0.731,0.867,0.872,1.089
-2026-12-07,62,Pas-de-Calais,Hauts-de-France,GPLc,54,27,27,0.969,1.014,1.062,1.199
-2026-12-07,62,Pas-de-Calais,Hauts-de-France,Gazole,231,225,6,1.899,1.998,2.021,2.484
-2026-12-07,62,Pas-de-Calais,Hauts-de-France,SP95,72,47,25,1.859,1.951,1.961,2.178
-2026-12-07,62,Pas-de-Calais,Hauts-de-France,SP98,206,195,11,1.888,1.989,2.001,2.396
-2026-12-07,63,Puy-de-Dôme,Auvergne-Rhône-Alpes,E10,101,99,2,1.854,1.898,1.914,2.139
-2026-12-07,63,Puy-de-Dôme,Auvergne-Rhône-Alpes,E85,52,50,2,0.811,0.858,0.89,1.059
-2026-12-07,63,Puy-de-Dôme,Auvergne-Rhône-Alpes,GPLc,15,9,6,0.979,1.14,1.087,1.189
-2026-12-07,63,Puy-de-Dôme,Auvergne-Rhône-Alpes,Gazole,118,115,3,1.948,2.011,2.048,2.434
-2026-12-07,63,Puy-de-Dôme,Auvergne-Rhône-Alpes,SP95,38,29,9,1.949,1.979,1.998,2.313
-2026-12-07,63,Puy-de-Dôme,Auvergne-Rhône-Alpes,SP98,102,99,3,1.959,1.992,2.009,2.189
-2026-12-07,64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,E10,91,89,2,1.82,1.889,1.905,2.189
-2026-12-07,64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,E85,50,46,4,0.769,0.858,0.904,1.899
-2026-12-07,64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,GPLc,23,12,11,0.979,1.098,1.093,1.159
-2026-12-07,64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,Gazole,116,115,1,1.899,1.999,2.03,2.299
-2026-12-07,64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,SP95,45,44,1,1.895,1.969,1.985,2.3
-2026-12-07,64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,SP98,97,94,3,1.94,1.99,2.023,2.4
-2026-12-07,65,Hautes-Pyrénées,Occitanie,E10,41,39,2,1.864,1.899,1.923,2.1
-2026-12-07,65,Hautes-Pyrénées,Occitanie,E85,22,22,0,0.858,0.935,0.977,2.249
-2026-12-07,65,Hautes-Pyrénées,Occitanie,GPLc,6,3,3,1.16,1.176,1.207,1.284
-2026-12-07,65,Hautes-Pyrénées,Occitanie,Gazole,50,50,0,1.98,2.034,2.069,2.35
-2026-12-07,65,Hautes-Pyrénées,Occitanie,SP95,19,15,4,1.928,1.99,2.021,2.35
-2026-12-07,65,Hautes-Pyrénées,Occitanie,SP98,43,41,2,1.969,1.999,2.04,2.4
-2026-12-07,66,Pyrénées-Orientales,Occitanie,E10,64,63,1,1.844,1.903,1.918,2.11
-2026-12-07,66,Pyrénées-Orientales,Occitanie,E85,40,39,1,0.797,0.859,0.881,1.09
-2026-12-07,66,Pyrénées-Orientales,Occitanie,GPLc,9,7,2,0.999,1.099,1.103,1.177
-2026-12-07,66,Pyrénées-Orientales,Occitanie,Gazole,72,71,1,1.924,1.999,2.033,2.35
-2026-12-07,66,Pyrénées-Orientales,Occitanie,SP95,19,17,2,1.876,1.939,1.965,2.14
-2026-12-07,66,Pyrénées-Orientales,Occitanie,SP98,56,55,1,1.931,1.995,2.011,2.179
-2026-12-07,67,Bas-Rhin,Grand Est,E10,133,116,17,1.851,1.929,1.94,2.154
-2026-12-07,67,Bas-Rhin,Grand Est,E85,61,49,12,0.825,0.899,0.911,1.422
-2026-12-07,67,Bas-Rhin,Grand Est,GPLc,33,18,15,0.939,1.007,1.069,1.2
-2026-12-07,67,Bas-Rhin,Grand Est,Gazole,146,133,13,1.979,2.048,2.067,2.289
-2026-12-07,67,Bas-Rhin,Grand Est,SP95,46,25,21,1.925,1.967,1.987,2.149
-2026-12-07,67,Bas-Rhin,Grand Est,SP98,135,109,26,1.951,1.999,2.028,2.299
-2026-12-07,68,Haut-Rhin,Grand Est,E10,98,77,21,1.879,1.939,1.946,2.009
-2026-12-07,68,Haut-Rhin,Grand Est,E85,54,47,7,0.822,0.859,0.895,1.149
-2026-12-07,68,Haut-Rhin,Grand Est,GPLc,17,11,6,0.988,1.099,1.096,1.148
-2026-12-07,68,Haut-Rhin,Grand Est,Gazole,112,91,21,1.988,2.062,2.077,2.332
-2026-12-07,68,Haut-Rhin,Grand Est,SP95,33,24,9,1.929,1.989,2.006,2.169
-2026-12-07,68,Haut-Rhin,Grand Est,SP98,108,83,25,1.959,2.035,2.048,2.222
-2026-12-07,69,Rhône,Auvergne-Rhône-Alpes,E10,177,168,9,1.853,1.909,1.928,2.169
-2026-12-07,69,Rhône,Auvergne-Rhône-Alpes,E85,99,84,15,0.78,0.912,0.914,1.284
-2026-12-07,69,Rhône,Auvergne-Rhône-Alpes,GPLc,46,23,23,0.99,1.091,1.078,1.185
-2026-12-07,69,Rhône,Auvergne-Rhône-Alpes,Gazole,199,194,5,1.938,2.039,2.061,2.56
-2026-12-07,69,Rhône,Auvergne-Rhône-Alpes,SP95,61,42,19,1.898,1.99,1.995,2.4
-2026-12-07,69,Rhône,Auvergne-Rhône-Alpes,SP98,166,157,9,1.942,1.999,2.033,2.319
-2026-12-07,70,Haute-Saône,Bourgogne-Franche-Comté,E10,43,39,4,1.88,1.899,1.92,2.099
-2026-12-07,70,Haute-Saône,Bourgogne-Franche-Comté,E85,19,18,1,0.839,0.858,0.873,0.99
-2026-12-07,70,Haute-Saône,Bourgogne-Franche-Comté,GPLc,6,4,2,1.06,1.06,1.06,1.06
-2026-12-07,70,Haute-Saône,Bourgogne-Franche-Comté,Gazole,55,49,6,1.938,2.01,2.03,2.19
-2026-12-07,70,Haute-Saône,Bourgogne-Franche-Comté,SP95,16,16,0,1.901,1.99,2.005,2.099
-2026-12-07,70,Haute-Saône,Bourgogne-Franche-Comté,SP98,40,36,4,1.946,2.027,2.039,2.159
-2026-12-07,71,Saône-et-Loire,Bourgogne-Franche-Comté,E10,104,100,4,1.844,1.899,1.922,2.199
-2026-12-07,71,Saône-et-Loire,Bourgogne-Franche-Comté,E85,57,51,6,0.72,0.869,0.889,1.238
-2026-12-07,71,Saône-et-Loire,Bourgogne-Franche-Comté,GPLc,21,12,9,0.956,1.054,1.067,1.177
-2026-12-07,71,Saône-et-Loire,Bourgogne-Franche-Comté,Gazole,144,142,2,1.938,2.043,2.044,2.3
-2026-12-07,71,Saône-et-Loire,Bourgogne-Franche-Comté,SP95,69,63,6,1.87,1.99,1.995,2.16
-2026-12-07,71,Saône-et-Loire,Bourgogne-Franche-Comté,SP98,122,116,6,1.959,1.999,2.044,2.35
-2026-12-07,72,Sarthe,Pays de la Loire,E10,83,78,5,1.84,1.912,1.941,2.257
-2026-12-07,72,Sarthe,Pays de la Loire,E85,31,28,3,0.839,0.898,0.918,1.069
-2026-12-07,72,Sarthe,Pays de la Loire,GPLc,29,22,7,0.981,1.06,1.073,1.194
-2026-12-07,72,Sarthe,Pays de la Loire,Gazole,97,92,5,1.943,1.999,2.047,2.329
-2026-12-07,72,Sarthe,Pays de la Loire,SP95,40,32,8,1.935,1.969,1.983,2.099
-2026-12-07,72,Sarthe,Pays de la Loire,SP98,86,71,15,1.949,1.999,2.038,2.407
-2026-12-07,73,Savoie,Auvergne-Rhône-Alpes,E10,66,61,5,1.858,1.919,1.954,2.229
-2026-12-07,73,Savoie,Auvergne-Rhône-Alpes,E85,32,29,3,0.787,0.899,0.897,1.089
-2026-12-07,73,Savoie,Auvergne-Rhône-Alpes,GPLc,21,13,8,0.96,1.111,1.12,1.259
-2026-12-07,73,Savoie,Auvergne-Rhône-Alpes,Gazole,91,89,2,1.929,2.059,2.097,2.52
-2026-12-07,73,Savoie,Auvergne-Rhône-Alpes,SP95,41,33,8,1.899,1.99,2.037,2.599
-2026-12-07,73,Savoie,Auvergne-Rhône-Alpes,SP98,74,69,5,1.979,2.035,2.09,2.619
-2026-12-07,74,Haute-Savoie,Auvergne-Rhône-Alpes,E10,93,87,6,1.864,1.924,1.946,2.286
-2026-12-07,74,Haute-Savoie,Auvergne-Rhône-Alpes,E85,51,45,6,0.769,0.869,0.886,1.069
-2026-12-07,74,Haute-Savoie,Auvergne-Rhône-Alpes,GPLc,23,18,5,0.989,1.099,1.088,1.177
-2026-12-07,74,Haute-Savoie,Auvergne-Rhône-Alpes,Gazole,125,120,5,1.923,2.062,2.075,2.569
-2026-12-07,74,Haute-Savoie,Auvergne-Rhône-Alpes,SP95,46,40,6,1.939,1.99,2.002,2.389
-2026-12-07,74,Haute-Savoie,Auvergne-Rhône-Alpes,SP98,105,100,5,1.969,2.018,2.044,2.439
-2026-12-07,75,Paris,Île-de-France,E10,40,35,5,1.857,1.989,1.978,2.32
-2026-12-07,75,Paris,Île-de-France,E85,16,9,7,0.939,0.954,0.959,1.025
-2026-12-07,75,Paris,Île-de-France,GPLc,11,2,9,0.825,0.974,0.974,1.124
-2026-12-07,75,Paris,Île-de-France,Gazole,47,40,7,1.989,2.199,2.212,2.9
-2026-12-07,75,Paris,Île-de-France,SP95,8,4,4,2.149,2.224,2.23,2.32
-2026-12-07,75,Paris,Île-de-France,SP98,44,34,10,1.957,1.997,2.097,2.88
-2026-12-07,76,Seine-Maritime,Normandie,E10,133,128,5,1.827,1.901,1.919,2.134
-2026-12-07,76,Seine-Maritime,Normandie,E85,79,68,11,0.759,0.87,0.877,1.059
-2026-12-07,76,Seine-Maritime,Normandie,GPLc,38,24,14,0.96,0.999,1.022,1.185
-2026-12-07,76,Seine-Maritime,Normandie,Gazole,167,162,5,1.889,1.999,2.035,2.279
-2026-12-07,76,Seine-Maritime,Normandie,SP95,59,47,12,1.879,1.969,1.967,2.1
-2026-12-07,76,Seine-Maritime,Normandie,SP98,145,131,14,1.919,1.99,2.007,2.277
-2026-12-07,77,Seine-et-Marne,Île-de-France,E10,165,154,11,1.825,1.899,1.918,2.16
-2026-12-07,77,Seine-et-Marne,Île-de-France,E85,90,80,10,0.763,0.874,0.898,1.99
-2026-12-07,77,Seine-et-Marne,Île-de-France,GPLc,46,21,25,0.999,1.083,1.093,1.309
-2026-12-07,77,Seine-et-Marne,Île-de-France,Gazole,175,171,4,1.929,1.999,2.028,2.322
-2026-12-07,77,Seine-et-Marne,Île-de-France,SP95,53,34,19,1.887,1.969,1.973,2.069
-2026-12-07,77,Seine-et-Marne,Île-de-France,SP98,171,152,19,1.932,1.99,2.009,2.31
-2026-12-07,78,Yvelines,Île-de-France,E10,130,121,9,1.83,1.905,1.92,2.155
-2026-12-07,78,Yvelines,Île-de-France,E85,71,66,5,0.799,0.911,0.911,1.059
-2026-12-07,78,Yvelines,Île-de-France,GPLc,36,17,19,1.019,1.069,1.091,1.176
-2026-12-07,78,Yvelines,Île-de-France,Gazole,140,133,7,1.901,2.011,2.04,2.299
-2026-12-07,78,Yvelines,Île-de-France,SP95,35,21,14,1.902,1.96,1.969,2.103
-2026-12-07,78,Yvelines,Île-de-France,SP98,130,111,19,1.95,1.99,2.012,2.305
-2026-12-07,79,Deux-Sèvres,Nouvelle-Aquitaine,E10,51,49,2,1.818,1.886,1.91,2.245
-2026-12-07,79,Deux-Sèvres,Nouvelle-Aquitaine,E85,32,29,3,0.781,0.858,0.864,1.039
-2026-12-07,79,Deux-Sèvres,Nouvelle-Aquitaine,GPLc,16,9,7,0.989,1.09,1.105,1.177
-2026-12-07,79,Deux-Sèvres,Nouvelle-Aquitaine,Gazole,70,68,2,1.881,1.989,2.033,2.439
-2026-12-07,79,Deux-Sèvres,Nouvelle-Aquitaine,SP95,31,25,6,1.889,1.951,1.957,2.039
-2026-12-07,79,Deux-Sèvres,Nouvelle-Aquitaine,SP98,56,50,6,1.914,1.99,2.025,2.51
-2026-12-07,80,Somme,Hauts-de-France,E10,89,85,4,1.807,1.883,1.904,2.246
-2026-12-07,80,Somme,Hauts-de-France,E85,50,45,5,0.818,0.858,0.872,1.1
-2026-12-07,80,Somme,Hauts-de-France,GPLc,20,15,5,0.999,1.064,1.092,1.269
-2026-12-07,80,Somme,Hauts-de-France,Gazole,110,107,3,1.888,1.999,2.026,2.299
-2026-12-07,80,Somme,Hauts-de-France,SP95,30,19,11,1.928,1.97,1.971,2.055
-2026-12-07,80,Somme,Hauts-de-France,SP98,95,89,6,1.907,1.99,2.018,2.396
-2026-12-07,81,Tarn,Occitanie,E10,54,54,0,1.814,1.895,1.901,2.04
-2026-12-07,81,Tarn,Occitanie,E85,39,38,1,0.825,0.858,0.886,1.149
-2026-12-07,81,Tarn,Occitanie,GPLc,15,14,1,0.998,1.047,1.057,1.176
-2026-12-07,81,Tarn,Occitanie,Gazole,72,71,1,1.92,1.999,2.023,2.18
-2026-12-07,81,Tarn,Occitanie,SP95,29,23,6,1.915,1.946,1.96,2.07
-2026-12-07,81,Tarn,Occitanie,SP98,60,54,6,1.924,1.99,1.995,2.19
-2026-12-07,82,Tarn-et-Garonne,Occitanie,E10,54,54,0,1.837,1.935,1.939,2.271
-2026-12-07,82,Tarn-et-Garonne,Occitanie,E85,34,29,5,0.839,0.869,0.895,1.159
-2026-12-07,82,Tarn-et-Garonne,Occitanie,GPLc,15,9,6,0.959,1.064,1.065,1.129
-2026-12-07,82,Tarn-et-Garonne,Occitanie,Gazole,64,64,0,1.91,2.04,2.049,2.25
-2026-12-07,82,Tarn-et-Garonne,Occitanie,SP95,20,19,1,1.912,1.972,1.972,2.09
-2026-12-07,82,Tarn-et-Garonne,Occitanie,SP98,54,51,3,1.947,1.999,2.036,2.385
-2026-12-07,83,Var,Provence-Alpes-Côte d'Azur,E10,156,147,9,1.815,1.899,1.917,2.59
-2026-12-07,83,Var,Provence-Alpes-Côte d'Azur,E85,93,86,7,0.8,0.896,0.893,1.059
-2026-12-07,83,Var,Provence-Alpes-Côte d'Azur,GPLc,33,21,12,0.909,1.099,1.099,1.189
-2026-12-07,83,Var,Provence-Alpes-Côte d'Azur,Gazole,175,170,5,1.909,1.999,2.046,2.81
-2026-12-07,83,Var,Provence-Alpes-Côte d'Azur,SP95,57,45,12,1.909,1.959,1.998,2.71
-2026-12-07,83,Var,Provence-Alpes-Côte d'Azur,SP98,155,141,14,1.935,1.998,2.02,2.75
-2026-12-07,84,Vaucluse,Provence-Alpes-Côte d'Azur,E10,91,89,2,1.839,1.899,1.915,2.2
-2026-12-07,84,Vaucluse,Provence-Alpes-Côte d'Azur,E85,67,63,4,0.649,0.869,0.89,1.17
-2026-12-07,84,Vaucluse,Provence-Alpes-Côte d'Azur,GPLc,21,16,5,0.999,1.067,1.08,1.184
-2026-12-07,84,Vaucluse,Provence-Alpes-Côte d'Azur,Gazole,105,103,2,1.944,2.019,2.043,2.32
-2026-12-07,84,Vaucluse,Provence-Alpes-Côte d'Azur,SP95,26,23,3,1.919,1.999,2.006,2.119
-2026-12-07,84,Vaucluse,Provence-Alpes-Côte d'Azur,SP98,84,81,3,1.932,1.999,2.03,2.399
-2026-12-07,85,Vendée,Pays de la Loire,E10,90,84,6,1.835,1.875,1.894,2.099
-2026-12-07,85,Vendée,Pays de la Loire,E85,54,49,5,0.736,0.789,0.829,1.99
-2026-12-07,85,Vendée,Pays de la Loire,GPLc,26,23,3,0.999,1.069,1.071,1.184
-2026-12-07,85,Vendée,Pays de la Loire,Gazole,120,119,1,1.879,1.978,2.025,2.829
-2026-12-07,85,Vendée,Pays de la Loire,SP95,42,36,6,1.899,1.987,1.991,2.613
-2026-12-07,85,Vendée,Pays de la Loire,SP98,100,96,4,1.929,1.969,2.003,2.31
-2026-12-07,86,Vienne,Nouvelle-Aquitaine,E10,63,58,5,1.839,1.889,1.919,2.193
-2026-12-07,86,Vienne,Nouvelle-Aquitaine,E85,32,26,6,0.793,0.839,0.852,0.999
-2026-12-07,86,Vienne,Nouvelle-Aquitaine,GPLc,22,16,6,0.999,1.018,1.051,1.202
-2026-12-07,86,Vienne,Nouvelle-Aquitaine,Gazole,76,73,3,1.903,1.999,2.038,2.33
-2026-12-07,86,Vienne,Nouvelle-Aquitaine,SP95,29,22,7,1.901,1.959,1.959,1.999
-2026-12-07,86,Vienne,Nouvelle-Aquitaine,SP98,63,59,4,1.937,1.989,2.02,2.293
-2026-12-07,87,Haute-Vienne,Nouvelle-Aquitaine,E10,66,65,1,1.849,1.909,1.933,2.257
-2026-12-07,87,Haute-Vienne,Nouvelle-Aquitaine,E85,34,31,3,0.769,0.858,0.857,1.059
-2026-12-07,87,Haute-Vienne,Nouvelle-Aquitaine,GPLc,13,9,4,0.99,1.16,1.15,1.225
-2026-12-07,87,Haute-Vienne,Nouvelle-Aquitaine,Gazole,83,83,0,1.899,1.999,2.055,2.41
-2026-12-07,87,Haute-Vienne,Nouvelle-Aquitaine,SP95,32,30,2,1.899,1.989,1.987,2.22
-2026-12-07,87,Haute-Vienne,Nouvelle-Aquitaine,SP98,67,67,0,1.959,1.999,2.044,2.407
-2026-12-07,88,Vosges,Grand Est,E10,68,60,8,1.865,1.939,1.948,2.049
-2026-12-07,88,Vosges,Grand Est,E85,27,24,3,0.839,0.858,0.875,1.059
-2026-12-07,88,Vosges,Grand Est,GPLc,22,12,10,0.99,1.034,1.035,1.185
-2026-12-07,88,Vosges,Grand Est,Gazole,82,76,6,1.959,2.035,2.042,2.167
-2026-12-07,88,Vosges,Grand Est,SP95,25,20,5,1.919,1.989,2.008,2.149
-2026-12-07,88,Vosges,Grand Est,SP98,72,61,11,1.929,2.019,2.041,2.359
-2026-12-07,89,Yonne,Bourgogne-Franche-Comté,E10,62,59,3,1.885,1.939,1.96,2.148
-2026-12-07,89,Yonne,Bourgogne-Franche-Comté,E85,42,34,8,0.839,0.883,0.906,1.059
-2026-12-07,89,Yonne,Bourgogne-Franche-Comté,GPLc,27,15,12,1.01,1.169,1.15,1.41
-2026-12-07,89,Yonne,Bourgogne-Franche-Comté,Gazole,84,84,0,1.959,2.049,2.075,2.339
-2026-12-07,89,Yonne,Bourgogne-Franche-Comté,SP95,42,32,10,1.949,2.069,2.049,2.35
-2026-12-07,89,Yonne,Bourgogne-Franche-Comté,SP98,74,63,11,1.979,2.099,2.071,2.37
-2026-12-07,90,Territoire de Belfort,Bourgogne-Franche-Comté,E10,13,9,4,1.897,1.913,1.926,1.99
-2026-12-07,90,Territoire de Belfort,Bourgogne-Franche-Comté,E85,7,7,0,0.839,0.869,0.903,0.999
-2026-12-07,90,Territoire de Belfort,Bourgogne-Franche-Comté,GPLc,5,4,1,1.069,1.084,1.096,1.144
-2026-12-07,90,Territoire de Belfort,Bourgogne-Franche-Comté,Gazole,18,15,3,2.004,2.045,2.066,2.199
-2026-12-07,90,Territoire de Belfort,Bourgogne-Franche-Comté,SP95,9,7,2,1.946,1.998,2.05,2.179
-2026-12-07,90,Territoire de Belfort,Bourgogne-Franche-Comté,SP98,16,11,5,1.99,2.001,2.065,2.199
-2026-12-07,91,Essonne,Île-de-France,E10,119,109,10,1.831,1.899,1.905,2.105
-2026-12-07,91,Essonne,Île-de-France,E85,71,62,9,0.788,0.901,0.903,1.059
-2026-12-07,91,Essonne,Île-de-France,GPLc,40,19,21,1.054,1.159,1.166,1.369
-2026-12-07,91,Essonne,Île-de-France,Gazole,129,126,3,1.891,1.999,2.028,2.31
-2026-12-07,91,Essonne,Île-de-France,SP95,37,31,6,1.169,1.939,1.922,2.089
-2026-12-07,91,Essonne,Île-de-France,SP98,124,110,14,1.93,1.986,2.007,2.159
-2026-12-07,92,Hauts-de-Seine,Île-de-France,E10,64,60,4,1.84,1.949,1.937,2.129
-2026-12-07,92,Hauts-de-Seine,Île-de-France,E85,28,25,3,0.889,0.947,0.944,0.995
-2026-12-07,92,Hauts-de-Seine,Île-de-France,GPLc,9,4,5,0.999,1.094,1.084,1.149
-2026-12-07,92,Hauts-de-Seine,Île-de-France,Gazole,68,67,1,1.935,2.119,2.12,2.339
-2026-12-07,92,Hauts-de-Seine,Île-de-France,SP95,8,3,5,1.949,1.99,1.996,2.049
-2026-12-07,92,Hauts-de-Seine,Île-de-France,SP98,66,50,16,1.955,2.074,2.059,2.349
-2026-12-07,93,Seine-Saint-Denis,Île-de-France,E10,79,69,10,1.85,1.929,1.933,2.15
-2026-12-07,93,Seine-Saint-Denis,Île-de-France,E85,35,28,7,0.83,0.936,0.925,1.019
-2026-12-07,93,Seine-Saint-Denis,Île-de-France,GPLc,21,14,7,1.089,1.109,1.133,1.199
-2026-12-07,93,Seine-Saint-Denis,Île-de-France,Gazole,82,81,1,1.95,2.089,2.084,2.218
-2026-12-07,93,Seine-Saint-Denis,Île-de-France,SP95,18,14,4,1.924,1.974,1.989,2.167
-2026-12-07,93,Seine-Saint-Denis,Île-de-France,SP98,77,57,20,1.963,1.998,2.037,2.199
-2026-12-07,94,Val-de-Marne,Île-de-France,E10,76,70,6,1.825,1.959,1.945,2.199
-2026-12-07,94,Val-de-Marne,Île-de-France,E85,36,28,8,0.843,0.956,0.968,1.199
-2026-12-07,94,Val-de-Marne,Île-de-France,GPLc,24,13,11,1.095,1.159,1.177,1.279
-2026-12-07,94,Val-de-Marne,Île-de-France,Gazole,81,78,3,1.929,2.091,2.088,2.299
-2026-12-07,94,Val-de-Marne,Île-de-France,SP95,20,10,10,1.89,1.907,1.961,2.099
-2026-12-07,94,Val-de-Marne,Île-de-France,SP98,74,68,6,1.925,1.998,2.051,2.298
-2026-12-07,95,Val-d'Oise,Île-de-France,E10,102,86,16,1.86,1.919,1.928,2.061
-2026-12-07,95,Val-d'Oise,Île-de-France,E85,55,45,10,0.78,0.909,0.897,1.059
-2026-12-07,95,Val-d'Oise,Île-de-France,GPLc,30,13,17,0.999,1.099,1.134,1.339
-2026-12-07,95,Val-d'Oise,Île-de-France,Gazole,108,101,7,1.935,2.04,2.056,2.39
-2026-12-07,95,Val-d'Oise,Île-de-France,SP95,18,9,9,1.949,1.98,1.993,2.079
-2026-12-07,95,Val-d'Oise,Île-de-France,SP98,103,79,24,1.969,1.999,2.033,2.158
-2026-12-07,UNKNOWN,,,E85,1,1,0,1.399,1.399,1.399,1.399
-2026-12-07,UNKNOWN,,,GPLc,1,1,0,0.6,0.6,0.6,0.6
-2026-12-07,UNKNOWN,,,Gazole,1,1,0,1.53,1.53,1.53,1.53
-2026-12-07,UNKNOWN,,,SP98,1,1,0,1.569,1.569,1.569,1.569
+2026-12-08,01,Ain,Auvergne-Rhône-Alpes,E10,95,89,6,1.841,1.899,1.921,2.312
+2026-12-08,01,Ain,Auvergne-Rhône-Alpes,E85,48,42,6,0.81,0.858,0.899,1.5
+2026-12-08,01,Ain,Auvergne-Rhône-Alpes,GPLc,16,6,10,1.02,1.134,1.118,1.172
+2026-12-08,01,Ain,Auvergne-Rhône-Alpes,Gazole,122,120,2,1.855,2.004,2.037,2.299
+2026-12-08,01,Ain,Auvergne-Rhône-Alpes,SP95,43,42,1,1.899,1.989,1.984,2.179
+2026-12-08,01,Ain,Auvergne-Rhône-Alpes,SP98,104,102,2,1.943,1.99,2.017,2.462
+2026-12-08,02,Aisne,Hauts-de-France,E10,73,68,5,1.832,1.9,1.924,2.219
+2026-12-08,02,Aisne,Hauts-de-France,E85,51,45,6,0.78,0.858,0.884,1.089
+2026-12-08,02,Aisne,Hauts-de-France,GPLc,27,19,8,1.023,1.081,1.105,1.177
+2026-12-08,02,Aisne,Hauts-de-France,Gazole,91,89,2,1.864,1.999,2.041,2.329
+2026-12-08,02,Aisne,Hauts-de-France,SP95,32,23,9,1.921,1.959,1.986,2.209
+2026-12-08,02,Aisne,Hauts-de-France,SP98,78,71,7,1.949,1.99,2.025,2.329
+2026-12-08,03,Allier,Auvergne-Rhône-Alpes,E10,65,62,3,1.849,1.93,1.94,2.199
+2026-12-08,03,Allier,Auvergne-Rhône-Alpes,E85,29,25,4,0.809,0.86,0.9,1.187
+2026-12-08,03,Allier,Auvergne-Rhône-Alpes,GPLc,16,12,4,0.999,1.099,1.098,1.205
+2026-12-08,03,Allier,Auvergne-Rhône-Alpes,Gazole,81,78,3,1.87,2.019,2.031,2.405
+2026-12-08,03,Allier,Auvergne-Rhône-Alpes,SP95,27,23,4,1.97,1.995,2.005,2.099
+2026-12-08,03,Allier,Auvergne-Rhône-Alpes,SP98,70,65,5,1.959,2.019,2.039,2.309
+2026-12-08,04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,E10,43,43,0,1.869,1.909,1.936,2.169
+2026-12-08,04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,E85,23,22,1,0.799,0.859,0.932,1.949
+2026-12-08,04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,GPLc,11,7,4,1.049,1.069,1.107,1.179
+2026-12-08,04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,Gazole,56,55,1,1.931,2.0,2.065,2.5
+2026-12-08,04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,SP95,18,14,4,1.969,1.99,2.007,2.22
+2026-12-08,04,Alpes-de-Haute-Provence,Provence-Alpes-Côte d'Azur,SP98,46,42,4,1.96,1.999,2.028,2.239
+2026-12-08,05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,E10,34,32,2,1.878,1.899,1.912,2.05
+2026-12-08,05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,E85,19,16,3,0.839,0.903,0.956,1.878
+2026-12-08,05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,GPLc,9,4,5,1.033,1.069,1.083,1.16
+2026-12-08,05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,Gazole,43,42,1,1.981,2.002,2.053,2.52
+2026-12-08,05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,SP95,22,16,6,1.884,1.998,2.021,2.36
+2026-12-08,05,Hautes-Alpes,Provence-Alpes-Côte d'Azur,SP98,35,33,2,1.988,1.999,2.028,2.39
+2026-12-08,06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,E10,130,125,5,1.83,1.923,1.938,2.284
+2026-12-08,06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,E85,74,61,13,0.799,0.899,0.911,1.21
+2026-12-08,06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,GPLc,29,12,17,0.952,1.097,1.077,1.189
+2026-12-08,06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,Gazole,145,143,2,1.937,2.079,2.083,2.649
+2026-12-08,06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,SP95,39,24,15,1.899,2.043,2.054,2.298
+2026-12-08,06,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,SP98,134,129,5,1.95,1.999,2.04,2.549
+2026-12-08,07,Ardèche,Auvergne-Rhône-Alpes,E10,52,52,0,1.84,1.896,1.904,1.999
+2026-12-08,07,Ardèche,Auvergne-Rhône-Alpes,E85,29,28,1,0.748,0.858,0.864,0.947
+2026-12-08,07,Ardèche,Auvergne-Rhône-Alpes,GPLc,10,7,3,1.064,1.111,1.094,1.111
+2026-12-08,07,Ardèche,Auvergne-Rhône-Alpes,Gazole,72,71,1,1.856,1.999,2.022,2.19
+2026-12-08,07,Ardèche,Auvergne-Rhône-Alpes,SP95,35,30,5,1.929,1.982,1.976,2.065
+2026-12-08,07,Ardèche,Auvergne-Rhône-Alpes,SP98,58,56,2,1.95,1.992,2.013,2.289
+2026-12-08,08,Ardennes,Grand Est,E10,36,34,2,1.855,1.906,1.917,2.041
+2026-12-08,08,Ardennes,Grand Est,E85,20,17,3,0.834,0.85,0.883,1.059
+2026-12-08,08,Ardennes,Grand Est,GPLc,11,4,7,0.978,0.989,0.989,0.999
+2026-12-08,08,Ardennes,Grand Est,Gazole,49,48,1,1.879,2.026,2.055,2.28
+2026-12-08,08,Ardennes,Grand Est,SP95,21,17,4,1.885,1.966,1.981,2.25
+2026-12-08,08,Ardennes,Grand Est,SP98,42,39,3,1.911,2.009,2.03,2.176
+2026-12-08,09,Ariège,Occitanie,E10,31,31,0,1.856,1.912,1.924,2.269
+2026-12-08,09,Ariège,Occitanie,E85,20,20,0,0.818,0.883,0.894,0.995
+2026-12-08,09,Ariège,Occitanie,GPLc,4,2,2,1.095,1.096,1.096,1.097
+2026-12-08,09,Ariège,Occitanie,Gazole,34,34,0,1.856,2.012,2.028,2.324
+2026-12-08,09,Ariège,Occitanie,SP95,11,10,1,1.935,1.966,1.982,2.07
+2026-12-08,09,Ariège,Occitanie,SP98,29,29,0,1.966,2.009,2.043,2.389
+2026-12-08,10,Aube,Grand Est,E10,52,49,3,1.829,1.919,1.916,2.02
+2026-12-08,10,Aube,Grand Est,E85,29,27,2,0.823,0.858,0.88,1.059
+2026-12-08,10,Aube,Grand Est,GPLc,8,5,3,0.999,1.039,1.276,2.12
+2026-12-08,10,Aube,Grand Est,Gazole,72,69,3,1.847,2.029,2.047,2.319
+2026-12-08,10,Aube,Grand Est,SP95,31,27,4,1.925,1.989,2.005,2.199
+2026-12-08,10,Aube,Grand Est,SP98,59,55,4,1.927,1.999,2.019,2.499
+2026-12-08,11,Aude,Occitanie,E10,72,68,4,1.85,1.909,1.932,2.089
+2026-12-08,11,Aude,Occitanie,E85,49,47,2,0.79,0.896,0.907,1.129
+2026-12-08,11,Aude,Occitanie,GPLc,20,15,5,1.065,1.111,1.135,1.196
+2026-12-08,11,Aude,Occitanie,Gazole,86,85,1,1.929,1.999,2.058,2.484
+2026-12-08,11,Aude,Occitanie,SP95,29,20,9,1.919,1.979,2.015,2.364
+2026-12-08,11,Aude,Occitanie,SP98,68,66,2,1.956,1.999,2.045,2.376
+2026-12-08,12,Aveyron,Occitanie,E10,56,55,1,1.847,1.9,1.918,2.099
+2026-12-08,12,Aveyron,Occitanie,E85,28,27,1,0.839,0.878,0.896,1.07
+2026-12-08,12,Aveyron,Occitanie,GPLc,10,8,2,1.069,1.079,1.098,1.159
+2026-12-08,12,Aveyron,Occitanie,Gazole,88,88,0,1.872,2.024,2.043,2.395
+2026-12-08,12,Aveyron,Occitanie,SP95,49,48,1,1.899,1.972,1.979,2.216
+2026-12-08,12,Aveyron,Occitanie,SP98,61,59,2,1.97,1.999,2.037,2.367
+2026-12-08,13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,E10,244,240,4,1.817,1.899,1.918,2.449
+2026-12-08,13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,E85,145,134,11,0.72,0.899,0.891,1.085
+2026-12-08,13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,GPLc,52,28,24,0.959,1.099,1.097,1.185
+2026-12-08,13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,Gazole,275,273,2,1.849,2.039,2.041,2.399
+2026-12-08,13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,SP95,69,52,17,1.845,1.977,1.989,2.279
+2026-12-08,13,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,SP98,234,221,13,1.926,1.99,2.02,2.309
+2026-12-08,14,Calvados,Normandie,E10,99,96,3,1.829,1.899,1.913,2.07
+2026-12-08,14,Calvados,Normandie,E85,47,43,4,0.786,0.869,0.88,1.23
+2026-12-08,14,Calvados,Normandie,GPLc,31,18,13,0.98,1.079,1.075,1.176
+2026-12-08,14,Calvados,Normandie,Gazole,119,119,0,1.939,1.995,2.017,2.21
+2026-12-08,14,Calvados,Normandie,SP95,44,38,6,1.917,1.959,1.964,2.04
+2026-12-08,14,Calvados,Normandie,SP98,103,100,3,1.944,1.99,2.001,2.2
+2026-12-08,15,Cantal,Auvergne-Rhône-Alpes,E10,29,27,2,1.866,1.918,1.948,2.178
+2026-12-08,15,Cantal,Auvergne-Rhône-Alpes,E85,16,15,1,0.79,0.858,0.863,0.949
+2026-12-08,15,Cantal,Auvergne-Rhône-Alpes,GPLc,5,5,0,1.09,1.09,1.122,1.199
+2026-12-08,15,Cantal,Auvergne-Rhône-Alpes,Gazole,52,49,3,1.951,2.04,2.06,2.29
+2026-12-08,15,Cantal,Auvergne-Rhône-Alpes,SP95,36,32,4,1.923,1.989,2.011,2.33
+2026-12-08,15,Cantal,Auvergne-Rhône-Alpes,SP98,34,33,1,1.979,2.09,2.073,2.39
+2026-12-08,16,Charente,Nouvelle-Aquitaine,E10,57,54,3,1.816,1.875,1.893,2.049
+2026-12-08,16,Charente,Nouvelle-Aquitaine,E85,34,30,4,0.779,0.848,0.841,0.923
+2026-12-08,16,Charente,Nouvelle-Aquitaine,GPLc,12,9,3,0.98,1.087,1.07,1.172
+2026-12-08,16,Charente,Nouvelle-Aquitaine,Gazole,68,66,2,1.833,1.986,2.022,2.49
+2026-12-08,16,Charente,Nouvelle-Aquitaine,SP95,23,16,7,1.899,1.999,2.076,2.333
+2026-12-08,16,Charente,Nouvelle-Aquitaine,SP98,58,58,0,1.929,1.982,2.022,2.399
+2026-12-08,17,Charente-Maritime,Nouvelle-Aquitaine,E10,97,94,3,1.796,1.875,1.899,2.24
+2026-12-08,17,Charente-Maritime,Nouvelle-Aquitaine,E85,53,50,3,0.749,0.839,0.837,1.094
+2026-12-08,17,Charente-Maritime,Nouvelle-Aquitaine,GPLc,28,23,5,0.995,1.099,1.098,1.259
+2026-12-08,17,Charente-Maritime,Nouvelle-Aquitaine,Gazole,118,115,3,1.83,1.979,1.994,2.294
+2026-12-08,17,Charente-Maritime,Nouvelle-Aquitaine,SP95,33,25,8,1.89,1.948,1.951,2.09
+2026-12-08,17,Charente-Maritime,Nouvelle-Aquitaine,SP98,108,105,3,1.892,1.982,2.004,2.39
+2026-12-08,18,Cher,Centre-Val de Loire,E10,49,46,3,1.855,1.899,1.926,2.16
+2026-12-08,18,Cher,Centre-Val de Loire,E85,21,19,2,0.839,0.858,0.864,0.99
+2026-12-08,18,Cher,Centre-Val de Loire,GPLc,8,4,4,1.088,1.147,1.143,1.189
+2026-12-08,18,Cher,Centre-Val de Loire,Gazole,63,59,4,1.889,2.029,2.046,2.48
+2026-12-08,18,Cher,Centre-Val de Loire,SP95,26,20,6,1.905,1.99,2.0,2.078
+2026-12-08,18,Cher,Centre-Val de Loire,SP98,55,51,4,1.958,2.004,2.051,2.494
+2026-12-08,19,Corrèze,Nouvelle-Aquitaine,E10,50,49,1,1.839,1.909,1.915,2.099
+2026-12-08,19,Corrèze,Nouvelle-Aquitaine,E85,23,21,2,0.814,0.859,0.879,1.059
+2026-12-08,19,Corrèze,Nouvelle-Aquitaine,GPLc,8,5,3,1.064,1.099,1.118,1.166
+2026-12-08,19,Corrèze,Nouvelle-Aquitaine,Gazole,63,63,0,1.929,2.019,2.045,2.42
+2026-12-08,19,Corrèze,Nouvelle-Aquitaine,SP95,22,20,2,1.899,1.977,1.986,2.23
+2026-12-08,19,Corrèze,Nouvelle-Aquitaine,SP98,52,50,2,1.919,1.997,2.021,2.299
+2026-12-08,21,Côte-d'Or,Bourgogne-Franche-Comté,E10,92,88,4,1.849,1.93,1.944,2.3
+2026-12-08,21,Côte-d'Or,Bourgogne-Franche-Comté,E85,46,41,5,0.83,0.899,0.916,1.099
+2026-12-08,21,Côte-d'Or,Bourgogne-Franche-Comté,GPLc,24,13,11,0.969,1.115,1.099,1.289
+2026-12-08,21,Côte-d'Or,Bourgogne-Franche-Comté,Gazole,123,122,1,1.9,2.049,2.063,2.439
+2026-12-08,21,Côte-d'Or,Bourgogne-Franche-Comté,SP95,52,46,6,1.929,2.049,2.022,2.137
+2026-12-08,21,Côte-d'Or,Bourgogne-Franche-Comté,SP98,103,96,7,1.969,2.021,2.051,2.42
+2026-12-08,22,Côtes-d'Armor,Bretagne,E10,90,87,3,1.82,1.869,1.881,2.099
+2026-12-08,22,Côtes-d'Armor,Bretagne,E85,43,40,3,0.768,0.862,0.869,1.072
+2026-12-08,22,Côtes-d'Armor,Bretagne,GPLc,21,14,7,0.969,1.029,1.025,1.099
+2026-12-08,22,Côtes-d'Armor,Bretagne,Gazole,114,111,3,1.843,1.969,1.985,2.259
+2026-12-08,22,Côtes-d'Armor,Bretagne,SP95,41,37,4,1.889,1.925,1.944,2.07
+2026-12-08,22,Côtes-d'Armor,Bretagne,SP98,99,95,4,1.919,1.969,1.984,2.349
+2026-12-08,23,Creuse,Nouvelle-Aquitaine,E10,26,26,0,1.866,1.934,1.944,2.069
+2026-12-08,23,Creuse,Nouvelle-Aquitaine,E85,12,11,1,0.809,0.858,0.866,0.949
+2026-12-08,23,Creuse,Nouvelle-Aquitaine,GPLc,3,3,0,1.049,1.049,1.059,1.079
+2026-12-08,23,Creuse,Nouvelle-Aquitaine,Gazole,33,32,1,1.899,2.046,2.054,2.251
+2026-12-08,23,Creuse,Nouvelle-Aquitaine,SP95,14,13,1,1.91,1.979,1.986,2.1
+2026-12-08,23,Creuse,Nouvelle-Aquitaine,SP98,23,21,2,1.981,2.046,2.067,2.207
+2026-12-08,24,Dordogne,Nouvelle-Aquitaine,E10,69,69,0,1.799,1.884,1.9,2.029
+2026-12-08,24,Dordogne,Nouvelle-Aquitaine,E85,36,32,4,0.834,0.858,0.87,0.999
+2026-12-08,24,Dordogne,Nouvelle-Aquitaine,GPLc,20,12,8,0.999,1.026,1.045,1.137
+2026-12-08,24,Dordogne,Nouvelle-Aquitaine,Gazole,99,98,1,1.839,1.995,2.02,2.299
+2026-12-08,24,Dordogne,Nouvelle-Aquitaine,SP95,49,42,7,1.879,1.952,1.972,2.259
+2026-12-08,24,Dordogne,Nouvelle-Aquitaine,SP98,85,84,1,1.898,1.989,2.012,2.325
+2026-12-08,25,Doubs,Bourgogne-Franche-Comté,E10,78,71,7,1.868,1.926,1.94,2.099
+2026-12-08,25,Doubs,Bourgogne-Franche-Comté,E85,44,38,6,0.745,0.869,0.879,1.053
+2026-12-08,25,Doubs,Bourgogne-Franche-Comté,GPLc,16,8,8,0.995,1.099,1.072,1.099
+2026-12-08,25,Doubs,Bourgogne-Franche-Comté,Gazole,103,92,11,1.929,2.04,2.047,2.21
+2026-12-08,25,Doubs,Bourgogne-Franche-Comté,SP95,48,43,5,1.939,1.999,2.012,2.12
+2026-12-08,25,Doubs,Bourgogne-Franche-Comté,SP98,82,75,7,1.975,2.049,2.06,2.259
+2026-12-08,26,Drôme,Auvergne-Rhône-Alpes,E10,98,96,2,1.839,1.897,1.921,2.283
+2026-12-08,26,Drôme,Auvergne-Rhône-Alpes,E85,64,60,4,0.799,0.867,0.883,1.089
+2026-12-08,26,Drôme,Auvergne-Rhône-Alpes,GPLc,31,24,7,1.039,1.11,1.113,1.189
+2026-12-08,26,Drôme,Auvergne-Rhône-Alpes,Gazole,119,117,2,1.886,2.019,2.043,2.442
+2026-12-08,26,Drôme,Auvergne-Rhône-Alpes,SP95,39,33,6,1.929,1.969,1.978,2.178
+2026-12-08,26,Drôme,Auvergne-Rhône-Alpes,SP98,96,93,3,1.95,1.999,2.032,2.433
+2026-12-08,27,Eure,Normandie,E10,86,84,2,1.81,1.899,1.901,2.069
+2026-12-08,27,Eure,Normandie,E85,57,51,6,0.809,0.858,0.882,1.149
+2026-12-08,27,Eure,Normandie,GPLc,20,18,2,0.999,1.049,1.072,1.215
+2026-12-08,27,Eure,Normandie,Gazole,97,95,2,1.855,1.981,1.993,2.214
+2026-12-08,27,Eure,Normandie,SP95,22,19,3,1.86,1.969,1.977,2.185
+2026-12-08,27,Eure,Normandie,SP98,92,88,4,1.899,1.989,1.993,2.169
+2026-12-08,28,Eure-et-Loir,Centre-Val de Loire,E10,69,67,2,1.82,1.879,1.922,2.251
+2026-12-08,28,Eure-et-Loir,Centre-Val de Loire,E85,30,29,1,0.805,0.859,0.876,0.995
+2026-12-08,28,Eure-et-Loir,Centre-Val de Loire,GPLc,14,7,7,0.999,1.036,1.067,1.259
+2026-12-08,28,Eure-et-Loir,Centre-Val de Loire,Gazole,78,76,2,1.878,1.975,2.012,2.42
+2026-12-08,28,Eure-et-Loir,Centre-Val de Loire,SP95,24,20,4,1.878,1.93,1.939,1.995
+2026-12-08,28,Eure-et-Loir,Centre-Val de Loire,SP98,73,70,3,1.924,1.977,2.012,2.401
+2026-12-08,29,Finistère,Bretagne,E10,112,109,3,1.819,1.865,1.874,2.069
+2026-12-08,29,Finistère,Bretagne,E85,49,45,4,0.799,0.858,0.862,0.935
+2026-12-08,29,Finistère,Bretagne,GPLc,24,19,5,0.99,1.02,1.039,1.199
+2026-12-08,29,Finistère,Bretagne,Gazole,144,143,1,1.9,1.969,1.984,2.199
+2026-12-08,29,Finistère,Bretagne,SP95,76,68,8,1.868,1.919,1.932,2.106
+2026-12-08,29,Finistère,Bretagne,SP98,115,114,1,1.919,1.97,1.985,2.279
+2026-12-08,2A,Corse-du-Sud,Corse,E10,3,0,3,,,,
+2026-12-08,2A,Corse-du-Sud,Corse,E85,2,0,2,,,,
+2026-12-08,2A,Corse-du-Sud,Corse,GPLc,6,5,1,1.38,1.409,1.402,1.42
+2026-12-08,2A,Corse-du-Sud,Corse,Gazole,59,59,0,2.039,2.142,2.142,2.321
+2026-12-08,2A,Corse-du-Sud,Corse,SP95,59,59,0,1.92,1.985,2.0,2.198
+2026-12-08,2A,Corse-du-Sud,Corse,SP98,1,0,1,,,,
+2026-12-08,2B,Haute-Corse,Corse,E10,3,0,3,,,,
+2026-12-08,2B,Haute-Corse,Corse,E85,3,0,3,,,,
+2026-12-08,2B,Haute-Corse,Corse,GPLc,10,7,3,1.3,1.35,1.353,1.394
+2026-12-08,2B,Haute-Corse,Corse,Gazole,66,66,0,2.045,2.16,2.137,2.23
+2026-12-08,2B,Haute-Corse,Corse,SP95,66,66,0,1.94,1.99,1.99,2.19
+2026-12-08,2B,Haute-Corse,Corse,SP98,4,0,4,,,,
+2026-12-08,30,Gard,Occitanie,E10,109,104,5,1.848,1.899,1.919,2.144
+2026-12-08,30,Gard,Occitanie,E85,70,66,4,0.819,0.86,0.874,1.059
+2026-12-08,30,Gard,Occitanie,GPLc,28,18,10,0.995,1.119,1.116,1.22
+2026-12-08,30,Gard,Occitanie,Gazole,137,130,7,1.927,1.999,2.035,2.484
+2026-12-08,30,Gard,Occitanie,SP95,55,39,16,1.899,1.979,1.982,2.21
+2026-12-08,30,Gard,Occitanie,SP98,111,105,6,1.957,1.999,2.028,2.38
+2026-12-08,31,Haute-Garonne,Occitanie,E10,176,169,7,1.83,1.895,1.914,2.222
+2026-12-08,31,Haute-Garonne,Occitanie,E85,122,109,13,0.8,0.858,0.884,1.039
+2026-12-08,31,Haute-Garonne,Occitanie,GPLc,60,38,22,0.989,1.094,1.086,1.199
+2026-12-08,31,Haute-Garonne,Occitanie,Gazole,193,191,2,1.893,1.999,2.028,2.273
+2026-12-08,31,Haute-Garonne,Occitanie,SP95,51,40,11,1.915,1.958,1.969,2.19
+2026-12-08,31,Haute-Garonne,Occitanie,SP98,177,160,17,1.936,1.995,2.01,2.372
+2026-12-08,32,Gers,Occitanie,E10,38,37,1,1.867,1.916,1.926,2.06
+2026-12-08,32,Gers,Occitanie,E85,16,14,2,0.839,0.867,0.903,1.099
+2026-12-08,32,Gers,Occitanie,GPLc,10,7,3,0.999,1.11,1.109,1.24
+2026-12-08,32,Gers,Occitanie,Gazole,49,48,1,1.965,2.029,2.05,2.25
+2026-12-08,32,Gers,Occitanie,SP95,21,15,6,1.939,1.99,1.976,1.999
+2026-12-08,32,Gers,Occitanie,SP98,37,36,1,1.964,2.019,2.036,2.349
+2026-12-08,33,Gironde,Nouvelle-Aquitaine,E10,198,190,8,1.82,1.874,1.902,2.25
+2026-12-08,33,Gironde,Nouvelle-Aquitaine,E85,109,104,5,0.73,0.842,0.849,1.151
+2026-12-08,33,Gironde,Nouvelle-Aquitaine,GPLc,58,38,20,0.979,1.054,1.075,1.331
+2026-12-08,33,Gironde,Nouvelle-Aquitaine,Gazole,228,222,6,1.833,1.984,2.02,2.43
+2026-12-08,33,Gironde,Nouvelle-Aquitaine,SP95,82,67,15,1.879,1.942,1.956,2.24
+2026-12-08,33,Gironde,Nouvelle-Aquitaine,SP98,199,192,7,1.919,1.987,2.01,2.499
+2026-12-08,34,Hérault,Occitanie,E10,148,144,4,1.843,1.894,1.913,2.279
+2026-12-08,34,Hérault,Occitanie,E85,90,83,7,0.743,0.865,0.885,1.099
+2026-12-08,34,Hérault,Occitanie,GPLc,39,28,11,1.059,1.104,1.111,1.206
+2026-12-08,34,Hérault,Occitanie,Gazole,163,160,3,1.898,2.007,2.034,2.305
+2026-12-08,34,Hérault,Occitanie,SP95,42,32,10,1.906,1.969,1.97,2.099
+2026-12-08,34,Hérault,Occitanie,SP98,144,136,8,1.929,1.992,2.02,2.429
+2026-12-08,35,Ille-et-Vilaine,Bretagne,E10,126,119,7,1.829,1.879,1.895,2.269
+2026-12-08,35,Ille-et-Vilaine,Bretagne,E85,69,63,6,0.749,0.858,0.851,1.059
+2026-12-08,35,Ille-et-Vilaine,Bretagne,GPLc,37,24,13,0.929,0.998,1.016,1.176
+2026-12-08,35,Ille-et-Vilaine,Bretagne,Gazole,149,147,2,1.918,1.979,2.01,2.43
+2026-12-08,35,Ille-et-Vilaine,Bretagne,SP95,55,47,8,1.879,1.949,1.945,2.1
+2026-12-08,35,Ille-et-Vilaine,Bretagne,SP98,129,118,11,1.928,1.979,1.989,2.329
+2026-12-08,36,Indre,Centre-Val de Loire,E10,38,36,2,1.845,1.922,1.924,2.139
+2026-12-08,36,Indre,Centre-Val de Loire,E85,17,17,0,0.839,0.919,0.952,1.292
+2026-12-08,36,Indre,Centre-Val de Loire,GPLc,7,3,4,1.039,1.039,1.055,1.086
+2026-12-08,36,Indre,Centre-Val de Loire,Gazole,48,47,1,1.96,2.019,2.046,2.3
+2026-12-08,36,Indre,Centre-Val de Loire,SP95,24,22,2,1.91,1.968,1.968,2.009
+2026-12-08,36,Indre,Centre-Val de Loire,SP98,40,36,4,1.96,2.002,2.013,2.129
+2026-12-08,37,Indre-et-Loire,Centre-Val de Loire,E10,72,65,7,1.824,1.899,1.914,2.199
+2026-12-08,37,Indre-et-Loire,Centre-Val de Loire,E85,37,34,3,0.839,0.869,0.882,1.059
+2026-12-08,37,Indre-et-Loire,Centre-Val de Loire,GPLc,21,16,5,0.999,1.064,1.088,1.199
+2026-12-08,37,Indre-et-Loire,Centre-Val de Loire,Gazole,92,90,2,1.865,1.989,2.018,2.299
+2026-12-08,37,Indre-et-Loire,Centre-Val de Loire,SP95,38,33,5,1.879,1.97,1.968,2.099
+2026-12-08,37,Indre-et-Loire,Centre-Val de Loire,SP98,85,79,6,1.922,1.99,2.006,2.379
+2026-12-08,38,Isère,Auvergne-Rhône-Alpes,E10,166,158,8,1.838,1.901,1.921,2.312
+2026-12-08,38,Isère,Auvergne-Rhône-Alpes,E85,88,78,10,0.659,0.864,0.889,1.089
+2026-12-08,38,Isère,Auvergne-Rhône-Alpes,GPLc,35,23,12,0.939,1.01,1.049,1.189
+2026-12-08,38,Isère,Auvergne-Rhône-Alpes,Gazole,191,187,4,1.846,1.999,2.04,2.444
+2026-12-08,38,Isère,Auvergne-Rhône-Alpes,SP95,59,43,16,1.899,1.971,1.983,2.239
+2026-12-08,38,Isère,Auvergne-Rhône-Alpes,SP98,171,162,9,1.93,1.999,2.02,2.462
+2026-12-08,39,Jura,Bourgogne-Franche-Comté,E10,53,48,5,1.845,1.918,1.925,2.149
+2026-12-08,39,Jura,Bourgogne-Franche-Comté,E85,27,24,3,0.819,0.896,0.897,0.999
+2026-12-08,39,Jura,Bourgogne-Franche-Comté,GPLc,15,13,2,1.01,1.099,1.112,1.205
+2026-12-08,39,Jura,Bourgogne-Franche-Comté,Gazole,77,75,2,1.929,2.043,2.063,2.499
+2026-12-08,39,Jura,Bourgogne-Franche-Comté,SP95,34,27,7,1.899,2.059,2.069,2.299
+2026-12-08,39,Jura,Bourgogne-Franche-Comté,SP98,62,55,7,1.959,2.049,2.075,2.999
+2026-12-08,40,Landes,Nouvelle-Aquitaine,E10,84,83,1,1.845,1.899,1.933,2.299
+2026-12-08,40,Landes,Nouvelle-Aquitaine,E85,48,43,5,0.8,0.858,0.863,1.059
+2026-12-08,40,Landes,Nouvelle-Aquitaine,GPLc,22,16,6,0.979,1.073,1.082,1.185
+2026-12-08,40,Landes,Nouvelle-Aquitaine,Gazole,103,103,0,1.946,1.999,2.041,2.482
+2026-12-08,40,Landes,Nouvelle-Aquitaine,SP95,43,41,2,1.895,1.968,1.979,2.299
+2026-12-08,40,Landes,Nouvelle-Aquitaine,SP98,77,75,2,1.955,1.999,2.033,2.31
+2026-12-08,41,Loir-et-Cher,Centre-Val de Loire,E10,52,49,3,1.863,1.939,1.955,2.251
+2026-12-08,41,Loir-et-Cher,Centre-Val de Loire,E85,30,27,3,0.839,0.89,0.919,1.149
+2026-12-08,41,Loir-et-Cher,Centre-Val de Loire,GPLc,16,13,3,0.955,1.034,1.042,1.174
+2026-12-08,41,Loir-et-Cher,Centre-Val de Loire,Gazole,64,61,3,1.957,1.999,2.045,2.487
+2026-12-08,41,Loir-et-Cher,Centre-Val de Loire,SP95,24,19,5,1.919,1.989,1.988,2.116
+2026-12-08,41,Loir-et-Cher,Centre-Val de Loire,SP98,56,51,5,1.969,1.999,2.042,2.401
+2026-12-08,42,Loire,Auvergne-Rhône-Alpes,E10,102,99,3,1.851,1.906,1.927,2.312
+2026-12-08,42,Loire,Auvergne-Rhône-Alpes,E85,62,54,8,0.744,0.899,0.892,1.059
+2026-12-08,42,Loire,Auvergne-Rhône-Alpes,GPLc,21,16,5,0.994,1.029,1.062,1.259
+2026-12-08,42,Loire,Auvergne-Rhône-Alpes,Gazole,128,125,3,1.922,2.012,2.038,2.391
+2026-12-08,42,Loire,Auvergne-Rhône-Alpes,SP95,49,39,10,1.929,1.99,1.993,2.195
+2026-12-08,42,Loire,Auvergne-Rhône-Alpes,SP98,94,89,5,1.963,1.999,2.029,2.462
+2026-12-08,43,Haute-Loire,Auvergne-Rhône-Alpes,E10,33,32,1,1.859,1.929,1.925,2.08
+2026-12-08,43,Haute-Loire,Auvergne-Rhône-Alpes,E85,20,18,2,0.839,0.858,0.877,0.949
+2026-12-08,43,Haute-Loire,Auvergne-Rhône-Alpes,GPLc,8,5,3,1.076,1.124,1.169,1.37
+2026-12-08,43,Haute-Loire,Auvergne-Rhône-Alpes,Gazole,54,52,2,1.909,2.018,2.048,2.41
+2026-12-08,43,Haute-Loire,Auvergne-Rhône-Alpes,SP95,26,22,4,1.92,1.979,1.975,2.099
+2026-12-08,43,Haute-Loire,Auvergne-Rhône-Alpes,SP98,36,34,2,1.979,1.999,2.032,2.35
+2026-12-08,44,Loire-Atlantique,Pays de la Loire,E10,142,124,18,1.818,1.876,1.89,2.059
+2026-12-08,44,Loire-Atlantique,Pays de la Loire,E85,73,72,1,0.749,0.858,0.853,1.059
+2026-12-08,44,Loire-Atlantique,Pays de la Loire,GPLc,47,35,12,0.932,0.999,1.015,1.189
+2026-12-08,44,Loire-Atlantique,Pays de la Loire,Gazole,174,165,9,1.859,1.969,2.002,2.332
+2026-12-08,44,Loire-Atlantique,Pays de la Loire,SP95,53,45,8,1.875,1.949,1.959,2.115
+2026-12-08,44,Loire-Atlantique,Pays de la Loire,SP98,157,145,12,1.91,1.97,1.987,2.239
+2026-12-08,45,Loiret,Centre-Val de Loire,E10,98,91,7,1.847,1.899,1.919,2.059
+2026-12-08,45,Loiret,Centre-Val de Loire,E85,52,47,5,0.795,0.858,0.881,1.09
+2026-12-08,45,Loiret,Centre-Val de Loire,GPLc,26,19,7,0.989,1.059,1.064,1.359
+2026-12-08,45,Loiret,Centre-Val de Loire,Gazole,113,108,5,1.919,1.993,2.018,2.251
+2026-12-08,45,Loiret,Centre-Val de Loire,SP95,31,19,12,1.933,1.959,1.983,2.069
+2026-12-08,45,Loiret,Centre-Val de Loire,SP98,106,100,6,1.937,1.99,2.007,2.239
+2026-12-08,46,Lot,Occitanie,E10,55,51,4,1.849,1.905,1.934,2.177
+2026-12-08,46,Lot,Occitanie,E85,25,22,3,0.819,0.858,0.879,1.159
+2026-12-08,46,Lot,Occitanie,GPLc,10,8,2,1.064,1.101,1.11,1.174
+2026-12-08,46,Lot,Occitanie,Gazole,63,59,4,1.86,2.02,2.05,2.405
+2026-12-08,46,Lot,Occitanie,SP95,18,11,7,1.88,1.989,1.97,1.99
+2026-12-08,46,Lot,Occitanie,SP98,56,53,3,1.949,1.995,2.023,2.293
+2026-12-08,47,Lot-et-Garonne,Nouvelle-Aquitaine,E10,67,64,3,1.839,1.899,1.917,2.159
+2026-12-08,47,Lot-et-Garonne,Nouvelle-Aquitaine,E85,38,38,0,0.79,0.858,0.874,1.039
+2026-12-08,47,Lot-et-Garonne,Nouvelle-Aquitaine,GPLc,11,9,2,1.01,1.164,1.139,1.199
+2026-12-08,47,Lot-et-Garonne,Nouvelle-Aquitaine,Gazole,84,82,2,1.899,1.994,2.022,2.365
+2026-12-08,47,Lot-et-Garonne,Nouvelle-Aquitaine,SP95,39,38,1,1.886,1.949,1.962,2.209
+2026-12-08,47,Lot-et-Garonne,Nouvelle-Aquitaine,SP98,60,59,1,1.931,1.99,2.013,2.198
+2026-12-08,48,Lozère,Occitanie,E10,25,25,0,1.87,1.959,1.945,2.039
+2026-12-08,48,Lozère,Occitanie,E85,13,13,0,0.795,0.899,0.897,0.988
+2026-12-08,48,Lozère,Occitanie,GPLc,2,1,1,1.15,1.15,1.15,1.15
+2026-12-08,48,Lozère,Occitanie,Gazole,37,37,0,1.939,2.059,2.062,2.279
+2026-12-08,48,Lozère,Occitanie,SP95,14,13,1,1.872,1.999,2.019,2.259
+2026-12-08,48,Lozère,Occitanie,SP98,22,22,0,1.989,2.049,2.083,2.319
+2026-12-08,49,Maine-et-Loire,Pays de la Loire,E10,87,79,8,1.83,1.895,1.912,2.329
+2026-12-08,49,Maine-et-Loire,Pays de la Loire,E85,47,44,3,0.789,0.853,0.856,0.989
+2026-12-08,49,Maine-et-Loire,Pays de la Loire,GPLc,23,17,6,0.992,1.079,1.13,1.899
+2026-12-08,49,Maine-et-Loire,Pays de la Loire,Gazole,108,107,1,1.919,1.989,2.012,2.329
+2026-12-08,49,Maine-et-Loire,Pays de la Loire,SP95,38,31,7,1.899,1.979,1.97,2.089
+2026-12-08,49,Maine-et-Loire,Pays de la Loire,SP98,91,83,8,1.937,1.989,2.015,2.509
+2026-12-08,50,Manche,Normandie,E10,86,85,1,1.843,1.909,1.92,2.245
+2026-12-08,50,Manche,Normandie,E85,50,42,8,0.798,0.859,0.87,1.059
+2026-12-08,50,Manche,Normandie,GPLc,21,13,8,0.99,1.02,1.056,1.176
+2026-12-08,50,Manche,Normandie,Gazole,122,120,2,1.879,1.999,2.022,2.256
+2026-12-08,50,Manche,Normandie,SP95,51,43,8,1.899,1.969,1.964,2.075
+2026-12-08,50,Manche,Normandie,SP98,100,95,5,1.894,1.99,2.004,2.395
+2026-12-08,51,Marne,Grand Est,E10,80,77,3,1.85,1.897,1.91,2.243
+2026-12-08,51,Marne,Grand Est,E85,49,45,4,0.819,0.863,0.879,1.039
+2026-12-08,51,Marne,Grand Est,GPLc,28,19,9,0.979,1.008,1.068,1.329
+2026-12-08,51,Marne,Grand Est,Gazole,89,87,2,1.899,1.999,2.037,2.315
+2026-12-08,51,Marne,Grand Est,SP95,23,18,5,1.909,1.99,2.004,2.199
+2026-12-08,51,Marne,Grand Est,SP98,85,81,4,1.954,1.99,2.015,2.393
+2026-12-08,52,Haute-Marne,Grand Est,E10,39,36,3,1.846,1.924,1.941,2.099
+2026-12-08,52,Haute-Marne,Grand Est,E85,23,20,3,0.839,0.892,0.908,1.019
+2026-12-08,52,Haute-Marne,Grand Est,GPLc,14,8,6,1.119,1.164,1.167,1.205
+2026-12-08,52,Haute-Marne,Grand Est,Gazole,50,48,2,1.939,2.044,2.059,2.329
+2026-12-08,52,Haute-Marne,Grand Est,SP95,16,13,3,1.932,2.069,2.05,2.299
+2026-12-08,52,Haute-Marne,Grand Est,SP98,41,36,5,1.939,2.014,2.056,2.349
+2026-12-08,53,Mayenne,Pays de la Loire,E10,37,34,3,1.826,1.899,1.912,2.069
+2026-12-08,53,Mayenne,Pays de la Loire,E85,16,14,2,0.766,0.878,0.864,0.999
+2026-12-08,53,Mayenne,Pays de la Loire,GPLc,16,12,4,0.969,1.043,1.035,1.089
+2026-12-08,53,Mayenne,Pays de la Loire,Gazole,55,54,1,1.922,1.999,2.01,2.249
+2026-12-08,53,Mayenne,Pays de la Loire,SP95,31,27,4,1.911,1.948,1.953,1.999
+2026-12-08,53,Mayenne,Pays de la Loire,SP98,48,45,3,1.936,1.99,2.006,2.169
+2026-12-08,54,Meurthe-et-Moselle,Grand Est,E10,70,62,8,1.834,1.904,1.928,2.089
+2026-12-08,54,Meurthe-et-Moselle,Grand Est,E85,42,37,5,0.836,0.899,0.907,1.313
+2026-12-08,54,Meurthe-et-Moselle,Grand Est,GPLc,24,13,11,0.999,1.075,1.053,1.146
+2026-12-08,54,Meurthe-et-Moselle,Grand Est,Gazole,94,88,6,1.865,2.029,2.071,2.5
+2026-12-08,54,Meurthe-et-Moselle,Grand Est,SP95,39,28,11,1.912,1.99,2.002,2.35
+2026-12-08,54,Meurthe-et-Moselle,Grand Est,SP98,79,71,8,1.927,2.023,2.039,2.299
+2026-12-08,55,Meuse,Grand Est,E10,29,28,1,1.859,1.889,1.909,2.037
+2026-12-08,55,Meuse,Grand Est,E85,12,12,0,0.839,0.849,0.868,0.923
+2026-12-08,55,Meuse,Grand Est,GPLc,7,5,2,1.07,1.075,1.111,1.17
+2026-12-08,55,Meuse,Grand Est,Gazole,37,35,2,1.948,1.999,2.025,2.258
+2026-12-08,55,Meuse,Grand Est,SP95,12,11,1,1.899,1.959,1.985,2.199
+2026-12-08,55,Meuse,Grand Est,SP98,29,27,2,1.959,1.99,2.024,2.299
+2026-12-08,56,Morbihan,Bretagne,E10,119,116,3,1.807,1.878,1.886,2.115
+2026-12-08,56,Morbihan,Bretagne,E85,58,53,5,0.748,0.858,0.852,1.163
+2026-12-08,56,Morbihan,Bretagne,GPLc,28,20,8,0.925,1.058,1.047,1.159
+2026-12-08,56,Morbihan,Bretagne,Gazole,143,142,1,1.895,1.979,2.006,2.412
+2026-12-08,56,Morbihan,Bretagne,SP95,57,47,10,1.857,1.95,1.988,2.6
+2026-12-08,56,Morbihan,Bretagne,SP98,116,112,4,1.919,1.969,1.979,2.215
+2026-12-08,57,Moselle,Grand Est,E10,116,103,13,1.85,1.929,1.941,2.099
+2026-12-08,57,Moselle,Grand Est,E85,47,41,6,0.8,0.899,0.889,0.999
+2026-12-08,57,Moselle,Grand Est,GPLc,28,20,8,0.929,1.009,1.034,1.184
+2026-12-08,57,Moselle,Grand Est,Gazole,131,117,14,1.899,2.029,2.061,2.284
+2026-12-08,57,Moselle,Grand Est,SP95,40,30,10,1.888,1.99,1.997,2.1
+2026-12-08,57,Moselle,Grand Est,SP98,114,101,13,1.949,2.015,2.052,2.259
+2026-12-08,58,Nièvre,Bourgogne-Franche-Comté,E10,41,38,3,1.839,1.904,1.918,2.069
+2026-12-08,58,Nièvre,Bourgogne-Franche-Comté,E85,22,20,2,0.837,0.858,0.872,0.994
+2026-12-08,58,Nièvre,Bourgogne-Franche-Comté,GPLc,9,6,3,0.998,1.044,1.04,1.105
+2026-12-08,58,Nièvre,Bourgogne-Franche-Comté,Gazole,59,58,1,1.879,2.047,2.035,2.245
+2026-12-08,58,Nièvre,Bourgogne-Franche-Comté,SP95,31,28,3,1.924,2.039,2.034,2.179
+2026-12-08,58,Nièvre,Bourgogne-Franche-Comté,SP98,49,46,3,1.944,2.052,2.047,2.199
+2026-12-08,59,Nord,Hauts-de-France,E10,228,221,7,1.815,1.889,1.897,2.179
+2026-12-08,59,Nord,Hauts-de-France,E85,140,130,10,0.786,0.869,0.875,1.239
+2026-12-08,59,Nord,Hauts-de-France,GPLc,56,31,25,0.989,1.049,1.076,1.221
+2026-12-08,59,Nord,Hauts-de-France,Gazole,252,246,6,1.842,1.994,2.016,2.49
+2026-12-08,59,Nord,Hauts-de-France,SP95,52,34,18,1.833,1.94,1.952,2.099
+2026-12-08,59,Nord,Hauts-de-France,SP98,230,218,12,1.925,1.979,1.991,2.339
+2026-12-08,60,Oise,Hauts-de-France,E10,100,90,10,1.845,1.897,1.904,1.99
+2026-12-08,60,Oise,Hauts-de-France,E85,60,51,9,0.829,0.868,0.883,1.059
+2026-12-08,60,Oise,Hauts-de-France,GPLc,24,15,9,0.866,1.064,1.068,1.179
+2026-12-08,60,Oise,Hauts-de-France,Gazole,116,112,4,1.886,1.999,2.007,2.221
+2026-12-08,60,Oise,Hauts-de-France,SP95,43,30,13,1.895,1.95,1.957,2.079
+2026-12-08,60,Oise,Hauts-de-France,SP98,105,90,15,1.939,1.99,1.997,2.213
+2026-12-08,61,Orne,Normandie,E10,43,39,4,1.838,1.896,1.903,2.056
+2026-12-08,61,Orne,Normandie,E85,22,18,4,0.839,0.86,0.903,1.146
+2026-12-08,61,Orne,Normandie,GPLc,10,7,3,1.039,1.089,1.09,1.211
+2026-12-08,61,Orne,Normandie,Gazole,59,57,2,1.899,1.999,2.035,2.221
+2026-12-08,61,Orne,Normandie,SP95,27,22,5,1.875,1.99,1.986,2.15
+2026-12-08,61,Orne,Normandie,SP98,49,44,5,1.915,1.99,2.011,2.179
+2026-12-08,62,Pas-de-Calais,Hauts-de-France,E10,201,193,8,1.779,1.889,1.894,2.139
+2026-12-08,62,Pas-de-Calais,Hauts-de-France,E85,118,97,21,0.731,0.866,0.872,1.089
+2026-12-08,62,Pas-de-Calais,Hauts-de-France,GPLc,54,27,27,0.969,1.034,1.064,1.199
+2026-12-08,62,Pas-de-Calais,Hauts-de-France,Gazole,229,223,6,1.879,1.992,2.018,2.484
+2026-12-08,62,Pas-de-Calais,Hauts-de-France,SP95,72,47,25,1.859,1.949,1.96,2.178
+2026-12-08,62,Pas-de-Calais,Hauts-de-France,SP98,208,197,11,1.888,1.989,1.999,2.386
+2026-12-08,63,Puy-de-Dôme,Auvergne-Rhône-Alpes,E10,102,100,2,1.85,1.898,1.915,2.139
+2026-12-08,63,Puy-de-Dôme,Auvergne-Rhône-Alpes,E85,52,50,2,0.811,0.858,0.89,1.059
+2026-12-08,63,Puy-de-Dôme,Auvergne-Rhône-Alpes,GPLc,15,9,6,0.979,1.14,1.087,1.189
+2026-12-08,63,Puy-de-Dôme,Auvergne-Rhône-Alpes,Gazole,119,115,4,1.939,2.0,2.04,2.434
+2026-12-08,63,Puy-de-Dôme,Auvergne-Rhône-Alpes,SP95,38,28,10,1.949,1.978,1.997,2.313
+2026-12-08,63,Puy-de-Dôme,Auvergne-Rhône-Alpes,SP98,102,98,4,1.959,1.995,2.008,2.189
+2026-12-08,64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,E10,91,89,2,1.811,1.889,1.904,2.149
+2026-12-08,64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,E85,51,47,4,0.769,0.858,0.904,1.899
+2026-12-08,64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,GPLc,23,12,11,0.979,1.098,1.093,1.159
+2026-12-08,64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,Gazole,116,115,1,1.886,1.997,2.025,2.299
+2026-12-08,64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,SP95,45,44,1,1.895,1.969,1.986,2.3
+2026-12-08,64,Pyrénées-Atlantiques,Nouvelle-Aquitaine,SP98,98,96,2,1.931,1.99,2.021,2.4
+2026-12-08,65,Hautes-Pyrénées,Occitanie,E10,39,39,0,1.87,1.899,1.925,2.1
+2026-12-08,65,Hautes-Pyrénées,Occitanie,E85,22,22,0,0.858,0.935,0.977,2.249
+2026-12-08,65,Hautes-Pyrénées,Occitanie,GPLc,7,4,3,0.999,1.154,1.148,1.284
+2026-12-08,65,Hautes-Pyrénées,Occitanie,Gazole,50,50,0,1.915,2.029,2.062,2.35
+2026-12-08,65,Hautes-Pyrénées,Occitanie,SP95,19,15,4,1.928,1.99,2.017,2.35
+2026-12-08,65,Hautes-Pyrénées,Occitanie,SP98,43,41,2,1.975,1.999,2.037,2.4
+2026-12-08,66,Pyrénées-Orientales,Occitanie,E10,64,63,1,1.853,1.899,1.916,2.11
+2026-12-08,66,Pyrénées-Orientales,Occitanie,E85,40,39,1,0.797,0.859,0.882,1.09
+2026-12-08,66,Pyrénées-Orientales,Occitanie,GPLc,9,7,2,0.999,1.099,1.11,1.177
+2026-12-08,66,Pyrénées-Orientales,Occitanie,Gazole,72,71,1,1.899,1.999,2.026,2.35
+2026-12-08,66,Pyrénées-Orientales,Occitanie,SP95,19,17,2,1.883,1.939,1.966,2.14
+2026-12-08,66,Pyrénées-Orientales,Occitanie,SP98,56,56,0,1.931,1.993,2.01,2.169
+2026-12-08,67,Bas-Rhin,Grand Est,E10,133,116,17,1.842,1.929,1.938,2.146
+2026-12-08,67,Bas-Rhin,Grand Est,E85,61,47,14,0.825,0.899,0.911,1.422
+2026-12-08,67,Bas-Rhin,Grand Est,GPLc,33,17,16,0.939,1.007,1.074,1.2
+2026-12-08,67,Bas-Rhin,Grand Est,Gazole,147,128,19,1.968,2.037,2.063,2.289
+2026-12-08,67,Bas-Rhin,Grand Est,SP95,47,26,21,1.925,1.973,1.986,2.149
+2026-12-08,67,Bas-Rhin,Grand Est,SP98,135,110,25,1.951,1.999,2.027,2.239
+2026-12-08,68,Haut-Rhin,Grand Est,E10,96,85,11,1.876,1.939,1.945,2.009
+2026-12-08,68,Haut-Rhin,Grand Est,E85,53,48,5,0.819,0.867,0.894,1.149
+2026-12-08,68,Haut-Rhin,Grand Est,GPLc,18,12,6,0.988,1.099,1.088,1.148
+2026-12-08,68,Haut-Rhin,Grand Est,Gazole,113,93,20,1.979,2.059,2.073,2.332
+2026-12-08,68,Haut-Rhin,Grand Est,SP95,33,25,8,1.929,1.989,2.006,2.169
+2026-12-08,68,Haut-Rhin,Grand Est,SP98,106,90,16,1.959,2.019,2.041,2.216
+2026-12-08,69,Rhône,Auvergne-Rhône-Alpes,E10,179,173,6,1.847,1.909,1.928,2.169
+2026-12-08,69,Rhône,Auvergne-Rhône-Alpes,E85,99,83,16,0.78,0.908,0.914,1.284
+2026-12-08,69,Rhône,Auvergne-Rhône-Alpes,GPLc,46,24,22,0.99,1.075,1.074,1.185
+2026-12-08,69,Rhône,Auvergne-Rhône-Alpes,Gazole,200,196,4,1.913,2.039,2.056,2.56
+2026-12-08,69,Rhône,Auvergne-Rhône-Alpes,SP95,60,42,18,1.898,1.99,1.99,2.4
+2026-12-08,69,Rhône,Auvergne-Rhône-Alpes,SP98,167,162,5,1.948,1.999,2.029,2.319
+2026-12-08,70,Haute-Saône,Bourgogne-Franche-Comté,E10,43,40,3,1.879,1.899,1.918,2.099
+2026-12-08,70,Haute-Saône,Bourgogne-Franche-Comté,E85,19,18,1,0.839,0.858,0.872,0.99
+2026-12-08,70,Haute-Saône,Bourgogne-Franche-Comté,GPLc,6,4,2,1.06,1.06,1.06,1.06
+2026-12-08,70,Haute-Saône,Bourgogne-Franche-Comté,Gazole,55,49,6,1.938,2.01,2.025,2.19
+2026-12-08,70,Haute-Saône,Bourgogne-Franche-Comté,SP95,16,16,0,1.901,1.99,2.001,2.099
+2026-12-08,70,Haute-Saône,Bourgogne-Franche-Comté,SP98,40,35,5,1.946,2.026,2.034,2.149
+2026-12-08,71,Saône-et-Loire,Bourgogne-Franche-Comté,E10,104,100,4,1.839,1.899,1.922,2.199
+2026-12-08,71,Saône-et-Loire,Bourgogne-Franche-Comté,E85,57,51,6,0.72,0.869,0.889,1.238
+2026-12-08,71,Saône-et-Loire,Bourgogne-Franche-Comté,GPLc,21,13,8,0.956,1.059,1.065,1.177
+2026-12-08,71,Saône-et-Loire,Bourgogne-Franche-Comté,Gazole,144,142,2,1.899,2.022,2.037,2.3
+2026-12-08,71,Saône-et-Loire,Bourgogne-Franche-Comté,SP95,69,63,6,1.899,1.989,1.993,2.16
+2026-12-08,71,Saône-et-Loire,Bourgogne-Franche-Comté,SP98,123,116,7,1.959,2.003,2.043,2.35
+2026-12-08,72,Sarthe,Pays de la Loire,E10,83,78,5,1.836,1.912,1.94,2.252
+2026-12-08,72,Sarthe,Pays de la Loire,E85,31,28,3,0.839,0.898,0.918,1.069
+2026-12-08,72,Sarthe,Pays de la Loire,GPLc,28,22,6,0.981,1.06,1.073,1.194
+2026-12-08,72,Sarthe,Pays de la Loire,Gazole,97,92,5,1.942,1.999,2.045,2.48
+2026-12-08,72,Sarthe,Pays de la Loire,SP95,41,32,9,1.935,1.969,1.983,2.099
+2026-12-08,72,Sarthe,Pays de la Loire,SP98,85,73,12,1.946,1.999,2.037,2.402
+2026-12-08,73,Savoie,Auvergne-Rhône-Alpes,E10,67,63,4,1.858,1.92,1.953,2.229
+2026-12-08,73,Savoie,Auvergne-Rhône-Alpes,E85,32,29,3,0.789,0.899,0.897,1.089
+2026-12-08,73,Savoie,Auvergne-Rhône-Alpes,GPLc,20,13,7,0.96,1.111,1.12,1.259
+2026-12-08,73,Savoie,Auvergne-Rhône-Alpes,Gazole,92,89,3,1.865,2.059,2.093,2.52
+2026-12-08,73,Savoie,Auvergne-Rhône-Alpes,SP95,41,34,7,1.899,1.99,2.035,2.599
+2026-12-08,73,Savoie,Auvergne-Rhône-Alpes,SP98,76,70,6,1.979,2.032,2.087,2.619
+2026-12-08,74,Haute-Savoie,Auvergne-Rhône-Alpes,E10,97,93,4,1.86,1.919,1.943,2.292
+2026-12-08,74,Haute-Savoie,Auvergne-Rhône-Alpes,E85,51,45,6,0.769,0.869,0.886,1.069
+2026-12-08,74,Haute-Savoie,Auvergne-Rhône-Alpes,GPLc,23,17,6,0.989,1.099,1.083,1.177
+2026-12-08,74,Haute-Savoie,Auvergne-Rhône-Alpes,Gazole,126,120,6,1.923,2.039,2.07,2.569
+2026-12-08,74,Haute-Savoie,Auvergne-Rhône-Alpes,SP95,47,43,4,1.939,1.99,2.002,2.389
+2026-12-08,74,Haute-Savoie,Auvergne-Rhône-Alpes,SP98,110,106,4,1.969,2.014,2.042,2.442
+2026-12-08,75,Paris,Île-de-France,E10,41,36,5,1.857,1.99,1.987,2.32
+2026-12-08,75,Paris,Île-de-France,E85,16,10,6,0.939,0.952,0.958,1.025
+2026-12-08,75,Paris,Île-de-France,GPLc,10,1,9,1.124,1.124,1.124,1.124
+2026-12-08,75,Paris,Île-de-France,Gazole,47,40,7,1.969,2.19,2.203,2.9
+2026-12-08,75,Paris,Île-de-France,SP95,8,4,4,2.149,2.224,2.23,2.32
+2026-12-08,75,Paris,Île-de-France,SP98,44,34,10,1.955,1.997,2.098,2.88
+2026-12-08,76,Seine-Maritime,Normandie,E10,140,135,5,1.809,1.903,1.917,2.134
+2026-12-08,76,Seine-Maritime,Normandie,E85,82,71,11,0.759,0.874,0.877,1.059
+2026-12-08,76,Seine-Maritime,Normandie,GPLc,38,24,14,0.96,1.012,1.031,1.185
+2026-12-08,76,Seine-Maritime,Normandie,Gazole,168,163,5,1.849,1.999,2.026,2.43
+2026-12-08,76,Seine-Maritime,Normandie,SP95,59,47,12,1.859,1.959,1.965,2.1
+2026-12-08,76,Seine-Maritime,Normandie,SP98,150,136,14,1.899,1.99,2.005,2.277
+2026-12-08,77,Seine-et-Marne,Île-de-France,E10,163,157,6,1.848,1.899,1.914,2.16
+2026-12-08,77,Seine-et-Marne,Île-de-France,E85,88,80,8,0.755,0.874,0.897,1.99
+2026-12-08,77,Seine-et-Marne,Île-de-France,GPLc,45,21,24,0.999,1.089,1.096,1.309
+2026-12-08,77,Seine-et-Marne,Île-de-France,Gazole,174,171,3,1.858,1.989,2.015,2.309
+2026-12-08,77,Seine-et-Marne,Île-de-France,SP95,53,33,20,1.885,1.968,1.969,2.069
+2026-12-08,77,Seine-et-Marne,Île-de-France,SP98,165,158,7,1.932,1.99,2.007,2.31
+2026-12-08,78,Yvelines,Île-de-France,E10,134,124,10,1.83,1.899,1.919,2.151
+2026-12-08,78,Yvelines,Île-de-France,E85,71,66,5,0.799,0.911,0.911,1.059
+2026-12-08,78,Yvelines,Île-de-France,GPLc,36,17,19,1.019,1.069,1.091,1.176
+2026-12-08,78,Yvelines,Île-de-France,Gazole,141,135,6,1.884,1.999,2.029,2.224
+2026-12-08,78,Yvelines,Île-de-France,SP95,34,20,14,1.902,1.96,1.966,2.103
+2026-12-08,78,Yvelines,Île-de-France,SP98,135,119,16,1.95,1.99,2.008,2.301
+2026-12-08,79,Deux-Sèvres,Nouvelle-Aquitaine,E10,51,49,2,1.818,1.877,1.905,2.24
+2026-12-08,79,Deux-Sèvres,Nouvelle-Aquitaine,E85,32,29,3,0.781,0.858,0.864,1.039
+2026-12-08,79,Deux-Sèvres,Nouvelle-Aquitaine,GPLc,16,9,7,0.989,1.09,1.105,1.177
+2026-12-08,79,Deux-Sèvres,Nouvelle-Aquitaine,Gazole,70,68,2,1.876,1.978,2.02,2.439
+2026-12-08,79,Deux-Sèvres,Nouvelle-Aquitaine,SP95,31,26,5,1.889,1.949,1.95,2.039
+2026-12-08,79,Deux-Sèvres,Nouvelle-Aquitaine,SP98,56,51,5,1.914,1.99,2.02,2.51
+2026-12-08,80,Somme,Hauts-de-France,E10,91,90,1,1.806,1.888,1.901,2.236
+2026-12-08,80,Somme,Hauts-de-France,E85,51,46,5,0.818,0.858,0.871,1.1
+2026-12-08,80,Somme,Hauts-de-France,GPLc,20,16,4,0.989,1.07,1.089,1.269
+2026-12-08,80,Somme,Hauts-de-France,Gazole,111,108,3,1.839,1.994,2.021,2.434
+2026-12-08,80,Somme,Hauts-de-France,SP95,30,19,11,1.909,1.97,1.97,2.055
+2026-12-08,80,Somme,Hauts-de-France,SP98,95,94,1,1.902,1.99,2.012,2.386
+2026-12-08,81,Tarn,Occitanie,E10,55,55,0,1.82,1.891,1.899,2.04
+2026-12-08,81,Tarn,Occitanie,E85,39,38,1,0.825,0.858,0.885,1.149
+2026-12-08,81,Tarn,Occitanie,GPLc,15,14,1,0.998,1.047,1.057,1.176
+2026-12-08,81,Tarn,Occitanie,Gazole,73,72,1,1.926,1.999,2.02,2.266
+2026-12-08,81,Tarn,Occitanie,SP95,29,24,5,1.915,1.95,1.961,2.07
+2026-12-08,81,Tarn,Occitanie,SP98,60,54,6,1.93,1.99,1.996,2.19
+2026-12-08,82,Tarn-et-Garonne,Occitanie,E10,54,53,1,1.837,1.935,1.941,2.271
+2026-12-08,82,Tarn-et-Garonne,Occitanie,E85,34,29,5,0.839,0.869,0.893,1.159
+2026-12-08,82,Tarn-et-Garonne,Occitanie,GPLc,15,9,6,0.959,1.064,1.065,1.129
+2026-12-08,82,Tarn-et-Garonne,Occitanie,Gazole,64,64,0,1.91,2.04,2.045,2.392
+2026-12-08,82,Tarn-et-Garonne,Occitanie,SP95,20,19,1,1.912,1.97,1.973,2.09
+2026-12-08,82,Tarn-et-Garonne,Occitanie,SP98,54,50,4,1.947,1.999,2.038,2.385
+2026-12-08,83,Var,Provence-Alpes-Côte d'Azur,E10,158,150,8,1.811,1.899,1.916,2.59
+2026-12-08,83,Var,Provence-Alpes-Côte d'Azur,E85,93,87,6,0.8,0.896,0.89,1.059
+2026-12-08,83,Var,Provence-Alpes-Côte d'Azur,GPLc,33,21,12,0.909,1.099,1.098,1.189
+2026-12-08,83,Var,Provence-Alpes-Côte d'Azur,Gazole,176,171,5,1.896,1.999,2.039,2.81
+2026-12-08,83,Var,Provence-Alpes-Côte d'Azur,SP95,57,45,12,1.906,1.959,1.998,2.71
+2026-12-08,83,Var,Provence-Alpes-Côte d'Azur,SP98,156,143,13,1.931,1.998,2.018,2.75
+2026-12-08,84,Vaucluse,Provence-Alpes-Côte d'Azur,E10,93,92,1,1.839,1.899,1.913,2.18
+2026-12-08,84,Vaucluse,Provence-Alpes-Côte d'Azur,E85,67,63,4,0.649,0.869,0.888,1.17
+2026-12-08,84,Vaucluse,Provence-Alpes-Côte d'Azur,GPLc,21,16,5,0.999,1.064,1.078,1.184
+2026-12-08,84,Vaucluse,Provence-Alpes-Côte d'Azur,Gazole,107,105,2,1.927,2.009,2.04,2.408
+2026-12-08,84,Vaucluse,Provence-Alpes-Côte d'Azur,SP95,26,23,3,1.919,1.999,2.006,2.119
+2026-12-08,84,Vaucluse,Provence-Alpes-Côte d'Azur,SP98,85,83,2,1.936,1.994,2.023,2.399
+2026-12-08,85,Vendée,Pays de la Loire,E10,90,85,5,1.828,1.875,1.894,2.099
+2026-12-08,85,Vendée,Pays de la Loire,E85,54,49,5,0.735,0.789,0.828,1.99
+2026-12-08,85,Vendée,Pays de la Loire,GPLc,26,23,3,0.999,1.069,1.071,1.184
+2026-12-08,85,Vendée,Pays de la Loire,Gazole,120,119,1,1.866,1.974,2.02,2.829
+2026-12-08,85,Vendée,Pays de la Loire,SP95,42,37,5,1.899,1.979,1.988,2.613
+2026-12-08,85,Vendée,Pays de la Loire,SP98,100,97,3,1.929,1.971,2.001,2.31
+2026-12-08,86,Vienne,Nouvelle-Aquitaine,E10,63,58,5,1.819,1.889,1.917,2.193
+2026-12-08,86,Vienne,Nouvelle-Aquitaine,E85,32,26,6,0.793,0.839,0.851,0.999
+2026-12-08,86,Vienne,Nouvelle-Aquitaine,GPLc,22,16,6,0.991,1.039,1.044,1.149
+2026-12-08,86,Vienne,Nouvelle-Aquitaine,Gazole,76,74,2,1.854,1.989,2.03,2.45
+2026-12-08,86,Vienne,Nouvelle-Aquitaine,SP95,29,23,6,1.901,1.959,1.957,1.999
+2026-12-08,86,Vienne,Nouvelle-Aquitaine,SP98,63,58,5,1.917,1.989,2.021,2.293
+2026-12-08,87,Haute-Vienne,Nouvelle-Aquitaine,E10,66,64,2,1.836,1.904,1.929,2.252
+2026-12-08,87,Haute-Vienne,Nouvelle-Aquitaine,E85,34,31,3,0.769,0.858,0.856,1.059
+2026-12-08,87,Haute-Vienne,Nouvelle-Aquitaine,GPLc,13,9,4,0.99,1.161,1.15,1.226
+2026-12-08,87,Haute-Vienne,Nouvelle-Aquitaine,Gazole,84,83,1,1.854,1.999,2.044,2.41
+2026-12-08,87,Haute-Vienne,Nouvelle-Aquitaine,SP95,32,30,2,1.899,1.989,1.984,2.22
+2026-12-08,87,Haute-Vienne,Nouvelle-Aquitaine,SP98,69,69,0,1.958,1.999,2.036,2.402
+2026-12-08,88,Vosges,Grand Est,E10,69,63,6,1.865,1.939,1.946,2.049
+2026-12-08,88,Vosges,Grand Est,E85,27,24,3,0.839,0.858,0.875,1.059
+2026-12-08,88,Vosges,Grand Est,GPLc,22,12,10,0.99,1.034,1.035,1.185
+2026-12-08,88,Vosges,Grand Est,Gazole,83,78,5,1.879,2.022,2.033,2.159
+2026-12-08,88,Vosges,Grand Est,SP95,25,20,5,1.919,1.984,1.999,2.14
+2026-12-08,88,Vosges,Grand Est,SP98,74,65,9,1.929,2.019,2.029,2.19
+2026-12-08,89,Yonne,Bourgogne-Franche-Comté,E10,63,60,3,1.876,1.94,1.959,2.148
+2026-12-08,89,Yonne,Bourgogne-Franche-Comté,E85,42,34,8,0.839,0.883,0.906,1.059
+2026-12-08,89,Yonne,Bourgogne-Franche-Comté,GPLc,27,15,12,1.01,1.169,1.155,1.41
+2026-12-08,89,Yonne,Bourgogne-Franche-Comté,Gazole,85,84,1,1.929,2.049,2.074,2.412
+2026-12-08,89,Yonne,Bourgogne-Franche-Comté,SP95,42,33,9,1.949,2.069,2.047,2.35
+2026-12-08,89,Yonne,Bourgogne-Franche-Comté,SP98,74,67,7,1.979,2.049,2.065,2.37
+2026-12-08,90,Territoire de Belfort,Bourgogne-Franche-Comté,E10,13,9,4,1.893,1.913,1.923,1.99
+2026-12-08,90,Territoire de Belfort,Bourgogne-Franche-Comté,E85,7,7,0,0.839,0.869,0.903,0.999
+2026-12-08,90,Territoire de Belfort,Bourgogne-Franche-Comté,GPLc,5,4,1,1.069,1.084,1.096,1.144
+2026-12-08,90,Territoire de Belfort,Bourgogne-Franche-Comté,Gazole,18,14,4,1.962,2.037,2.038,2.099
+2026-12-08,90,Territoire de Belfort,Bourgogne-Franche-Comté,SP95,9,7,2,1.946,1.998,2.026,2.14
+2026-12-08,90,Territoire de Belfort,Bourgogne-Franche-Comté,SP98,16,11,5,1.99,2.0,2.053,2.171
+2026-12-08,91,Essonne,Île-de-France,E10,122,111,11,1.824,1.899,1.903,2.105
+2026-12-08,91,Essonne,Île-de-France,E85,71,62,9,0.782,0.903,0.905,1.059
+2026-12-08,91,Essonne,Île-de-France,GPLc,39,21,18,1.054,1.159,1.165,1.369
+2026-12-08,91,Essonne,Île-de-France,Gazole,129,127,2,1.849,1.999,2.021,2.31
+2026-12-08,91,Essonne,Île-de-France,SP95,37,31,6,1.169,1.939,1.921,2.089
+2026-12-08,91,Essonne,Île-de-France,SP98,125,115,10,1.925,1.985,2.006,2.179
+2026-12-08,92,Hauts-de-Seine,Île-de-France,E10,64,61,3,1.831,1.939,1.936,2.129
+2026-12-08,92,Hauts-de-Seine,Île-de-France,E85,28,24,4,0.889,0.948,0.944,0.995
+2026-12-08,92,Hauts-de-Seine,Île-de-France,GPLc,9,2,7,0.999,1.099,1.099,1.199
+2026-12-08,92,Hauts-de-Seine,Île-de-France,Gazole,68,67,1,1.931,2.158,2.123,2.339
+2026-12-08,92,Hauts-de-Seine,Île-de-France,SP95,8,3,5,1.949,1.99,1.996,2.049
+2026-12-08,92,Hauts-de-Seine,Île-de-France,SP98,65,54,11,1.951,2.064,2.057,2.349
+2026-12-08,93,Seine-Saint-Denis,Île-de-France,E10,80,73,7,1.856,1.929,1.93,2.15
+2026-12-08,93,Seine-Saint-Denis,Île-de-France,E85,36,31,5,0.83,0.934,0.922,1.019
+2026-12-08,93,Seine-Saint-Denis,Île-de-France,GPLc,21,14,7,1.089,1.109,1.131,1.199
+2026-12-08,93,Seine-Saint-Denis,Île-de-France,Gazole,83,81,2,1.922,2.115,2.082,2.235
+2026-12-08,93,Seine-Saint-Denis,Île-de-France,SP95,18,14,4,1.937,1.968,1.986,2.167
+2026-12-08,93,Seine-Saint-Denis,Île-de-France,SP98,76,65,11,1.961,1.99,2.03,2.199
+2026-12-08,94,Val-de-Marne,Île-de-France,E10,78,72,6,1.836,1.958,1.944,2.199
+2026-12-08,94,Val-de-Marne,Île-de-France,E85,35,27,8,0.841,0.957,0.968,1.199
+2026-12-08,94,Val-de-Marne,Île-de-France,GPLc,23,13,10,0.999,1.155,1.163,1.279
+2026-12-08,94,Val-de-Marne,Île-de-France,Gazole,81,79,2,1.922,2.129,2.092,2.279
+2026-12-08,94,Val-de-Marne,Île-de-France,SP95,20,11,9,1.89,1.899,1.962,2.099
+2026-12-08,94,Val-de-Marne,Île-de-France,SP98,76,70,6,1.925,1.99,2.049,2.298
+2026-12-08,95,Val-d'Oise,Île-de-France,E10,106,93,13,1.84,1.915,1.926,2.061
+2026-12-08,95,Val-d'Oise,Île-de-France,E85,56,47,9,0.78,0.909,0.897,1.059
+2026-12-08,95,Val-d'Oise,Île-de-France,GPLc,30,12,18,0.999,1.099,1.116,1.259
+2026-12-08,95,Val-d'Oise,Île-de-France,Gazole,109,101,8,1.872,2.04,2.049,2.239
+2026-12-08,95,Val-d'Oise,Île-de-France,SP95,18,10,8,1.941,1.98,1.987,2.079
+2026-12-08,95,Val-d'Oise,Île-de-France,SP98,104,87,17,1.96,1.99,2.027,2.158
+2026-12-08,UNKNOWN,,,E85,1,1,0,1.399,1.399,1.399,1.399
+2026-12-08,UNKNOWN,,,GPLc,1,1,0,0.6,0.6,0.6,0.6
+2026-12-08,UNKNOWN,,,Gazole,1,1,0,1.53,1.53,1.53,1.53
+2026-12-08,UNKNOWN,,,SP98,1,1,0,1.569,1.569,1.569,1.569
