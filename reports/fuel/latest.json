@@ -1,16 +1,16 @@
 {
-  "run_date": "2026-12-08",
-  "started_at": "2026-12-09T20:51:33.347865Z",
-  "finished_at": "2026-12-09T20:51:39.497865Z",
-  "duration_seconds": 6.15,
+  "run_date": "2026-12-09",
+  "started_at": "2026-12-10T22:34:53.872758Z",
+  "finished_at": "2026-12-10T22:34:59.832758Z",
+  "duration_seconds": 5.96,
   "simulated": false,
   "status": "PASS",
   "pages_requested": 1,
   "urls_found": 1,
   "urls_skipped_by_robots": [],
   "fetch_errors": [],
-  "rows_scraped": 36177,
-  "rows_clean": 36177,
+  "rows_scraped": 36201,
+  "rows_clean": 36201,
   "rows_dropped": 0,
   "dropped_by_reason": {},
   "dropped": [],
@@ -21,12 +21,12 @@
     "title": 0.0,
     "brand": 1.0,
     "category": 0.0,
-    "price": 0.0863,
+    "price": 0.0823,
     "currency": 0.0,
     "unit": 0.0,
     "stock_status": 0.0,
-    "shortage_since": 0.9137,
-    "price_updated_at": 0.0863,
+    "shortage_since": 0.9177,
+    "price_updated_at": 0.0823,
     "address": 0.0,
     "postcode": 0.0,
     "city": 0.0,
@@ -38,54 +38,46 @@
     "longitude": 0.0,
     "road_type": 0.0
   },
-  "anomalies_found": 1,
-  "anomalies_by_flag": {
-    "price_jump": 1
-  },
-  "anomalies": [
-    {
-      "product_id": "13200013-E85",
-      "flag": "price_jump",
-      "detail": "0.799 -> 0.959 (+20.0%)"
-    }
-  ],
-  "prev_run_date": "2026-12-07",
+  "anomalies_found": 0,
+  "anomalies_by_flag": {},
+  "anomalies": [],
+  "prev_run_date": "2026-12-08",
   "changes_by_type": {
-    "PRICE_CHANGE": 1261,
-    "NEW": 47,
-    "BACK_IN_STOCK": 46,
-    "REMOVED": 26,
-    "OUT_OF_STOCK": 16
+    "PRICE_CHANGE": 1133,
+    "NEW": 30,
+    "OUT_OF_STOCK": 21,
+    "BACK_IN_STOCK": 14,
+    "REMOVED": 9
   },
   "checks": [
     {
       "name": "source_published",
       "passed": true,
-      "message": "PrixCarburants_quotidien_20261208.xml downloaded",
+      "message": "PrixCarburants_quotidien_20261209.xml downloaded",
       "details": {}
     },
     {
       "name": "source_fresh",
       "passed": true,
-      "message": "33.8% of prices updated on 2026-12-08 (minimum 5%)",
+      "message": "31.0% of prices updated on 2026-12-09 (minimum 5%)",
       "details": {
-        "updated_on_run_date": 11172,
-        "priced_rows": 33054
+        "updated_on_run_date": 10293,
+        "priced_rows": 33222
       }
     },
     {
       "name": "price_validity",
       "passed": true,
-      "message": "0 of 33054 prices outside 0.3-5.0 EUR/L (0.00%, max 1%)",
+      "message": "0 of 33222 prices outside 0.3-5.0 EUR/L (0.00%, max 1%)",
       "details": {
         "out_of_range": 0,
-        "priced_rows": 33054
+        "priced_rows": 33222
       }
     },
     {
       "name": "required_fields",
       "passed": true,
-      "message": "0 of 36177 rows miss postcode/city/price (0.00%, max 5%)",
+      "message": "0 of 36201 rows miss postcode/city/price (0.00%, max 5%)",
       "details": {
         "rows_missing_required": 0
       }
@@ -93,13 +85,13 @@
     {
       "name": "row_count",
       "passed": true,
-      "message": "36177 rows vs trailing average 36196.7 over 7 run(s) (minimum allowed 25337.7, max drop 30%)",
+      "message": "36201 rows vs trailing average 36206.7 over 7 run(s) (minimum allowed 25344.7, max drop 30%)",
       "details": {
         "mode": "trailing_average",
-        "rows": 36177,
+        "rows": 36201,
         "runs_compared": 7,
-        "trailing_average": 36196.71,
-        "minimum_allowed": 25337.7
+        "trailing_average": 36206.71,
+        "minimum_allowed": 25344.7
       }
     }
   ],
@@ -108,10 +100,10 @@
     "page": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
     "licence": "Licence Ouverte / Open Licence v2.0 (Etalab)",
     "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
-    "file_url": "https://donnees.roulez-eco.fr/opendata/jour/20261208",
-    "file_name": "PrixCarburants_quotidien_20261208.xml",
-    "last_modified": "Tue, 08 Dec 2026 23:27:40 GMT",
-    "zip_bytes": 1149748
+    "file_url": "https://donnees.roulez-eco.fr/opendata/jour/20261209",
+    "file_name": "PrixCarburants_quotidien_20261209.xml",
+    "last_modified": "Wed, 09 Dec 2026 23:27:32 GMT",
+    "zip_bytes": 1146389
   },
   "departments": [
     "13",
@@ -120,9 +112,9 @@
     "59",
     "69"
   ],
-  "rows_in_scope": 4381,
-  "out_of_stock_rows": 3123,
-  "stale_price_share": 0.202,
+  "rows_in_scope": 4402,
+  "out_of_stock_rows": 2979,
+  "stale_price_share": 0.2045,
   "stale_price_days": 7,
   "lists_truncated": false
 }
