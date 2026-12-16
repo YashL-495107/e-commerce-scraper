@@ -1,8 +1,8 @@
 {
-  "run_date": "2026-12-15",
-  "started_at": "2026-12-15T01:32:16.737758Z",
-  "finished_at": "2026-12-15T01:35:52.817758Z",
-  "duration_seconds": 216.08,
+  "run_date": "2026-12-16",
+  "started_at": "2026-12-16T02:16:57.884605Z",
+  "finished_at": "2026-12-16T02:20:34.114605Z",
+  "duration_seconds": 216.23,
   "simulated": false,
   "status": "PASS",
   "pages_requested": 15,
@@ -33,7 +33,7 @@
   "anomalies_found": 0,
   "anomalies_by_flag": {},
   "anomalies": [],
-  "prev_run_date": "2026-12-13",
+  "prev_run_date": "2026-12-15",
   "changes_by_type": {},
   "checks": [
     {
