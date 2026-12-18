@@ -1,4 +1,4 @@
-﻿# Quality report — 2026-12-17 (UTC) — ✅ PASS
+﻿# Quality report — 2026-12-18 (UTC) — ✅ PASS
 
 | Metric | Value |
 |---|---|
@@ -9,11 +9,11 @@
 | Anomalies found | 0 |
 | Fetch errors | 0 |
 | URLs skipped by robots.txt | 0 |
-| Duration | 232.0s |
+| Duration | 221.9s |
 
 ## Changes since previous run
 
-No changes since 2026-12-16.
+No changes since 2026-12-17.
 
 ## Checks
 
