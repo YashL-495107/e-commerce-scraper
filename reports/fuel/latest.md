@@ -1,9 +1,9 @@
-﻿# Fuel quality report — 2026-12-16 (UTC) — ✅ PASS
+﻿# Fuel quality report — 2026-12-17 (UTC) — ✅ PASS
 
 | Metric | Value |
 |---|---|
-| Rows scraped | 36245 |
-| Rows clean | 36245 |
+| Rows scraped | 36298 |
+| Rows clean | 36298 |
 | Rows dropped | 0 |
 | Duplicates removed | 0 |
 | Anomalies found | 0 |
@@ -13,23 +13,23 @@
 
 ## Changes since previous run
 
-Compared with 2026-12-15:
+Compared with 2026-12-16:
 
-- `PRICE_CHANGE`: 1103
-- `NEW`: 25
-- `BACK_IN_STOCK`: 19
-- `OUT_OF_STOCK`: 17
-- `REMOVED`: 11
+- `PRICE_CHANGE`: 1075
+- `NEW`: 16
+- `OUT_OF_STOCK`: 15
+- `BACK_IN_STOCK`: 15
+- `REMOVED`: 13
 
 ## Checks
 
 | Check | Result | Message |
 |---|---|---|
-| source_published | ✅ | PrixCarburants_quotidien_20261216.xml downloaded |
-| source_fresh | ✅ | 32.2% of prices updated on 2026-12-16 (minimum 5%) |
-| price_validity | ✅ | 0 of 33411 prices outside 0.3-5.0 EUR/L (0.00%, max 1%) |
-| required_fields | ✅ | 0 of 36245 rows miss postcode/city/price (0.00%, max 5%) |
-| row_count | ✅ | 36245 rows vs trailing average 36234.0 over 7 run(s) (minimum allowed 25363.8, max drop 30%) |
+| source_published | ✅ | PrixCarburants_quotidien_20261217.xml downloaded |
+| source_fresh | ✅ | 30.8% of prices updated on 2026-12-17 (minimum 5%) |
+| price_validity | ✅ | 0 of 33519 prices outside 0.3-5.0 EUR/L (0.00%, max 1%) |
+| required_fields | ✅ | 0 of 36298 rows miss postcode/city/price (0.00%, max 5%) |
+| row_count | ✅ | 36298 rows vs trailing average 36240.3 over 7 run(s) (minimum allowed 25368.2, max drop 30%) |
 
 ## Null rate per field (fields not listed are 100% filled)
 
@@ -48,13 +48,13 @@ Compared with 2026-12-15:
 
 | Metric | Value |
 |---|---|
-| Rows validated (all of France) | 36245 |
-| Rows committed (departments 13, 31, 33, 59, 69) | 4407 |
-| Out-of-stock rows (all of France) | 2834 |
-| Stale price share (not updated for >7 days, info only) | 18.4% |
+| Rows validated (all of France) | 36298 |
+| Rows committed (departments 13, 31, 33, 59, 69) | 4410 |
+| Out-of-stock rows (all of France) | 2779 |
+| Stale price share (not updated for >7 days, info only) | 17.2% |
 
 Change counts above are for the committed departments (they are the ones with history).
 
 ## Source and licence
 
-Source: Ministère de l'Économie (DGCCRF) – Prix des carburants en France, flux quotidien (https://www.prix-carburants.gouv.fr/rubrique/opendata/), licence: Licence Ouverte / Open Licence v2.0 (Etalab). File PrixCarburants_quotidien_20261216.xml, last updated by the publisher: Wed, 16 Dec 2026 23:28:20 GMT.
+Source: Ministère de l'Économie (DGCCRF) – Prix des carburants en France, flux quotidien (https://www.prix-carburants.gouv.fr/rubrique/opendata/), licence: Licence Ouverte / Open Licence v2.0 (Etalab). File PrixCarburants_quotidien_20261217.xml, last updated by the publisher: Thu, 17 Dec 2026 23:28:00 GMT.
