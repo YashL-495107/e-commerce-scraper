@@ -1,16 +1,16 @@
 {
-  "run_date": "2026-12-17",
-  "started_at": "2026-12-18T12:39:16.579668Z",
-  "finished_at": "2026-12-18T12:39:22.619668Z",
-  "duration_seconds": 6.04,
+  "run_date": "2026-12-18",
+  "started_at": "2026-12-19T11:58:44.959050Z",
+  "finished_at": "2026-12-19T11:58:49.569050Z",
+  "duration_seconds": 4.61,
   "simulated": false,
   "status": "PASS",
   "pages_requested": 1,
   "urls_found": 1,
   "urls_skipped_by_robots": [],
   "fetch_errors": [],
-  "rows_scraped": 36298,
-  "rows_clean": 36298,
+  "rows_scraped": 36337,
+  "rows_clean": 36337,
   "rows_dropped": 0,
   "dropped_by_reason": {},
   "dropped": [],
@@ -21,12 +21,12 @@
     "title": 0.0,
     "brand": 1.0,
     "category": 0.0,
-    "price": 0.0766,
+    "price": 0.0776,
     "currency": 0.0,
     "unit": 0.0,
     "stock_status": 0.0,
-    "shortage_since": 0.9234,
-    "price_updated_at": 0.0766,
+    "shortage_since": 0.9224,
+    "price_updated_at": 0.0776,
     "address": 0.0,
     "postcode": 0.0,
     "city": 0.0,
@@ -41,43 +41,43 @@
   "anomalies_found": 0,
   "anomalies_by_flag": {},
   "anomalies": [],
-  "prev_run_date": "2026-12-16",
+  "prev_run_date": "2026-12-17",
   "changes_by_type": {
-    "PRICE_CHANGE": 1075,
+    "PRICE_CHANGE": 1258,
+    "OUT_OF_STOCK": 30,
     "NEW": 16,
-    "OUT_OF_STOCK": 15,
-    "BACK_IN_STOCK": 15,
-    "REMOVED": 13
+    "BACK_IN_STOCK": 14,
+    "REMOVED": 4
   },
   "checks": [
     {
       "name": "source_published",
       "passed": true,
-      "message": "PrixCarburants_quotidien_20261217.xml downloaded",
+      "message": "PrixCarburants_quotidien_20261218.xml downloaded",
       "details": {}
     },
     {
       "name": "source_fresh",
       "passed": true,
-      "message": "30.8% of prices updated on 2026-12-17 (minimum 5%)",
+      "message": "33.1% of prices updated on 2026-12-18 (minimum 5%)",
       "details": {
-        "updated_on_run_date": 10335,
-        "priced_rows": 33519
+        "updated_on_run_date": 11082,
+        "priced_rows": 33517
       }
     },
     {
       "name": "price_validity",
       "passed": true,
-      "message": "0 of 33519 prices outside 0.3-5.0 EUR/L (0.00%, max 1%)",
+      "message": "0 of 33517 prices outside 0.3-5.0 EUR/L (0.00%, max 1%)",
       "details": {
         "out_of_range": 0,
-        "priced_rows": 33519
+        "priced_rows": 33517
       }
     },
     {
       "name": "required_fields",
       "passed": true,
-      "message": "0 of 36298 rows miss postcode/city/price (0.00%, max 5%)",
+      "message": "0 of 36337 rows miss postcode/city/price (0.00%, max 5%)",
       "details": {
         "rows_missing_required": 0
       }
@@ -85,13 +85,13 @@
     {
       "name": "row_count",
       "passed": true,
-      "message": "36298 rows vs trailing average 36240.3 over 7 run(s) (minimum allowed 25368.2, max drop 30%)",
+      "message": "36337 rows vs trailing average 36250.7 over 7 run(s) (minimum allowed 25375.5, max drop 30%)",
       "details": {
         "mode": "trailing_average",
-        "rows": 36298,
+        "rows": 36337,
         "runs_compared": 7,
-        "trailing_average": 36240.29,
-        "minimum_allowed": 25368.2
+        "trailing_average": 36250.71,
+        "minimum_allowed": 25375.5
       }
     }
   ],
@@ -100,10 +100,10 @@
     "page": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
     "licence": "Licence Ouverte / Open Licence v2.0 (Etalab)",
     "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
-    "file_url": "https://donnees.roulez-eco.fr/opendata/jour/20261217",
-    "file_name": "PrixCarburants_quotidien_20261217.xml",
-    "last_modified": "Thu, 17 Dec 2026 23:28:00 GMT",
-    "zip_bytes": 1142355
+    "file_url": "https://donnees.roulez-eco.fr/opendata/jour/20261218",
+    "file_name": "PrixCarburants_quotidien_20261218.xml",
+    "last_modified": "Fri, 18 Dec 2026 23:28:04 GMT",
+    "zip_bytes": 1141818
   },
   "departments": [
     "13",
@@ -112,9 +112,9 @@
     "59",
     "69"
   ],
-  "rows_in_scope": 4410,
-  "out_of_stock_rows": 2779,
-  "stale_price_share": 0.1724,
+  "rows_in_scope": 4422,
+  "out_of_stock_rows": 2820,
+  "stale_price_share": 0.1667,
   "stale_price_days": 7,
   "lists_truncated": false
 }
