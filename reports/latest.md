@@ -9,7 +9,7 @@
 | Anomalies found | 0 |
 | Fetch errors | 0 |
 | URLs skipped by robots.txt | 0 |
-| Duration | 214.0s |
+| Duration | 218.1s |
 
 ## Changes since previous run
 
