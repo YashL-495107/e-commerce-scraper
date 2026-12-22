@@ -4,7 +4,7 @@
 Daily Price-Change Tracker on Real Open Data: Python Pipeline with Quality Checks
 
 ## Description (2–3 lines)
-A Python pipeline that validates about 36,000 real fuel prices across France every day (official open data, Licence Ouverte), tracks price changes and shortages, and delivers clean data to a Google Sheet and a live dashboard. On 2026-12-05 it recorded 919 real price changes in the 5 departments it stores, and 25,055 over its first 30 days, all 30 of which passed every quality check. Runs free on GitHub Actions, fails loudly instead of saving bad data, and has 137 automated tests.
+A Python pipeline that validates about 36,000 real fuel prices across France every day (official open data, Licence Ouverte), tracks price changes and shortages, and delivers clean data to a Google Sheet and a live dashboard. On 2026-12-05 it recorded 919 real price changes in the 5 departments it stores, and 25,055 over its first 30 days, all 30 of which passed every quality check. Runs free on GitHub Actions, fails loudly instead of saving bad data, and has 141 automated tests.
 
 ## Skill tags
 Python · Data Pipelines · ETL · Open Data · Data Cleaning · Data Validation · Data Quality · Price Monitoring · Web Scraping · pandas · Parquet · Pydantic · httpx · GitHub Actions · Automation · Google Sheets API · Streamlit · CSV

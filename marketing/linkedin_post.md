@@ -19,7 +19,7 @@ Teams that watch prices usually start with a quick script. It works for a while,
   – the row count is in line with recent days.
 • A missing or stale daily file is marked SKIPPED and retried the next morning. A failed check leaves the last good data untouched.
 • Each run is compared with the previous one: price changes, shortages, restocks, and new or removed station + fuel pairs.
-• It runs daily on GitHub Actions at no cost, with 137 tests that never touch the network.
+• It runs daily on GitHub Actions at no cost, with 141 tests that never touch the network.
 
 **Result**
 • About 36,000 rows validated every day, all of France.

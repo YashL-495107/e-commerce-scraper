@@ -62,7 +62,7 @@ Exit codes for the fuel commands:
 |---|---|---|
 | `robots_txt` | the host's robots.txt disallows the file | we only fetch what the publisher allows |
 | `source_published` → **SKIPPED** | the file for that date isn't a ZIP holding `PrixCarburants_quotidien_<date>.xml` | the server answers **HTTP 200 with an HTML page** for unpublished days, so a status check alone would miss it |
-| `source_fresh` → **SKIPPED** | fewer than 5% of prices were updated on that date | catches a stale re-publication of an old file |
+| `source_fresh` → **SKIPPED** | fewer than 5% of prices were updated on that date, **in Paris time** (the day the file covers) | catches a stale re-publication of an old file, which scores 0%. Quiet Sundays pass, because many stations update just after midnight Paris time |
 | `price_validity` | more than 1% of prices are outside 0.30–5.00 €/L | many outliers at once mean the format changed (e.g. thousandths instead of euros) |
 | `required_fields` | more than 5% of rows miss postcode, city, or a price on an in-stock row | out-of-stock rows legitimately have no price, so they don't count |
 | `row_count` | all-France rows fall more than 30% below the trailing 7-run average (first run: minimum 20,000) | same gate as the books source |
@@ -246,7 +246,7 @@ Install, configure, test, run:
 ```powershell
 pip install -e ".[dev]"
 Copy-Item .env.example .env        # then put your email/website in SCRAPER_CONTACT
-pytest -q                           # 137 tests, no network needed
+pytest -q                           # 141 tests, no network needed
 python -m scraper run --pages 1 --dry-run   # fetch + parse, write nothing, print summary
 python -m scraper run --pages 5             # writes to out\data and out\reports
 python -m scraper demo-replay --source out\data\latest.csv --out out\simulated   # SIMULATED demo
@@ -490,7 +490,7 @@ Simulated data is labelled everywhere: `is_simulated = True` on every row, `SIMU
 ## Tests
 
 ```powershell
-pytest -q        # 137 tests
+pytest -q        # 141 tests
 ruff check .     # lint
 ```
 
