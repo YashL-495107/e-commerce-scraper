@@ -2,34 +2,37 @@
 
 ---
 
-**A scraper that works once is easy. One that you can trust every day is the actual job.**
+**Tracking real price changes every day is mostly about the checks, not the download.**
 
-I built a small daily price-and-stock tracker as a portfolio project. Here's what it took.
+I built a daily price-tracking pipeline on real, openly licensed data. Here's what it took.
 
 **Problem**
-Teams that watch competitor prices usually start with a quick script. It runs fine for a while, then the site changes its layout and the script quietly returns empty or wrong values. Nobody notices until a decision has already been made on bad data.
+Teams that watch prices usually start with a quick script. It works for a while, then the source changes its format or publishes late, and the script quietly saves empty or wrong values. Nobody notices until a decision has been made on bad data.
 
 **Approach**
-• Python (httpx + selectolax). It scrapes about 300 products from a public practice catalogue (books.toscrape.com), checks robots.txt, sends at most 2 requests at a time and waits between them.
-• It cleans every row into typed columns: prices become a decimal plus a currency code, and stock text becomes a status. Anything the site doesn't show stays empty instead of being guessed.
-• It writes a quality report every run: rows scraped, rows dropped (with the reason), null rate per field, and flagged anomalies such as a price of 0 or a price jump over 50%.
-• It compares each run with the last good run and lists price changes, sell-outs and restocks.
-• The job fails loudly when something is off:
-  – rows drop more than 30% below the recent average, or
-  – key fields come back empty, which usually means the site changed. The error names the exact broken selector.
-  When a run fails, the last good data is left untouched.
-• It runs daily on GitHub Actions at no cost, with 137 tests that never touch the live site.
+• Source: the French government's official daily fuel-price file (Licence Ouverte), with about 36,000 station + fuel prices across France. One download a day, no scraping of web pages, and robots.txt checked on every run.
+• Every row is cleaned into typed columns: price per litre, currency, stock status (a fuel shortage becomes "out of stock"), department and region. Anything the source doesn't publish, such as station names, stays empty instead of being guessed.
+• Every run is checked before anything is saved:
+  – the file for that day was really published, and is fresh;
+  – prices are plausible;
+  – required fields are filled;
+  – the row count is in line with recent days.
+• A missing or stale daily file is marked SKIPPED and retried the next morning. A failed check leaves the last good data untouched.
+• Each run is compared with the previous one: price changes, shortages, restocks, and new or removed station + fuel pairs.
+• It runs daily on GitHub Actions at no cost, with 137 tests that never touch the network.
 
 **Result**
-• 300 rows a day, 300 clean, 0 dropped. A run takes about 4 minutes.
-• The clean data lands in a Google Sheet every day automatically (link below), with a run log of every PASS or FAIL.
-• Testing on Windows caught two real-world encoding bugs: "£" showing up as "Â£", and Excel misreading UTF-8 files that have no BOM. Both are fixed and covered by tests.
-• The practice site never changes its prices, so I added a clearly labelled *simulated* replay mode to show what the change report looks like. Change detection is also proven by tests on hand-made snapshots.
+• About 36,000 rows validated every day, all of France.
+• 919 real price changes on 2026-12-05 in the 5 departments it stores, and 25,055 over its first 30 days.
+• Those first 30 days: 30 runs, all PASS.
+• The data lands in a Google Sheet and a live dashboard every day.
+• The repo also keeps my original sandbox demo (books.toscrape.com). That site's prices never change, so its change report is a clearly labelled *simulated* replay.
 
 AI helped me write a lot of this quickly. The part that took judgement was deciding what "correct" means, and making failures visible.
 
+Live dashboard: https://ecommerce-price-dashboard.streamlit.app/
 Live demo: Google Sheet updated daily → https://docs.google.com/spreadsheets/d/1GIk-iekEgdy5frjOGp4Mttmn1HGuIxXYijGKl3SCqFw/edit?gid=1372341159#gid=1372341159
 Repo: https://github.com/YashL-495107/e-commerce-scraper
 More of my work: https://github.com/YashL-495107
 
-#Python #WebScraping #DataEngineering #DataQuality #Automation
+#Python #DataEngineering #OpenData #DataQuality #Automation
