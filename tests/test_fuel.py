@@ -228,6 +228,18 @@ def test_stale_price_share_and_freshness(tmp_path):
     assert not stale.passed and "didn't really publish" in stale.message
 
 
+def test_freshness_counts_the_paris_day_in_winter_and_summer(tmp_path):
+    cfg = settings(tmp_path).fuel
+    # 00:01 in Paris is still the previous day in UTC: 23:01 in winter, 22:01 in summer.
+    winter = _product(price_updated_at=datetime(2026, 12, 19, 23, 1, tzinfo=UTC))
+    summer = _product(price_updated_at=datetime(2026, 7, 4, 22, 1, tzinfo=UTC))
+    assert checks.source_fresh([winter], date(2026, 12, 20), cfg).passed
+    assert checks.source_fresh([summer], date(2026, 7, 5), cfg).passed
+    # 23:59 Paris the evening before belongs to the previous day's file.
+    late = _product(price_updated_at=datetime(2026, 12, 19, 22, 59, tzinfo=UTC))
+    assert not checks.source_fresh([late], date(2026, 12, 20), cfg).passed
+
+
 def test_price_validity_catches_format_change(tmp_path):
     cfg = settings(tmp_path).fuel
     # e.g. the publisher switching to prices in thousandths (1975 instead of 1.975)
@@ -539,6 +551,67 @@ def test_stale_republication_is_skipped_not_failed(tmp_path):
     run(s, DAY1, tmp_path, transport)
     r = run(s, date(2026, 12, 20), tmp_path, transport).report
     assert r.status == "SKIPPED" and [c.name for c in r.checks if not c.passed] == ["source_fresh"]
+
+
+def _feed_xml(stamps: list[str]) -> bytes:
+    """A daily file with one station + Gazole price per Paris-time timestamp."""
+    stations = "".join(
+        f'<pdv id="13001{i:03}" latitude="4329600" longitude="537000" cp="13001" pop="R">'
+        f"<adresse>{i} rue</adresse><ville>MARSEILLE</ville>"
+        f'<prix nom="Gazole" id="1" maj="{stamp}" valeur="1.900"/></pdv>'
+        for i, stamp in enumerate(stamps)
+    )
+    head = '<?xml version="1.0" encoding="ISO-8859-1"?>'
+    return f"{head}<pdv_liste>{stations}</pdv_liste>".encode("latin-1")
+
+
+SATURDAY, SUNDAY = date(2026, 12, 19), date(2026, 12, 20)
+SATURDAY_XML = _feed_xml(["2026-12-19T23:59:00"] * 20 + ["2026-12-18T09:00:00"] * 80)
+# Quiet Sunday: 4 daytime updates (4%, under the 5% floor) + 12 automatic ones at 00:01.
+SUNDAY_XML = _feed_xml(
+    ["2026-12-20T10:00:00"] * 4 + ["2026-12-20T00:01:00"] * 12 + ["2026-12-18T09:00:00"] * 84
+)
+
+
+def _sunday_status(tmp_path, sunday_xml):
+    transport, _ = fake_feed({SATURDAY: SATURDAY_XML, SUNDAY: sunday_xml})
+    s = settings(tmp_path)
+    assert run(s, SATURDAY, tmp_path, transport).report.status == "PASS"
+    return run(s, SUNDAY, tmp_path, transport).report
+
+
+def test_quiet_real_sunday_passes(tmp_path):
+    r = _sunday_status(tmp_path, SUNDAY_XML)
+    fresh = next(c for c in r.checks if c.name == "source_fresh")
+    assert r.status == "PASS" and fresh.details["updated_on_run_date"] == 16
+    assert history_dates(tmp_path / "data") == [SATURDAY, SUNDAY]
+
+
+def test_saturday_file_republished_as_sunday_is_skipped(tmp_path):
+    # The hardest stale case: only one day old, with updates up to 23:59 the evening before.
+    r = _sunday_status(tmp_path, SATURDAY_XML)
+    fresh = next(c for c in r.checks if c.name == "source_fresh")
+    assert r.status == "SKIPPED" and fresh.details["updated_on_run_date"] == 0
+    assert [c.name for c in r.checks if not c.passed] == ["source_fresh"]
+    assert history_dates(tmp_path / "data") == [SATURDAY]
+
+
+def test_skipped_sunday_is_reprocessed_by_a_later_daily_run(tmp_path):
+    # The real 2026-12-20 case: skipped on Monday, picked up by Tuesday's run, before Monday.
+    assert _sunday_status(tmp_path, SATURDAY_XML).status == "SKIPPED"
+    monday = date(2026, 12, 21)
+    monday_xml = _feed_xml(["2026-12-21T09:00:00"] * 100)
+    transport, _ = fake_feed({SUNDAY: SUNDAY_XML, monday: monday_xml})
+    res = run_daily(
+        settings(tmp_path),
+        data_dir=tmp_path / "data",
+        reports_dir=tmp_path / "reports",
+        today=date(2026, 12, 22),
+        transport=transport,
+    )
+    done = [(r.report.run_date, r.report.status) for r in res.runs]
+    # catch_up_days=3 -> the window is 12-19..12-21, and 12-19 is already in history.
+    assert done == [(SUNDAY, "PASS"), (monday, "PASS")]
 
 
 # ---------- history manifest (data/fuel/history/index.json) ----------

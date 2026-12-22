@@ -10,7 +10,7 @@ I build Python data pipelines that keep working. You get clean, structured data 
 
 - Live dashboard → https://ecommerce-price-dashboard.streamlit.app/
 - Live demo: Google Sheet updated daily → https://docs.google.com/spreadsheets/d/1GIk-iekEgdy5frjOGp4Mttmn1HGuIxXYijGKl3SCqFw/edit?gid=1372341159#gid=1372341159
-- Code, with 137 automated tests → https://github.com/YashL-495107/e-commerce-scraper
+- Code, with 141 automated tests → https://github.com/YashL-495107/e-commerce-scraper
 
 Public data only. I check robots.txt, the licence and the site's terms before starting, and I collect data politely.
 

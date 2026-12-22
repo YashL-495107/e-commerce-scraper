@@ -19,6 +19,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 
 from scraper.config import FuelConfig
+from scraper.fuel.cleaning import PARIS
 from scraper.fuel.models import FuelPrice
 from scraper.models import StockStatus
 from scraper.quality_gate import check_row_count
@@ -34,15 +35,20 @@ def robots_allowed(ok: bool, message: str) -> CheckResult:
 
 
 def source_fresh(products: list[FuelPrice], run_date: date, cfg: FuelConfig) -> CheckResult:
+    """Share of prices stamped on run_date, counted in PARIS time: that is the day the file
+    covers. Many stations update automatically just after midnight, which is still the day
+    before in UTC, so counting UTC dates hid most of a Sunday's updates (2026-12-20 was
+    skipped by mistake). An old file republished under a new date scores 0%."""
     priced = [p for p in products if p.price_updated_at is not None]
-    updated = sum(p.price_updated_at.date() >= run_date for p in priced)
+    updated = sum(p.price_updated_at.astimezone(PARIS).date() >= run_date for p in priced)
     share = updated / len(priced) if priced else 0.0
     passed = share >= cfg.min_updated_share
     return CheckResult(
         name="source_fresh",
         passed=passed,
         message=(
-            f"{share:.1%} of prices updated on {run_date} (minimum {cfg.min_updated_share:.0%})"
+            f"{share:.1%} of prices updated on {run_date}, Paris time "
+            f"(minimum {cfg.min_updated_share:.0%})"
             + ("" if passed else " — the source didn't really publish that day")
         ),
         details={"updated_on_run_date": updated, "priced_rows": len(priced)},

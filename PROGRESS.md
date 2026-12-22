@@ -11,7 +11,7 @@
 | Dashboard (sample 3) | live at https://ecommerce-price-dashboard.streamlit.app/ (linked near top of README) |
 | Source B (web-scraping.dev) | **Deferred: revisit if client demand appears** (not built) |
 | Price alerts | **Deferred: revisit if client demand appears** (not built; no scope written) |
-| Tests / CI | 137 tests, ruff clean |
+| Tests / CI | 141 tests, ruff clean |
 | Marketing | Rewritten for v2 (2026-12-22): all 4 files lead with the real fuel source; books + simulated secondary |
 | Open items | Upwork/Fiverr links still TODO |
 
@@ -105,7 +105,12 @@
 - **v2 Source A green on main (stop point 2):** run 47670690674, `scrape` (books) and `fuel` jobs both success; fuel run_date 2026-12-05: 36,274 rows validated (all France), 4,397 committed (5 depts), 5 checks PASS, **919 real PRICE_CHANGE** (median 0.51%, max 32.15%), 47 OUT_OF_STOCK, 7 BACK_IN_STOCK, 12 NEW, 17 REMOVED; run log 30/30 PASS, 25,055 PRICE_CHANGE over 30 days.
 - **Fuel history manifest** `data/fuel/history/index.json`: written by `write_history_index()` in run_fuel's `finally` (every outcome) and by run_daily when nothing was due; built from the files on disk, rows from Parquet footers. Checked on a scratch copy of the real 30 files (131,465 rows, 3.9 KB). 3 new tests + 2 updated (137 total). README fuel contract documents it.
 - README: "See this data as a live dashboard: https://ecommerce-price-dashboard.streamlit.app/" near the top.
-- **marketing/ rewritten for v2 (BRIEF_V2 step 5, 2026-12-22):** upwork_portfolio, fiverr_gig, linkedin_post and demo_script lead with the real fuel source; only the v2 report's numbers (≈36,000 rows validated/day, 919 PRICE_CHANGE on 2026-12-05 and 25,055 over the first 30 days, both for the 5 stored departments, 30/30 PASS for those 30 days, 137 tests, books ≈300 products), each dated; Google Sheet + live dashboard links; books + simulated secondary. Each claim checked against reports/fuel/run_log.csv (first 30 rows all PASS, sum 25,055; 12-05 = 919; real SKIPPED day 2026-12-20, stale file).
+- **marketing/ rewritten for v2 (BRIEF_V2 step 5, 2026-12-22):** upwork_portfolio, fiverr_gig, linkedin_post and demo_script lead with the real fuel source; only the v2 report's numbers (≈36,000 rows validated/day, 919 PRICE_CHANGE on 2026-12-05 and 25,055 over the first 30 days, both for the 5 stored departments, 30/30 PASS for those 30 days, 137 tests, books ≈300 products), each dated; Google Sheet + live dashboard links; books + simulated secondary. Each claim checked against reports/fuel/run_log.csv (first 30 rows all PASS, sum 25,055; 12-05 = 919; real SKIPPED day 2026-12-20, later found to be a false positive, see next item).
+- **source_fresh false positive fixed (2026-12-22):** 2026-12-20 (Sunday) was genuine but SKIPPED at 4.4%.
+  - Cause: the file covers a Paris day but updates were counted by UTC date, so everything stamped 00:00-00:59 Paris time counted for the day before. National share on real files, UTC -> Paris: Sundays 11-29 7.25 -> 17.49%, 12-06 7.02 -> 17.09%, 12-13 7.00 -> 17.09%, **12-20 4.38 -> 14.24%**. A file republished as the next day scores 0.00% (all 44 history days + 6 real files checked).
+  - 4 new tests (141 total): Paris day in winter/summer, quiet Sunday passes, Saturday's file republished as Sunday SKIPs, skipped Sunday re-processed by a later daily run.
+  - Rehearsed `fuel daily` on a scratch copy of the real data: 12-20 PASS (4,416 rows, 72 PRICE_CHANGE), 12-21 PASS, exit 0. The real `data/` was not touched.
+  - Demo script no longer calls the 12-20 file stale.
 - **Source B and price alerts: Deferred: revisit if client demand appears** (owner, 2026-12-06). Marked in BRIEF_V2.md (Source B section, order list, "Deferred items" table). Nothing built.
 
 ## Decisions
@@ -205,6 +210,7 @@
 - **Data commits only from runs on main** — pushing to main from a branch run would put untested branch code's output on main.
 - **(Owner) Unpublished day = SKIPPED, warning only; red when newest data > 2 days old** — the 3-day retry covers late files; two missing days in a row is a real problem.
 - **source_fresh failures are SKIPPED too** — a stale republication is "not really published", same as a late file.
+- **source_fresh counts the Paris day, floor stays 5% every day** (2026-12-22) — fixes the cause, so no Sunday/holiday calendar or weekday median is needed: quietest real day seen 14%, republished file 0%.
 - **robots.txt block = FAIL, not SKIPPED** — it's a rule change, retrying won't fix it.
 - **Annotations written to stdout only in GitHub Actions (GITHUB_ACTIONS=true)** — workflow commands must be on stdout; logging stays the normal channel.
 - **(Owner) Manifest at exactly `data/fuel/history/index.json`** — raw.githubusercontent.com can't list folders. Trade-off: `pd.read_parquet("data/fuel/history/")` now fails (pyarrow reads index.json too); documented recipe = glob `*.parquet` or read via the manifest. No code here used the folder read (one test did; updated). Alternative if ever needed: `_index.json` (pyarrow skips `_` files), but that changes the agreed path.
@@ -213,11 +219,13 @@
 - **Manifest `generated_at` changes every run** — so it is a real daily rewrite (one small extra diff per day, ~4 KB).
 - **(Owner) Source B and price alerts deferred, not cancelled** — revisit if client demand appears; price alerts have no written scope, so one must be written and approved first.
 - **Test counts in README/marketing updated to 137** — factual numbers only.
-- **Marketing numbers are dated, never "today's"** — 919 / 25,055 / 30/30 are from 2026-12-05 and the first 30 days; later runs include a SKIPPED day (2026-12-20), so no "every run passed" claim.
+- **Marketing numbers are dated, never "today's"** — 919 / 25,055 / 30/30 are from 2026-12-05 and the first 30 days; later runs include a SKIPPED row (2026-12-20, a false positive since fixed), so no "every run passed" claim.
 - **919 and 25,055 always say "in the 5 stored departments"** — change counts exist only for committed departments; all-France is ~36,000 rows validated, not changes tracked.
 - **Demo script doesn't claim what the dashboard shows** — it was never opened from a session; a tip says to check it before recording.
 
 ## Next
+- **Merge the source_fresh fix before the daily run of 2026-12-23 at the latest** (ideally before the 12-22 one): 2026-12-20 is only retried while it is among the last 3 days. After that, set `catch_up_days` in config.yaml high enough to reach 12-20 for one run on main. Then check that `data/fuel/history/2026-12-20.parquet` exists.
+- After 2026-12-25 and 2027-01-01, check the source_fresh share of those holidays (no Christmas data seen yet).
 - **Paused.** Source A is live; Source B and price alerts are **Deferred: revisit if client demand appears**.
 - Dashboard repo (don't touch from here): can now read fuel history via `data/fuel/history/index.json` (recipe in README fuel contract).
 - Owner, optional: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`).
