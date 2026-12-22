@@ -12,7 +12,8 @@
 | Source B (web-scraping.dev) | **Deferred: revisit if client demand appears** (not built) |
 | Price alerts | **Deferred: revisit if client demand appears** (not built; no scope written) |
 | Tests / CI | 137 tests, ruff clean |
-| Open items | marketing/ not yet rewritten for v2 (BRIEF_V2 step 5: still books-only copy, apart from test counts); Upwork/Fiverr links still TODO |
+| Marketing | Rewritten for v2 (2026-12-22): all 4 files lead with the real fuel source; books + simulated secondary |
+| Open items | Upwork/Fiverr links still TODO |
 
 **Standing rules for any future session:**
 - Only GitHub Actions writes `data/` and `reports/`. Local runs go to `out/`.
@@ -104,6 +105,7 @@
 - **v2 Source A green on main (stop point 2):** run 47670690674, `scrape` (books) and `fuel` jobs both success; fuel run_date 2026-12-05: 36,274 rows validated (all France), 4,397 committed (5 depts), 5 checks PASS, **919 real PRICE_CHANGE** (median 0.51%, max 32.15%), 47 OUT_OF_STOCK, 7 BACK_IN_STOCK, 12 NEW, 17 REMOVED; run log 30/30 PASS, 25,055 PRICE_CHANGE over 30 days.
 - **Fuel history manifest** `data/fuel/history/index.json`: written by `write_history_index()` in run_fuel's `finally` (every outcome) and by run_daily when nothing was due; built from the files on disk, rows from Parquet footers. Checked on a scratch copy of the real 30 files (131,465 rows, 3.9 KB). 3 new tests + 2 updated (137 total). README fuel contract documents it.
 - README: "See this data as a live dashboard: https://ecommerce-price-dashboard.streamlit.app/" near the top.
+- **marketing/ rewritten for v2 (BRIEF_V2 step 5, 2026-12-22):** upwork_portfolio, fiverr_gig, linkedin_post and demo_script lead with the real fuel source; only the v2 report's numbers (≈36,000 rows validated/day, 919 PRICE_CHANGE on 2026-12-05 and 25,055 over the first 30 days, both for the 5 stored departments, 30/30 PASS for those 30 days, 137 tests, books ≈300 products), each dated; Google Sheet + live dashboard links; books + simulated secondary. Each claim checked against reports/fuel/run_log.csv (first 30 rows all PASS, sum 25,055; 12-05 = 919; real SKIPPED day 2026-12-20, stale file).
 - **Source B and price alerts: Deferred: revisit if client demand appears** (owner, 2026-12-06). Marked in BRIEF_V2.md (Source B section, order list, "Deferred items" table). Nothing built.
 
 ## Decisions
@@ -210,11 +212,13 @@
 - **Manifest rows from Parquet footer metadata** — no data loaded, cheap even with years of files.
 - **Manifest `generated_at` changes every run** — so it is a real daily rewrite (one small extra diff per day, ~4 KB).
 - **(Owner) Source B and price alerts deferred, not cancelled** — revisit if client demand appears; price alerts have no written scope, so one must be written and approved first.
-- **Test counts in README/marketing updated to 137** — factual numbers only; the v2 marketing rewrite itself (BRIEF_V2 step 5) not done.
+- **Test counts in README/marketing updated to 137** — factual numbers only.
+- **Marketing numbers are dated, never "today's"** — 919 / 25,055 / 30/30 are from 2026-12-05 and the first 30 days; later runs include a SKIPPED day (2026-12-20), so no "every run passed" claim.
+- **919 and 25,055 always say "in the 5 stored departments"** — change counts exist only for committed departments; all-France is ~36,000 rows validated, not changes tracked.
+- **Demo script doesn't claim what the dashboard shows** — it was never opened from a session; a tip says to check it before recording.
 
 ## Next
 - **Paused.** Source A is live; Source B and price alerts are **Deferred: revisit if client demand appears**.
-- If work resumes (BRIEF_V2 step 5): rewrite marketing/ to lead with the real fuel data (real numbers only), then the final report.
 - Dashboard repo (don't touch from here): can now read fuel history via `data/fuel/history/index.json` (recipe in README fuel contract).
 - Owner, optional: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`).
 - Before any new work: read this file, merge origin/main, run `pytest -q`.
