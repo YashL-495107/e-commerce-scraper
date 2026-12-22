@@ -1,10 +1,10 @@
 {
   "run_date": "2026-12-20",
-  "started_at": "2026-12-21T15:07:41.687807Z",
-  "finished_at": "2026-12-21T15:07:47.647807Z",
-  "duration_seconds": 5.96,
+  "started_at": "2026-12-22T07:18:20.815235Z",
+  "finished_at": "2026-12-22T07:18:26.875235Z",
+  "duration_seconds": 6.06,
   "simulated": false,
-  "status": "SKIPPED",
+  "status": "PASS",
   "pages_requested": 1,
   "urls_found": 1,
   "urls_skipped_by_robots": [],
@@ -57,10 +57,10 @@
     },
     {
       "name": "source_fresh",
-      "passed": false,
-      "message": "4.4% of prices updated on 2026-12-20 (minimum 5%) — the source didn't really publish that day",
+      "passed": true,
+      "message": "14.2% of prices updated on 2026-12-20, Paris time (minimum 5%)",
       "details": {
-        "updated_on_run_date": 1448,
+        "updated_on_run_date": 4711,
         "priced_rows": 33074
       }
     },
