@@ -1,5 +1,25 @@
 # PROGRESS
 
+## Final status (2026-12-06, v2): Source A live; Source B + price alerts DEFERRED
+
+| Item | State |
+|---|---|
+| Books (v1) daily job | Live on main; real runs 12-04, 12-05, 12-06 all PASS (300 rows/run, 0 dropped) |
+| Fuel (v2 Source A) daily job | Live on main. First run on main = run 47670690674 (2026-12-06, workflow_dispatch on c329578): **books + fuel jobs both green**, both commits + both Sheets exports OK. 30-day back-fill 2026-11-06 -> 2026-12-05, 30/30 PASS |
+| Real PRICE_CHANGE (fuel, 2026-12-05 vs 12-04, committed depts 13/31/33/59/69) | **919** (median move 0.51%, max 32.15%); plus 47 OUT_OF_STOCK, 7 BACK_IN_STOCK, 12 NEW, 17 REMOVED. 25,055 PRICE_CHANGE over the 30-day history |
+| Fuel history manifest | `data/fuel/history/index.json` (date, file, rows, bytes), rewritten every fuel run; real content: 30 files, 131,465 rows |
+| Dashboard (sample 3) | live at https://ecommerce-price-dashboard.streamlit.app/ (linked near top of README) |
+| Source B (web-scraping.dev) | **Deferred: revisit if client demand appears** (not built) |
+| Price alerts | **Deferred: revisit if client demand appears** (not built; no scope written) |
+| Tests / CI | 137 tests, ruff clean |
+| Open items | marketing/ not yet rewritten for v2 (BRIEF_V2 step 5: still books-only copy, apart from test counts); Upwork/Fiverr links still TODO |
+
+**Standing rules for any future session:**
+- Only GitHub Actions writes `data/` and `reports/`. Local runs go to `out/`.
+- Merge `origin/main` into the branch before every PR.
+- Keep the output-contract paths and columns stable (sample 3 depends on them).
+- Never commit `.env`, `secrets/` or key files.
+
 ## Done
 - **Step 1 – target site chosen (by the owner):** `books.toscrape.com`, a public sandbox built specifically for scraping practice.
   - Owner checked its robots.txt and purpose before this session.
@@ -80,6 +100,11 @@
 - **Pre-merge fixes (owner request):**
   - Push race: both commit steps now `git pull --rebase origin main` + `git push origin HEAD:main`, 3 tries (5/10/15 s), `rebase --abort` between tries; data is committed only on runs from main; concurrency group kept, comment clarified. Proven with a local bare-repo race (plain push rejected "fetch first"; loop rebased and pushed, both commits on main).
   - Unpublished/stale day = SKIPPED (warning annotation, job green, SKIPPED row in run_log); red (exit 5) only if newest data > max_data_age_days (2). robots block = real FAIL (`robots_txt` check). 134 tests.
+
+- **v2 Source A green on main (stop point 2):** run 47670690674, `scrape` (books) and `fuel` jobs both success; fuel run_date 2026-12-05: 36,274 rows validated (all France), 4,397 committed (5 depts), 5 checks PASS, **919 real PRICE_CHANGE** (median 0.51%, max 32.15%), 47 OUT_OF_STOCK, 7 BACK_IN_STOCK, 12 NEW, 17 REMOVED; run log 30/30 PASS, 25,055 PRICE_CHANGE over 30 days.
+- **Fuel history manifest** `data/fuel/history/index.json`: written by `write_history_index()` in run_fuel's `finally` (every outcome) and by run_daily when nothing was due; built from the files on disk, rows from Parquet footers. Checked on a scratch copy of the real 30 files (131,465 rows, 3.9 KB). 3 new tests + 2 updated (137 total). README fuel contract documents it.
+- README: "See this data as a live dashboard: https://ecommerce-price-dashboard.streamlit.app/" near the top.
+- **Source B and price alerts: Deferred: revisit if client demand appears** (owner, 2026-12-06). Marked in BRIEF_V2.md (Source B section, order list, "Deferred items" table). Nothing built.
 
 ## Decisions
 - **Target = books.toscrape.com** — it explicitly invites scraping, so the portfolio carries zero legal ambiguity.
@@ -180,10 +205,16 @@
 - **source_fresh failures are SKIPPED too** — a stale republication is "not really published", same as a late file.
 - **robots.txt block = FAIL, not SKIPPED** — it's a rule change, retrying won't fix it.
 - **Annotations written to stdout only in GitHub Actions (GITHUB_ACTIONS=true)** — workflow commands must be on stdout; logging stays the normal channel.
+- **(Owner) Manifest at exactly `data/fuel/history/index.json`** — raw.githubusercontent.com can't list folders. Trade-off: `pd.read_parquet("data/fuel/history/")` now fails (pyarrow reads index.json too); documented recipe = glob `*.parquet` or read via the manifest. No code here used the folder read (one test did; updated). Alternative if ever needed: `_index.json` (pyarrow skips `_` files), but that changes the agreed path.
+- **Manifest built from the folder, not from the run's result** — always exactly what's on disk, after PASS, FAIL, SKIPPED, back-fill or an up-to-date morning; never lists a missing day.
+- **Manifest rows from Parquet footer metadata** — no data loaded, cheap even with years of files.
+- **Manifest `generated_at` changes every run** — so it is a real daily rewrite (one small extra diff per day, ~4 KB).
+- **(Owner) Source B and price alerts deferred, not cancelled** — revisit if client demand appears; price alerts have no written scope, so one must be written and approved first.
+- **Test counts in README/marketing updated to 137** — factual numbers only; the v2 marketing rewrite itself (BRIEF_V2 step 5) not done.
 
 ## Next
-- **Owner: merge `claude/bold-mccarthy-lbr2sa` into main**, then run "Daily scrape" by hand (Actions -> Run workflow) or wait for 06:17 UTC. The fuel job back-fills 30 days on its first run (~4 min).
-- Claude: confirm the run is green on main and report the real PRICE_CHANGE count (stop point 2 in BRIEF_V2).
-- Then: Source B plan (web-scraping.dev), stop for OK.
-- Dashboard request for fuel data to be written later (don't touch the dashboard repo).
-- Optional later: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`), real Actions screenshot at docs/actions_summary.png.
+- **Paused.** Source A is live; Source B and price alerts are **Deferred: revisit if client demand appears**.
+- If work resumes (BRIEF_V2 step 5): rewrite marketing/ to lead with the real fuel data (real numbers only), then the final report.
+- Dashboard repo (don't touch from here): can now read fuel history via `data/fuel/history/index.json` (recipe in README fuel contract).
+- Owner, optional: Upwork/Fiverr links (search `TODO: Upwork/Fiverr link`).
+- Before any new work: read this file, merge origin/main, run `pytest -q`.
