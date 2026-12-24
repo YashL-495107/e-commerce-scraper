@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated_at": "2026-12-23T13:42:20Z",
+  "generated_at": "2026-12-24T13:47:36Z",
   "description": "Fuel price history: one Parquet file per run date (Europe/Paris day covered by the official file). Paths are relative to this folder.",
-  "count": 47,
+  "count": 48,
   "first_date": "2026-11-06",
-  "last_date": "2026-12-22",
-  "total_rows": 206288,
+  "last_date": "2026-12-23",
+  "total_rows": 210706,
   "files": [
     {
       "date": "2026-11-06",
@@ -288,6 +288,12 @@
       "file": "2026-12-22.parquet",
       "rows": 4400,
       "bytes": 63567
+    },
+    {
+      "date": "2026-12-23",
+      "file": "2026-12-23.parquet",
+      "rows": 4418,
+      "bytes": 63914
     }
   ]
 }
