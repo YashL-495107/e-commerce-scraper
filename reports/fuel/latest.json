@@ -1,16 +1,16 @@
 {
-  "run_date": "2026-12-23",
-  "started_at": "2026-12-24T13:47:30.711051Z",
-  "finished_at": "2026-12-24T13:47:36.121051Z",
-  "duration_seconds": 5.41,
+  "run_date": "2026-12-24",
+  "started_at": "2026-12-25T13:40:50.110737Z",
+  "finished_at": "2026-12-25T13:40:55.320737Z",
+  "duration_seconds": 5.21,
   "simulated": false,
   "status": "PASS",
   "pages_requested": 1,
   "urls_found": 1,
   "urls_skipped_by_robots": [],
   "fetch_errors": [],
-  "rows_scraped": 36333,
-  "rows_clean": 36333,
+  "rows_scraped": 36352,
+  "rows_clean": 36352,
   "rows_dropped": 0,
   "dropped_by_reason": {},
   "dropped": [],
@@ -21,12 +21,12 @@
     "title": 0.0,
     "brand": 1.0,
     "category": 0.0,
-    "price": 0.0798,
+    "price": 0.0807,
     "currency": 0.0,
     "unit": 0.0,
     "stock_status": 0.0,
-    "shortage_since": 0.9202,
-    "price_updated_at": 0.0798,
+    "shortage_since": 0.9193,
+    "price_updated_at": 0.0807,
     "address": 0.0,
     "postcode": 0.0,
     "city": 0.0,
@@ -44,48 +44,48 @@
   },
   "anomalies": [
     {
-      "product_id": "31820001-GPLc",
+      "product_id": "59160006-Gazole",
       "flag": "price_jump",
-      "detail": "0.999 -> 1.245 (+24.6%)"
+      "detail": "1.952 -> 2.878 (+47.4%)"
     }
   ],
-  "prev_run_date": "2026-12-22",
+  "prev_run_date": "2026-12-23",
   "changes_by_type": {
-    "PRICE_CHANGE": 1252,
-    "OUT_OF_STOCK": 39,
-    "NEW": 29,
-    "BACK_IN_STOCK": 17,
-    "REMOVED": 11
+    "PRICE_CHANGE": 1279,
+    "OUT_OF_STOCK": 35,
+    "BACK_IN_STOCK": 19,
+    "REMOVED": 19,
+    "NEW": 11
   },
   "checks": [
     {
       "name": "source_published",
       "passed": true,
-      "message": "PrixCarburants_quotidien_20261223.xml downloaded",
+      "message": "PrixCarburants_quotidien_20261224.xml downloaded",
       "details": {}
     },
     {
       "name": "source_fresh",
       "passed": true,
-      "message": "42.4% of prices updated on 2026-12-23, Paris time (minimum 5%)",
+      "message": "43.4% of prices updated on 2026-12-24, Paris time (minimum 5%)",
       "details": {
-        "updated_on_run_date": 14167,
-        "priced_rows": 33435
+        "updated_on_run_date": 14518,
+        "priced_rows": 33417
       }
     },
     {
       "name": "price_validity",
       "passed": true,
-      "message": "0 of 33435 prices outside 0.3-5.0 EUR/L (0.00%, max 1%)",
+      "message": "0 of 33417 prices outside 0.3-5.0 EUR/L (0.00%, max 1%)",
       "details": {
         "out_of_range": 0,
-        "priced_rows": 33435
+        "priced_rows": 33417
       }
     },
     {
       "name": "required_fields",
       "passed": true,
-      "message": "0 of 36333 rows miss postcode/city/price (0.00%, max 5%)",
+      "message": "0 of 36352 rows miss postcode/city/price (0.00%, max 5%)",
       "details": {
         "rows_missing_required": 0
       }
@@ -93,13 +93,13 @@
     {
       "name": "row_count",
       "passed": true,
-      "message": "36333 rows vs trailing average 36291.0 over 7 run(s) (minimum allowed 25403.7, max drop 30%)",
+      "message": "36352 rows vs trailing average 36303.6 over 7 run(s) (minimum allowed 25412.5, max drop 30%)",
       "details": {
         "mode": "trailing_average",
-        "rows": 36333,
+        "rows": 36352,
         "runs_compared": 7,
-        "trailing_average": 36291.0,
-        "minimum_allowed": 25403.7
+        "trailing_average": 36303.57,
+        "minimum_allowed": 25412.5
       }
     }
   ],
@@ -108,10 +108,10 @@
     "page": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
     "licence": "Licence Ouverte / Open Licence v2.0 (Etalab)",
     "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
-    "file_url": "https://donnees.roulez-eco.fr/opendata/jour/20261223",
-    "file_name": "PrixCarburants_quotidien_20261223.xml",
-    "last_modified": "Wed, 23 Dec 2026 23:27:36 GMT",
-    "zip_bytes": 1148411
+    "file_url": "https://donnees.roulez-eco.fr/opendata/jour/20261224",
+    "file_name": "PrixCarburants_quotidien_20261224.xml",
+    "last_modified": "Thu, 24 Dec 2026 23:27:39 GMT",
+    "zip_bytes": 1144524
   },
   "departments": [
     "13",
@@ -120,9 +120,9 @@
     "59",
     "69"
   ],
-  "rows_in_scope": 4418,
-  "out_of_stock_rows": 2898,
-  "stale_price_share": 0.1851,
+  "rows_in_scope": 4410,
+  "out_of_stock_rows": 2935,
+  "stale_price_share": 0.1973,
   "stale_price_days": 7,
   "lists_truncated": false
 }
