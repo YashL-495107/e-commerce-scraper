@@ -1,16 +1,16 @@
 {
-  "run_date": "2026-12-26",
-  "started_at": "2026-12-27T13:09:51.195091Z",
-  "finished_at": "2026-12-27T13:09:57.175091Z",
-  "duration_seconds": 5.98,
+  "run_date": "2026-12-27",
+  "started_at": "2026-12-28T16:30:58.830893Z",
+  "finished_at": "2026-12-28T16:31:07.760893Z",
+  "duration_seconds": 8.93,
   "simulated": false,
   "status": "PASS",
   "pages_requested": 1,
   "urls_found": 1,
   "urls_skipped_by_robots": [],
   "fetch_errors": [],
-  "rows_scraped": 36342,
-  "rows_clean": 36342,
+  "rows_scraped": 36398,
+  "rows_clean": 36398,
   "rows_dropped": 0,
   "dropped_by_reason": {},
   "dropped": [],
@@ -21,12 +21,12 @@
     "title": 0.0,
     "brand": 1.0,
     "category": 0.0,
-    "price": 0.0887,
+    "price": 0.1026,
     "currency": 0.0,
     "unit": 0.0,
     "stock_status": 0.0,
-    "shortage_since": 0.9113,
-    "price_updated_at": 0.0887,
+    "shortage_since": 0.8974,
+    "price_updated_at": 0.1026,
     "address": 0.0,
     "postcode": 0.0,
     "city": 0.0,
@@ -38,46 +38,53 @@
     "longitude": 0.0,
     "road_type": 0.0
   },
-  "anomalies_found": 0,
-  "anomalies_by_flag": {},
-  "anomalies": [],
-  "prev_run_date": "2026-12-25",
+  "anomalies_found": 1,
+  "anomalies_by_flag": {
+    "price_jump": 1
+  },
+  "anomalies": [
+    {
+      "product_id": "13011022-E85",
+      "flag": "price_jump",
+      "detail": "0.839 -> 1.899 (+126.3%)"
+    }
+  ],
+  "prev_run_date": "2026-12-26",
   "changes_by_type": {
-    "PRICE_CHANGE": 294,
-    "OUT_OF_STOCK": 47,
-    "BACK_IN_STOCK": 16,
+    "OUT_OF_STOCK": 65,
+    "PRICE_CHANGE": 43,
     "NEW": 14,
-    "REMOVED": 14
+    "REMOVED": 3
   },
   "checks": [
     {
       "name": "source_published",
       "passed": true,
-      "message": "PrixCarburants_quotidien_20261226.xml downloaded",
+      "message": "PrixCarburants_quotidien_20261227.xml downloaded",
       "details": {}
     },
     {
       "name": "source_fresh",
       "passed": true,
-      "message": "24.7% of prices updated on 2026-12-26, Paris time (minimum 5%)",
+      "message": "16.3% of prices updated on 2026-12-27, Paris time (minimum 5%)",
       "details": {
-        "updated_on_run_date": 8185,
-        "priced_rows": 33119
+        "updated_on_run_date": 5329,
+        "priced_rows": 32663
       }
     },
     {
       "name": "price_validity",
       "passed": true,
-      "message": "0 of 33119 prices outside 0.3-5.0 EUR/L (0.00%, max 1%)",
+      "message": "0 of 32663 prices outside 0.3-5.0 EUR/L (0.00%, max 1%)",
       "details": {
         "out_of_range": 0,
-        "priced_rows": 33119
+        "priced_rows": 32663
       }
     },
     {
       "name": "required_fields",
       "passed": true,
-      "message": "0 of 36342 rows miss postcode/city/price (0.00%, max 5%)",
+      "message": "0 of 36398 rows miss postcode/city/price (0.00%, max 5%)",
       "details": {
         "rows_missing_required": 0
       }
@@ -85,13 +92,13 @@
     {
       "name": "row_count",
       "passed": true,
-      "message": "36342 rows vs trailing average 36320.1 over 7 run(s) (minimum allowed 25424.1, max drop 30%)",
+      "message": "36398 rows vs trailing average 36318.1 over 7 run(s) (minimum allowed 25422.7, max drop 30%)",
       "details": {
         "mode": "trailing_average",
-        "rows": 36342,
+        "rows": 36398,
         "runs_compared": 7,
-        "trailing_average": 36320.14,
-        "minimum_allowed": 25424.1
+        "trailing_average": 36318.14,
+        "minimum_allowed": 25422.7
       }
     }
   ],
@@ -100,10 +107,10 @@
     "page": "https://www.prix-carburants.gouv.fr/rubrique/opendata/",
     "licence": "Licence Ouverte / Open Licence v2.0 (Etalab)",
     "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
-    "file_url": "https://donnees.roulez-eco.fr/opendata/jour/20261226",
-    "file_name": "PrixCarburants_quotidien_20261226.xml",
-    "last_modified": "Sat, 26 Dec 2026 23:27:04 GMT",
-    "zip_bytes": 1145077
+    "file_url": "https://donnees.roulez-eco.fr/opendata/jour/20261227",
+    "file_name": "PrixCarburants_quotidien_20261227.xml",
+    "last_modified": "Sun, 27 Dec 2026 23:27:17 GMT",
+    "zip_bytes": 1145177
   },
   "departments": [
     "13",
@@ -112,9 +119,9 @@
     "59",
     "69"
   ],
-  "rows_in_scope": 4415,
-  "out_of_stock_rows": 3223,
-  "stale_price_share": 0.2597,
+  "rows_in_scope": 4426,
+  "out_of_stock_rows": 3735,
+  "stale_price_share": 0.2756,
   "stale_price_days": 7,
   "lists_truncated": false
 }
